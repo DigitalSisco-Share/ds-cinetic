@@ -103,7 +103,7 @@ const FeedRushInner: React.FC<{
       <div style={{ ...surfaceStyle(L, 5, s * 1.2), position: 'absolute', inset: 0 }} />
       {/* header: title and the racing counter */}
       <div style={{ position: 'absolute', left: s * 1.2, right: s * 1.2, top: 0, height: headH, display: 'flex', alignItems: 'center', gap: s * 0.55, borderBottom: `1px solid ${L.line}` }}>
-        <MarkSlot mark={mark} icon="MessageSquare" colors={['#5B86FF', '#2350E6']} size={s * 1.5} />
+        <MarkSlot mark={mark} icon="MessageSquare" colors={['#6F7BD9', '#6F7BD9']} size={s * 1.5} />
         <div style={{ fontSize: s * 1.05, fontWeight: 640, color: L.ink, letterSpacing: '-0.012em' }}>{title}</div>
         <div style={{ flex: 1 }} />
         <div style={{ display: 'flex', alignItems: 'center', gap: s * 0.4, padding: `${s * 0.3}px ${s * 0.75}px ${s * 0.3}px ${s * 0.5}px`, borderRadius: s, background: mixColor(L.surface, L.accent, L.dark ? 0.18 : 0.1), color: L.dark ? mixColor(L.accent, '#FFFFFF', 0.3) : mixColor(L.accent, '#000000', 0.1), fontSize: s * 0.82, fontWeight: 600, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>

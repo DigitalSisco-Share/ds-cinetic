@@ -28,7 +28,7 @@ export const ConstructType: React.FC<{
   style?: React.CSSProperties;
   x?: number;
   y?: number;
-}> = ({ name, at = 0, size, ink = '#141519', pale = '#C9CBD0', line = 'rgba(20,21,25,0.35)', handle = '#141519', per = 1.3, style, x, y }) => {
+}> = ({ name, at = 0, size, ink = '#1A244A', pale = '#D0CAC1', line = 'rgba(26,36,74,0.35)', handle = '#1A244A', per = 1.3, style, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const ts = size ?? Math.min(W, H) * 0.075;

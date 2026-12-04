@@ -49,7 +49,7 @@ export const OutlineFill: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, fillAt, gapMin = 3, gapMax = 9, fillEvery = 2, size = 220, color = '#1E3F8C', line = 'rgba(74,140,224,0.8)', ground = '#F2F1EE', leaveAt, x, y, font = fonts.inter, weight = 700, seed = 9 }) => {
+}> = ({ text, at = 0, fillAt, gapMin = 3, gapMax = 9, fillEvery = 2, size = 220, color = '#23305E', line = 'rgba(111,123,217,0.8)', ground = '#F7F0E6', leaveAt, x, y, font = fonts.inter, weight = 700, seed = 9 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.03em', lineHeight: 1.1 } as const;

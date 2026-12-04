@@ -35,7 +35,7 @@ export const BlockBurst: React.FC<
   const { width: W, height: H } = useVideoConfig();
   // a burst from the frame's centre by default, in a composition of any size
   const origin = originIn ?? { x: W / 2, y: H / 2 };
-  const edge = edgeIn ?? color ?? '#0B0B0C';
+  const edge = edgeIn ?? color ?? '#172043';
   const RE = sp(reach, speed);
   const end = start + RE + 5;
   if (frame < start) return <AbsoluteFill>{from}</AbsoluteFill>;

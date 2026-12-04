@@ -105,7 +105,7 @@ export const Sheet: React.FC<{ film?: string; from?: number; to?: number; frames
   const w = FW * best.s;
   const h = FH * best.s;
   return (
-    <AbsoluteFill style={{ background: '#111' }}>
+    <AbsoluteFill style={{ background: '#182347' }}>
       {list.map((fr, i) => (
         <div key={i} style={{ position: 'absolute', left: (i % gc) * w, top: Math.floor(i / gc) * h, width: w, height: h, overflow: 'hidden', outline: '1px solid #000' }}>
           <div style={{ width: FW, height: FH, transform: `scale(${best.s})`, transformOrigin: '0 0', position: 'relative' }}>
@@ -117,7 +117,7 @@ export const Sheet: React.FC<{ film?: string; from?: number; to?: number; frames
               </Freeze>
             </Scoped>
           </div>
-          <div style={{ position: 'absolute', left: 6, top: 4, font: `600 ${cols > 4 ? 12 : 15}px monospace`, color: '#ff0', background: 'rgba(0,0,0,.6)', padding: '1px 5px' }}>
+          <div style={{ position: 'absolute', left: 6, top: 4, font: `600 ${cols > 4 ? 12 : 15}px monospace`, color: '#F99797', background: 'rgba(20,26,51,.6)', padding: '1px 5px' }}>
             {fr} · {(fr / 30).toFixed(2)}s
           </div>
         </div>
@@ -163,8 +163,8 @@ export const Joins: React.FC<JoinsProps> = (props) => {
   const label = Math.max(16, Math.round(Math.max(cell, ch) / 40));
   const single = row.start === row.end;
   return (
-    <AbsoluteFill style={{ background: '#111' }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, right: 0, height: band, display: 'flex', alignItems: 'center', padding: '0 14px', font: `600 ${Math.round(band * 0.56)}px monospace`, color: '#ff0', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: '#182347' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, right: 0, height: band, display: 'flex', alignItems: 'center', padding: '0 14px', font: `600 ${Math.round(band * 0.56)}px monospace`, color: '#F99797', whiteSpace: 'nowrap', overflow: 'hidden' }}>
         {row.title}
       </div>
       {row.frames.map((fr, k) => {
@@ -182,8 +182,8 @@ export const Joins: React.FC<JoinsProps> = (props) => {
                 </Freeze>
               </Scoped>
             </div>
-            <div style={{ position: 'absolute', inset: 0, boxShadow: fr === row.start ? `inset 0 0 0 ${Math.max(3, label / 5)}px #ff0` : inMove && !single ? 'inset 0 0 0 2px #ff0' : 'inset 0 0 0 1px #000' }} />
-            <div style={{ position: 'absolute', left: 8, top: 6, font: `600 ${label}px monospace`, color: inMove ? '#ff0' : '#ccc', background: 'rgba(0,0,0,.66)', padding: '2px 8px' }}>
+            <div style={{ position: 'absolute', inset: 0, boxShadow: fr === row.start ? `inset 0 0 0 ${Math.max(3, label / 5)}px #F99797` : inMove && !single ? 'inset 0 0 0 2px #F99797' : 'inset 0 0 0 1px #000' }} />
+            <div style={{ position: 'absolute', left: 8, top: 6, font: `600 ${label}px monospace`, color: inMove ? '#F99797' : '#D1CBC2', background: 'rgba(20,26,51,.66)', padding: '2px 8px' }}>
               {f} · {(f / F.fps).toFixed(2)}s{tag}
             </div>
           </div>

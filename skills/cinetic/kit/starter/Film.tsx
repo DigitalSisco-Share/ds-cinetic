@@ -23,8 +23,8 @@ const Open: React.FC = () => {
   const push = 1 + 0.02 * creep(f, T.open, T.end);
   return (
     <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', transform: `scale(${push})` }}>
-      <div style={{ fontFamily: fonts.inter, fontWeight: 520, fontSize: 180, letterSpacing: '-0.025em', color: '#111' }}>
-        <Words text="Replace me" start={-8} arrive="rise" style={{ color: '#111' }} />
+      <div style={{ fontFamily: fonts.inter, fontWeight: 520, fontSize: 180, letterSpacing: '-0.025em', color: '#182347' }}>
+        <Words text="Replace me" start={-8} arrive="rise" style={{ color: '#182347' }} />
       </div>
     </AbsoluteFill>
   );
@@ -32,7 +32,7 @@ const Open: React.FC = () => {
 
 export const Film: React.FC = () => (
   <AbsoluteFill>
-    <Ground color="#F4F5F7" />
+    <Ground color="#FAF4EA" />
     <Open />
   </AbsoluteFill>
 );

@@ -32,7 +32,7 @@ export const BlockOut: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, from = 0, at, mode = 'cover', block, cover, dur, size = 120, color = '#141414', x, y, font = fonts.inter, weight = 550 }) => {
+}> = ({ text, from = 0, at, mode = 'cover', block, cover, dur, size = 120, color = '#192449', x, y, font = fonts.inter, weight = 550 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.025em', lineHeight: 1.2 } as const;

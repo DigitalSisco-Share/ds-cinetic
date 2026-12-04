@@ -58,12 +58,12 @@ const CalendarWaveInner: React.FC<{
   const maxD = days.length + (to - from) * 0.5;
   const fmt = (hr: number) => `${Math.floor(hr)}:${String(Math.round((hr % 1) * 60)).padStart(2, '0')}`;
   const nowP = at(frame, start + wave + 8, 10, ease.out);
-  const btn: React.CSSProperties = { height: s * 1.6, padding: `0 ${s * 0.7}px`, borderRadius: s * 0.42, border: `1px solid ${L.dark ? 'rgba(255,255,255,0.12)' : 'rgba(17,19,24,0.12)'}`, display: 'flex', alignItems: 'center', fontSize: s * 0.8, fontWeight: 600, color: L.ink, boxSizing: 'border-box', whiteSpace: 'nowrap' };
+  const btn: React.CSSProperties = { height: s * 1.6, padding: `0 ${s * 0.7}px`, borderRadius: s * 0.42, border: `1px solid ${L.dark ? 'rgba(255,255,255,0.12)' : 'rgba(25,35,72,0.12)'}`, display: 'flex', alignItems: 'center', fontSize: s * 0.8, fontWeight: 600, color: L.ink, boxSizing: 'border-box', whiteSpace: 'nowrap' };
   return (
     <div style={{ position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: clamp(enter * 2), transform: `translateY(${mix(enter, 40, 0)}px) scale(${mix(enter, 0.97, 1)})`, fontFamily: L.font }}>
       <div style={{ ...surfaceStyle(L, 5, s * 1.2), position: 'absolute', inset: 0 }} />
       <div style={{ position: 'absolute', left: pad, right: pad, top: 0, height: titleH, display: 'flex', alignItems: 'center', gap: s * 0.6, borderBottom: `1px solid ${L.line}` }}>
-        <MarkSlot mark={mark} icon="CalendarDays" colors={['#FF7A6B', '#E2392E']} size={s * 1.5} />
+        <MarkSlot mark={mark} icon="CalendarDays" colors={['#F99797', '#E46F6F']} size={s * 1.5} />
         <div style={{ fontSize: s * 1.15, fontWeight: 660, letterSpacing: '-0.02em', color: L.ink, whiteSpace: 'nowrap' }}>{title}</div>
         <div style={{ display: 'flex', color: L.muted, marginLeft: s * 0.3 }}>
           <Icon name="ChevronLeft" size={s * 1.05} stroke={2.2} />
@@ -73,7 +73,7 @@ const CalendarWaveInner: React.FC<{
         <div style={btn}>Today</div>
         <div style={{ display: 'flex', height: s * 1.6, borderRadius: s * 0.42, background: L.fill, padding: s * 0.14, boxSizing: 'border-box' }}>
           {['Day', 'Week', 'Month'].map((v, k) => (
-            <div key={v} style={{ padding: `0 ${s * 0.65}px`, display: 'flex', alignItems: 'center', borderRadius: s * 0.3, fontSize: s * 0.78, fontWeight: 600, color: k === 1 ? L.ink : L.muted, background: k === 1 ? (L.dark ? '#3A3C43' : '#FFFFFF') : 'transparent', boxShadow: k === 1 ? '0 1px 2px rgba(0,0,0,0.08)' : undefined }}>
+            <div key={v} style={{ padding: `0 ${s * 0.65}px`, display: 'flex', alignItems: 'center', borderRadius: s * 0.3, fontSize: s * 0.78, fontWeight: 600, color: k === 1 ? L.ink : L.muted, background: k === 1 ? (L.dark ? '#333B55' : '#FFFFFF') : 'transparent', boxShadow: k === 1 ? '0 1px 2px rgba(20,26,51,0.08)' : undefined }}>
               {v}
             </div>
           ))}
@@ -111,8 +111,8 @@ const CalendarWaveInner: React.FC<{
         );
       })}
       {now !== undefined && nowP > 0 && (
-        <div style={{ position: 'absolute', left: pad + gutter + today * colW - s * 0.2, width: colW * nowP + s * 0.2, top: gridTop + headH + (now - from) * hourH - 1, height: 2.5, background: '#E5473A', borderRadius: 2 }}>
-          <div style={{ position: 'absolute', left: -s * 0.1, top: -s * 0.25 + 1, width: s * 0.5, height: s * 0.5, borderRadius: s, background: '#E5473A' }} />
+        <div style={{ position: 'absolute', left: pad + gutter + today * colW - s * 0.2, width: colW * nowP + s * 0.2, top: gridTop + headH + (now - from) * hourH - 1, height: 2.5, background: '#E46F6F', borderRadius: 2 }}>
+          <div style={{ position: 'absolute', left: -s * 0.1, top: -s * 0.25 + 1, width: s * 0.5, height: s * 0.5, borderRadius: s, background: '#E46F6F' }} />
         </div>
       )}
     </div>

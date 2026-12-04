@@ -1,6 +1,6 @@
 // TechGrid (ground, build / idle): a black drafting table: dashed or solid rules drawn out of the centre, square ticks
 // at the crossings (a few of them in one signal colour) and a thin ring that draws itself round the subject.
-// Numbers: ground #050506, rules #303238 at 1 px, dash 6/6 px, cells 22 % of the height; ticks 3 px squares at 1080; the
+// Numbers: ground #141D3E, rules #222F5C at 1 px, dash 6/6 px, cells 22 % of the height; ticks 3 px squares at 1080; the
 // ring 1 px, radius 0.45 of the short side, drawn over 30 f to 300 degrees.
 // Caution: one signal colour on under 3 % of the frame; labels at the grid's corners stay tiny and in sentence case.
 // Catalogue: ../catalog/ground.ts; props and recipe: references/library-grounds.md.
@@ -28,7 +28,7 @@ export const TechGrid: React.FC<{
   ring?: { at: number; r?: number; sweep?: number; color?: string; dur?: number };
   drift?: [number, number];
   seed?: number;
-}> = ({ at = 0, dur = 18, ground = '#050506', color = '#303238', cell = 0.22, dash = 6, tick = '#D9D9D9', signal = '#FFB020', signalEvery = 7, ring, drift = [0, 0], seed = 3 }) => {
+}> = ({ at = 0, dur = 18, ground = '#141D3E', color = '#222F5C', cell = 0.22, dash = 6, tick = '#DED8CF', signal = '#F99797', signalEvery = 7, ring, drift = [0, 0], seed = 3 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const u = unit(Math.min(W, H));
@@ -61,7 +61,7 @@ export const TechGrid: React.FC<{
             return <rect key={`${v.index}:${h.index}`} x={v.pos - ts / 2} y={h.pos - ts / 2} width={ts} height={ts} fill={isSignal ? signal : tick} shapeRendering="crispEdges" />;
           }),
         )}
-        {ring && rp > 0 && <path d={`M${sx} ${sy}A${rr} ${rr} 0 ${sweep > 180 ? 1 : 0} 1 ${ex} ${ey}`} fill="none" stroke={ring.color ?? '#B07A36'} strokeWidth={hair(u)} />}
+        {ring && rp > 0 && <path d={`M${sx} ${sy}A${rr} ${rr} 0 ${sweep > 180 ? 1 : 0} 1 ${ex} ${ey}`} fill="none" stroke={ring.color ?? '#E46F6F'} strokeWidth={hair(u)} />}
       </svg>
     </AbsoluteFill>
   );

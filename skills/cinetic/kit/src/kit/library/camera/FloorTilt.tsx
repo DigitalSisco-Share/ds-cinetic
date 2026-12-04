@@ -31,7 +31,7 @@ export const FloorTilt: React.FC<{
   /** Perspective in px (default 1.1x the frame width). */
   perspective?: number;
   children?: React.ReactNode;
-}> = ({ at, dur = 13, from = {}, to = { tilt: 55, turn: -22, zoom: 0.92, y: 60 }, curve = ease.inOut, ground = '#E8ECEF', grid = 0, ink = 'rgba(18,20,24,0.55)', perspective, children }) => {
+}> = ({ at, dur = 13, from = {}, to = { tilt: 55, turn: -22, zoom: 0.92, y: 60 }, curve = ease.inOut, ground = '#F1EBE1', grid = 0, ink = 'rgba(25,36,73,0.55)', perspective, children }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const p = curve(clamp((frame - at) / dur));

@@ -22,20 +22,20 @@ export const ago = (frame: number, t: number | undefined) => t === undefined || 
 
 /** GitHub's own colours (Primer light): the chrome keeps them whatever the film's palette is. */
 export const GH = {
-  fg: '#1F2328',
-  muted: '#59636E',
-  border: '#D1D9E0',
-  subtle: '#F6F8FA',
+  fg: '#1E2952',
+  muted: '#5C6172',
+  border: '#DDD7CD',
+  subtle: '#FDF7ED',
   canvas: '#FFFFFF',
-  link: '#0969DA',
-  refBg: '#DDF4FF',
-  open: '#1A7F37',
-  openBtn: '#1F883D',
-  done: '#8250DF',
-  pending: '#BF8700',
-  danger: '#D1242F',
-  counter: 'rgba(129,139,152,0.18)',
-  tabLine: '#FD8C73',
+  link: '#6F7BD9',
+  refBg: '#F5EFE5',
+  open: '#166534',
+  openBtn: '#166534',
+  done: '#6F7BD9',
+  pending: '#E46F6F',
+  danger: '#E46F6F',
+  counter: 'rgba(136,138,143,0.18)',
+  tabLine: '#F99797',
 };
 
 /** A label as GitHub draws it from its colour: a pale fill, a deeper hairline, dark text. */
@@ -71,7 +71,7 @@ export const GHCounter: React.FC<{ n: number | string }> = ({ n }) => (
 export type GHPerson = { login: string; color?: string; avatar?: React.ReactNode };
 
 export const GHAvatar: React.FC<{ p: GHPerson; size: number; square?: boolean }> = ({ p, size, square }) => (
-  <div style={{ width: size, height: size, borderRadius: square ? size * 0.2 : size, overflow: 'hidden', flexShrink: 0, background: p.color ?? '#8C959F', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.42, fontWeight: 600, boxShadow: `0 0 0 1px rgba(31,35,40,0.15)` }}>
+  <div style={{ width: size, height: size, borderRadius: square ? size * 0.2 : size, overflow: 'hidden', flexShrink: 0, background: p.color ?? '#949496', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.42, fontWeight: 600, boxShadow: `0 0 0 1px rgba(30,41,82,0.15)` }}>
     {p.avatar ?? p.login.slice(0, 1).toUpperCase()}
   </div>
 );
@@ -121,38 +121,38 @@ export type VSTheme = {
 /** VS Code's own colours: Dark Modern (the default) and Light Modern, with their syntax colours (Dark+ and Light+). */
 export const VS_THEMES: Record<'dark' | 'light', VSTheme> = {
   dark: {
-    title: '#181818',
-    side: '#181818',
-    editor: '#1F1F1F',
-    border: '#2B2B2B',
-    fg: '#CCCCCC',
-    dim: '#9D9D9D',
-    lineNo: '#6E7681',
-    lineNoActive: '#CCCCCC',
-    activeLine: '#282828',
-    accent: '#0078D4',
-    tabInactive: '#181818',
-    select: '#264F78',
-    input: '#313131',
-    tok: { text: '#CCCCCC', control: '#C586C0', storage: '#569CD6', string: '#CE9178', comment: '#6A9955', number: '#B5CEA8', type: '#4EC9B0', fn: '#DCDCAA', variable: '#9CDCFE', tag: '#569CD6', attr: '#9CDCFE', punct: '#CCCCCC' },
-    brackets: ['#FFD700', '#DA70D6', '#179FFF'],
+    title: '#1B254B',
+    side: '#1B254B',
+    editor: '#1D2850',
+    border: '#202C58',
+    fg: '#D1CBC2',
+    dim: '#9E9D9D',
+    lineNo: '#717580',
+    lineNoActive: '#D1CBC2',
+    activeLine: '#1F2B56',
+    accent: '#6F7BD9',
+    tabInactive: '#1B254B',
+    select: '#23305E',
+    input: '#222E5B',
+    tok: { text: '#D1CBC2', control: '#E46F6F', storage: '#6F7BD9', string: '#E46F6F', comment: '#8FD3A0', number: '#8FD3A0', type: '#A8D0E6', fn: '#F99797', variable: '#9AA6F3', tag: '#6F7BD9', attr: '#9AA6F3', punct: '#D1CBC2' },
+    brackets: ['#F99797', '#E46F6F', '#6F7BD9'],
   },
   light: {
-    title: '#F8F8F8',
-    side: '#F8F8F8',
+    title: '#FEF7ED',
+    side: '#FEF7ED',
     editor: '#FFFFFF',
-    border: '#E5E5E5',
-    fg: '#3B3B3B',
-    dim: '#868686',
-    lineNo: '#6E7681',
-    lineNoActive: '#171184',
-    activeLine: '#F5F5F5',
-    accent: '#005FB8',
-    tabInactive: '#F8F8F8',
-    select: '#ADD6FF',
+    border: '#EAE4DB',
+    fg: '#313A54',
+    dim: '#84868C',
+    lineNo: '#717580',
+    lineNoActive: '#23305E',
+    activeLine: '#FBF4EA',
+    accent: '#6F7BD9',
+    tabInactive: '#FEF7ED',
+    select: '#9AA6F3',
     input: '#FFFFFF',
-    tok: { text: '#3B3B3B', control: '#AF00DB', storage: '#0000FF', string: '#A31515', comment: '#008000', number: '#098658', type: '#267F99', fn: '#795E26', variable: '#001080', tag: '#800000', attr: '#E50000', punct: '#3B3B3B' },
-    brackets: ['#0431FA', '#319331', '#7B3814'],
+    tok: { text: '#313A54', control: '#6F7BD9', storage: '#6F7BD9', string: '#B42318', comment: '#166534', number: '#166534', type: '#6F7BD9', fn: '#B42318', variable: '#23305E', tag: '#B42318', attr: '#E46F6F', punct: '#313A54' },
+    brackets: ['#6F7BD9', '#166534', '#B42318'],
   },
 };
 
@@ -161,15 +161,15 @@ export const VSFileIcon: React.FC<{ name: string; size?: number; folder?: boolea
   const dim = VS_THEMES[theme].dim;
   if (folder) return <Icon name={open ? 'ChevronDown' : 'ChevronRight'} size={size} color={dim} stroke={1.8} />;
   const ext = name.split('.').pop()?.toLowerCase() ?? '';
-  const blue = '#519ABA';
+  const blue = '#6F7BD9';
   const txt = (t: string, c: string) => <span style={{ width: size, display: 'inline-flex', justifyContent: 'center', fontFamily: HOST_FONT, fontSize: size * 0.62, fontWeight: 700, color: c, letterSpacing: '-0.04em', flexShrink: 0 }}>{t}</span>;
   if (ext === 'ts') return txt('TS', blue);
-  if (ext === 'js' || ext === 'mjs') return txt('JS', '#CBCB41');
+  if (ext === 'js' || ext === 'mjs') return txt('JS', '#F99797');
   if (ext === 'tsx' || ext === 'jsx') return <Icon name="Atom" size={size} color={blue} stroke={2} />;
-  if (ext === 'json') return txt('{}', '#CBCB41');
+  if (ext === 'json') return txt('{}', '#F99797');
   if (ext === 'css') return txt('#', blue);
-  if (ext === 'py') return txt('py', '#4B8BBE');
+  if (ext === 'py') return txt('py', '#6F7BD9');
   if (ext === 'md') return <Icon name="Info" size={size} color={blue} stroke={2} />;
-  if (/^(png|jpg|jpeg|svg|webp|gif)$/.test(ext)) return <Icon name="Image" size={size} color="#A074C4" stroke={2} />;
+  if (/^(png|jpg|jpeg|svg|webp|gif)$/.test(ext)) return <Icon name="Image" size={size} color="#6F7BD9" stroke={2} />;
   return <Icon name="File" size={size} color={dim} stroke={1.8} />;
 };

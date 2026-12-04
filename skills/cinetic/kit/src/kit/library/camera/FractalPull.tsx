@@ -23,7 +23,7 @@ export const FractalPull: React.FC<{
   color?: string;
   ground?: string;
   seed?: number;
-}> = ({ at, dur = 46, to = 1 / 5, unit, cells = 4, spread = 3, color = '#E8492B', ground = '#FFFFFF', seed = 5 }) => {
+}> = ({ at, dur = 46, to = 1 / 5, unit, cells = 4, spread = 3, color = '#E46F6F', ground = '#FFFFFF', seed = 5 }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const U = unit ?? H * 0.36;

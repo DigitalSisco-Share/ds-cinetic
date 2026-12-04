@@ -36,7 +36,7 @@ export const PillBurst: React.FC<{
   seed?: number;
   x?: number;
   y?: number;
-}> = ({ items, at = 0, fallAt, surface = '#FFFFFF', ink = '#1E2026', ground = '#F4F4F2', size, seed = 6, x, y }) => {
+}> = ({ items, at = 0, fallAt, surface = '#FFFFFF', ink = '#1D2851', ground = '#F9F3E9', size, seed = 6, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

@@ -21,11 +21,11 @@ export const ValueSlider: React.FC<{ L: Look; keys: Array<{ f: number; v: number
   const held = keys.length > 1 ? at(frame, keys[0].f - 3, 4, ease.out) - at(frame, keys[keys.length - 1].f + 1, 6, ease.out) : 0;
   return (
     <div style={{ position: 'relative', width: w, height: th, flexShrink: 0, ...style }}>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: (th - tr) / 2, height: tr, borderRadius: tr, background: L.dark ? '#33353B' : '#E3E5E9' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: (th - tr) / 2, height: tr, borderRadius: tr, background: L.dark ? '#23305E' : '#EAE4DA' }} />
       <div style={{ position: 'absolute', left: 0, width: v * w, top: (th - tr) / 2, height: tr, borderRadius: tr, background: L.accent }} />
       <div style={{ position: 'absolute', left: v * w - th, top: -th / 2, width: th * 2, height: th * 2, borderRadius: th * 2, background: L.accent, opacity: held * 0.16 }} />
-      <div style={{ position: 'absolute', left: v * w - th / 2, top: 0, width: th, height: th, borderRadius: th, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(0,0,0,0.14), 0 6px 16px rgba(0,0,0,0.14)', transform: `scale(${1 + held * 0.1})` }} />
-      {pill && <div style={{ position: 'absolute', left: v * w, top: -size * 1.9, transform: 'translateX(-50%)', padding: `${size * 0.2}px ${size * 0.5}px`, borderRadius: size, background: L.ink, color: L.dark ? '#111' : '#FFF', fontFamily: L.font, fontSize: size * 0.9, fontWeight: 600, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{format(v)}</div>}
+      <div style={{ position: 'absolute', left: v * w - th / 2, top: 0, width: th, height: th, borderRadius: th, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(20,26,51,0.14), 0 6px 16px rgba(20,26,51,0.14)', transform: `scale(${1 + held * 0.1})` }} />
+      {pill && <div style={{ position: 'absolute', left: v * w, top: -size * 1.9, transform: 'translateX(-50%)', padding: `${size * 0.2}px ${size * 0.5}px`, borderRadius: size, background: L.ink, color: L.dark ? '#182347' : '#FFF', fontFamily: L.font, fontSize: size * 0.9, fontWeight: 600, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{format(v)}</div>}
     </div>
   );
 };

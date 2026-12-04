@@ -31,7 +31,7 @@ export const GiantTruck: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, start = 0.15, v0 = 0.1, decay = 0.86, drift = 0.022, size, color = '#141414', leaveAt, y, font = fonts.inter, weight = 600 }) => {
+}> = ({ text, at = 0, start = 0.15, v0 = 0.1, decay = 0.86, drift = 0.022, size, color = '#192449', leaveAt, y, font = fonts.inter, weight = 600 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const id = useUid('truck');

@@ -38,7 +38,7 @@ export const WireTetra: React.FC<{
   size?: number;
   x?: number;
   y?: number;
-}> = ({ at = 0, line = 'rgba(255,255,255,0.55)', glass = '#C9CACF', core = '#FFF6E8', warm = '#F2A44A', size = 0.72, x, y }) => {
+}> = ({ at = 0, line = 'rgba(255,255,255,0.55)', glass = '#D0CAC0', core = '#FDF6EC', warm = '#F99797', size = 0.72, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const id = useUid('wiretetra');
@@ -84,7 +84,7 @@ export const WireTetra: React.FC<{
             <stop offset="1" stopColor={warm} stopOpacity={0} />
           </radialGradient>
           <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="0">
-            {['#FF6B6B', '#FFC66B', '#FFF27A', '#7BE0FF', '#8C9BFF'].map((c, i) => (
+            {['#E46F6F', '#F99797', '#F99797', '#9AA6F3', '#6F7BD9'].map((c, i) => (
               <stop key={c} offset={i / 4} stopColor={c} stopOpacity={0.5} />
             ))}
           </linearGradient>

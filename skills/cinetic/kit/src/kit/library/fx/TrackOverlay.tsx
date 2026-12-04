@@ -44,7 +44,7 @@ export const TrackOverlay: React.FC<{
   /** The name pill's fill and ink (targets with a `name`, when `labels` is off). */
   pill?: string;
   pillInk?: string;
-}> = ({ at: start, track, color = '#FF3B4E', dot = '#FFB020', line = 'rgba(255,255,255,0.75)', labels = true, arcs = true, guides = false, corners = false, size = 24, leaveAt, pill = 'rgba(255,255,255,0.94)', pillInk = '#14161A' }) => {
+}> = ({ at: start, track, color = '#E46F6F', dot = '#F99797', line = 'rgba(255,255,255,0.75)', labels = true, arcs = true, guides = false, corners = false, size = 24, leaveAt, pill = 'rgba(255,255,255,0.94)', pillInk = '#1A254A' }) => {
   const frame = useCurrentFrame();
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   if (frame < start || (leaveAt !== undefined && frame >= leaveAt)) return null;
@@ -142,7 +142,7 @@ export const TrackOverlay: React.FC<{
                 padding: `0 ${size * 0.55}px 0 ${size * 0.42}px`,
                 borderRadius: size * 0.75,
                 background: pill,
-                boxShadow: '0 2px 8px rgba(0,0,0,0.14)',
+                boxShadow: '0 2px 8px rgba(20,26,51,0.14)',
                 fontFamily: fonts.inter,
                 fontSize: size,
                 fontWeight: 560,

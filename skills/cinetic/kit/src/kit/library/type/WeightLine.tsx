@@ -61,7 +61,7 @@ export const WeightLine: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, gap = 9, times, size = 120, color = '#141414', born, land = 2, blur = 18, dur = 8, recentre = 9, block, leaveAt, leave = 8, x, y, font = fonts.inter, weight = 600 }) => {
+}> = ({ text, at = 0, gap = 9, times, size = 120, color = '#192449', born, land = 2, blur = 18, dur = 8, recentre = 9, block, leaveAt, leave = 8, x, y, font = fonts.inter, weight = 600 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.025em', lineHeight: 1.2 } as const;

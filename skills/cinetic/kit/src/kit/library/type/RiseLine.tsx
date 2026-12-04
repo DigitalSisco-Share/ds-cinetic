@@ -42,7 +42,7 @@ export const RiseLine: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, gap = 3, dur = 14, swap, leaveAt, maxWidth, size = 120, color = '#141414', swapColor, born, x, y, font = fonts.inter, weight = 550 }) => {
+}> = ({ text, at = 0, gap = 3, dur = 14, swap, leaveAt, maxWidth, size = 120, color = '#192449', swapColor, born, x, y, font = fonts.inter, weight = 550 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.025em', lineHeight: 1.25 } as const;

@@ -1,6 +1,6 @@
 // OrbitLines (ground, enter / idle): on a warm flat ground, two hairline circles larger than the frame start as one,
 // part, then turn as a pair and keep turning slowly under the type, so an empty ground never stands still.
-// Numbers: 1 px #D9D7D2 on #F3F2EE; radius 0.32 of the width; one circle fades in over 2 f, the two part vertically
+// Numbers: 1 px #DCD6CD on #F7F1E7; radius 0.32 of the width; one circle fades in over 2 f, the two part vertically
 // to 0.7 of the height apart in 7 f (expo out), the pair turns 60 degrees over 11 f (expo out), then drifts 0.15
 // degree a frame.
 // Caution: the circles must stay faint (about 8 % contrast) and mostly off-frame; the line of type, not the circles,
@@ -25,7 +25,7 @@ export const OrbitLines: React.FC<{
   /** Degrees a frame it keeps turning. */
   drift?: number;
   count?: number;
-}> = ({ at = 0, ground = '#F3F2EE', color = '#D9D7D2', r = 0.32, sep = 0.7, turn = 60, drift = 0.15, count = 2 }) => {
+}> = ({ at = 0, ground = '#F7F1E7', color = '#DCD6CD', r = 0.32, sep = 0.7, turn = 60, drift = 0.15, count = 2 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const u = unit(Math.min(W, H));

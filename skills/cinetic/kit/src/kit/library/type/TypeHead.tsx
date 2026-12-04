@@ -54,7 +54,7 @@ export const TypeHead: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, cps = 25, typed = 0, by = 'letter', accent = '#2F6BE0', hold, settle, caret = false, align = 'center', size = 64, color = '#141414', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 3 }) => {
+}> = ({ text, at = 0, cps = 25, typed = 0, by = 'letter', accent = '#6F7BD9', hold, settle, caret = false, align = 'center', size = 64, color = '#192449', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 3 }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.015em', lineHeight: 1.2 } as const;

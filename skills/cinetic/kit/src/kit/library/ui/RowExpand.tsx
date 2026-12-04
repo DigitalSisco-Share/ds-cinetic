@@ -118,9 +118,9 @@ const RowExpandInner: React.FC<{
     { icon: 'Archive', label: 'Archive' },
   ],
   labels = [
-    { color: '#E8892A', label: 'Finance' },
-    { color: '#3D6BFF', label: 'Clients' },
-    { color: '#D9534A', label: 'Urgent' },
+    { color: '#E46F6F', label: 'Finance' },
+    { color: '#6F7BD9', label: 'Clients' },
+    { color: '#E46F6F', label: 'Urgent' },
   ],
   listTitle = 'Inbox',
   newCount = '12 new',
@@ -215,7 +215,7 @@ const RowExpandInner: React.FC<{
             title={title}
             mark={mark}
             icon="Mail"
-            colors={['#5B86FF', '#2350E6']}
+            colors={['#6F7BD9', '#6F7BD9']}
             sideW={sideW}
             sidebar={<PaneSidebar L={L} items={folders} size={s} heading="Labels" more={labels} />}
             right={
@@ -241,7 +241,7 @@ const RowExpandInner: React.FC<{
                 width: box.w,
                 height: box.h,
                 borderRadius: box.r,
-                background: o > 0.001 ? L.surface : mixColor(L.surface, L.dark ? '#FFFFFF' : '#111318', hv * (L.dark ? 0.05 : 0.045)),
+                background: o > 0.001 ? L.surface : mixColor(L.surface, L.dark ? '#FFFFFF' : '#192348', hv * (L.dark ? 0.05 : 0.045)),
                 boxShadow: o > 0.001 ? (surfaceStyle(L, mix(o, 1, 6), 0).boxShadow as string) : undefined,
                 border: o > 0.001 ? `1px solid ${L.line}` : '1px solid transparent',
                 boxSizing: 'border-box',
@@ -285,7 +285,7 @@ const RowExpandInner: React.FC<{
                           borderRadius: s * 0.55,
                           boxSizing: 'border-box',
                           background: k === 0 ? mixColor(L.accent, '#000000', hoverReply * 0.12) : 'transparent',
-                          border: k === 0 ? 'none' : `1px solid ${L.dark ? 'rgba(255,255,255,0.12)' : 'rgba(17,19,24,0.12)'}`,
+                          border: k === 0 ? 'none' : `1px solid ${L.dark ? 'rgba(255,255,255,0.12)' : 'rgba(25,35,72,0.12)'}`,
                           boxShadow: k === 0 ? `0 ${s * 0.25}px ${s * 0.7}px -${s * 0.3}px ${L.accent}` : undefined,
                           color: k === 0 ? L.accentInk : L.ink,
                           fontSize: s * 0.92,

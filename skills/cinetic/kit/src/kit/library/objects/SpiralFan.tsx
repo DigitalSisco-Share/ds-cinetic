@@ -24,7 +24,7 @@ export const SpiralFan: React.FC<{
   seed?: number;
   x?: number;
   y?: number;
-}> = ({ cards, at = 0, count = 32, color = '#EE5A2A', card = 0.075, seed = 7, x, y }) => {
+}> = ({ cards, at = 0, count = 32, color = '#E46F6F', card = 0.075, seed = 7, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

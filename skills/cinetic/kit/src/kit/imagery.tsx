@@ -152,11 +152,11 @@ export const Compare: React.FC<{
     <div style={{ position: 'relative', width: w, height: h, overflow: 'hidden' }}>
       <AbsoluteFill>{before}</AbsoluteFill>
       <AbsoluteFill style={{ clipPath: `inset(0 0 0 ${x}px)` }}>{after}</AbsoluteFill>
-      <div style={{ position: 'absolute', left: x - 1.5, top: 0, width: 3, height: h, background: line, boxShadow: '0 0 20px rgba(0,0,0,.35)' }} />
+      <div style={{ position: 'absolute', left: x - 1.5, top: 0, width: 3, height: h, background: line, boxShadow: '0 0 20px rgba(20,26,51,.35)' }} />
       {handle && (
-        <div style={{ position: 'absolute', left: x - 26, top: h / 2 - 26, width: 52, height: 52, borderRadius: 26, background: line, boxShadow: '0 8px 24px rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-          <div style={{ width: 0, height: 0, borderTop: '7px solid transparent', borderBottom: '7px solid transparent', borderRight: '9px solid #111' }} />
-          <div style={{ width: 0, height: 0, borderTop: '7px solid transparent', borderBottom: '7px solid transparent', borderLeft: '9px solid #111' }} />
+        <div style={{ position: 'absolute', left: x - 26, top: h / 2 - 26, width: 52, height: 52, borderRadius: 26, background: line, boxShadow: '0 8px 24px rgba(20,26,51,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <div style={{ width: 0, height: 0, borderTop: '7px solid transparent', borderBottom: '7px solid transparent', borderRight: '9px solid #182347' }} />
+          <div style={{ width: 0, height: 0, borderTop: '7px solid transparent', borderBottom: '7px solid transparent', borderLeft: '9px solid #182347' }} />
         </div>
       )}
       {labels && (
@@ -245,7 +245,7 @@ export const Selection: React.FC<{
             width: hs,
             height: hs,
             boxSizing: 'border-box',
-            ...(soft ? { background: '#FFFFFF', border: `2px solid ${color}`, borderRadius: hs / 2, boxShadow: '0 1px 4px rgba(0,0,0,.18)' } : { background: color }),
+            ...(soft ? { background: '#FFFFFF', border: `2px solid ${color}`, borderRadius: hs / 2, boxShadow: '0 1px 4px rgba(20,26,51,.18)' } : { background: color }),
             opacity: clamp(p * 2),
           }}
         />

@@ -76,7 +76,7 @@ export const Pointer: React.FC<{
    */
   touch?: boolean;
   bow?: number;
-}> = ({ keys, clicks = [], size = 64, start: startIn, at: atIn, exitAt, color = '#111216', outline = '#FFFFFF', ring = '#8FB0FF', hand = false, touch = false, bow = 0.14, exitDur = 14 }) => {
+}> = ({ keys, clicks = [], size = 64, start: startIn, at: atIn, exitAt, color = '#192347', outline = '#FFFFFF', ring = '#6F7BD9', hand = false, touch = false, bow = 0.14, exitDur = 14 }) => {
   const start = startIn ?? atIn ?? keys[0].f;
   const frame = useUiFrame();
   if (frame < start) return null;

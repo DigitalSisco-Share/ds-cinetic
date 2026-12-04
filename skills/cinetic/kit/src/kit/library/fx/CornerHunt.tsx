@@ -29,7 +29,7 @@ export const CornerHunt: React.FC<{
   n?: number;
   settle?: boolean;
   seed?: number;
-}> = ({ at, until, w, h, x, y, boxes = [[1.4, 3.8], [4.1, 5.1], [2.6, 5.1]], size, color = '#111215', n = 2, settle = true, seed = 4 }) => {
+}> = ({ at, until, w, h, x, y, boxes = [[1.4, 3.8], [4.1, 5.1], [2.6, 5.1]], size, color = '#192347', n = 2, settle = true, seed = 4 }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (frame < at) return null;

@@ -31,7 +31,7 @@ export const PlateSqueeze: React.FC<{
   x?: number;
   y?: number;
   echo?: boolean;
-}> = ({ at = 0, color = '#3A6BF2', mark, markScale = 1.8, plate = 0.124, radius = 0.12, x, y, echo = true }) => {
+}> = ({ at = 0, color = '#6F7BD9', mark, markScale = 1.8, plate = 0.124, radius = 0.12, x, y, echo = true }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const cx = x ?? W / 2;

@@ -35,7 +35,7 @@ const SkeletonSweepInner: React.FC<{
    */
   plate?: boolean | string;
   speed?: number;
-}> = ({ L, lines, at: start, sweepAt, ghost = '#F2A7C3', band = '#F0A24A', x: xIn, y: yIn, w: wIn, size: sizeIn, plate, speed = 1 }) => {
+}> = ({ L, lines, at: start, sweepAt, ghost = '#F99797', band = '#F99797', x: xIn, y: yIn, w: wIn, size: sizeIn, plate, speed = 1 }) => {
   const { width: W, height: H } = useVideoConfig();
   const frame = start + (useUiFrame() - start) * speed;
   const s = sizeIn ?? Math.min(W, H) * 0.026;

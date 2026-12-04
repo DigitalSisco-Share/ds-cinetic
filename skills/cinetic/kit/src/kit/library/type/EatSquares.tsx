@@ -30,7 +30,7 @@ export const EatSquares: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, per = 1, count = 4, size = 96, color = '#E8522B', square, leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
+}> = ({ text, at = 0, per = 1, count = 4, size = 96, color = '#E46F6F', square, leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1.2 } as const;

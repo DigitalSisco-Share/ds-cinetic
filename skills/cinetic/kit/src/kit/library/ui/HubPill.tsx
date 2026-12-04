@@ -29,7 +29,7 @@ export type HubTile = {
 };
 
 // the walk of a fresh word: gold, rose, coral, slate blue, blue, navy, then the ink (2 f a step); no green on the way
-const WALK = ['#E8B65A', '#E06A7A', '#EE8A6A', '#8594B8', '#4C7BD8', '#24305A'];
+const WALK = ['#F99797', '#E46F6F', '#F99797', '#6F7BD9', '#6F7BD9', '#23305E'];
 
 const HubPillInner: React.FC<{
   L: Look;
@@ -89,7 +89,7 @@ const HubPillInner: React.FC<{
         if (fly >= 1) return null;
         return (
           <div key={i} style={{ position: 'absolute', left: 0, top: 0, width: tileS, height: tileS, transform: `translate(${x + fx - tileS / 2}px, ${y + fy - tileS / 2}px) scale(${sc})`, opacity: clamp(pop * 1.6), filter: fly > 0.6 ? `blur(${(fly - 0.6) * 14}px)` : undefined }}>
-            <div style={{ position: 'absolute', inset: 0, borderRadius: tileS * 0.22, background: L.surface, border: `${Math.max(1.5, tileS * 0.017)}px solid ${L.dark ? 'rgba(255,255,255,0.14)' : '#DADADA'}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: L.dark ? '0 6px 18px rgba(0,0,0,0.35)' : '0 1px 1px rgba(17,19,24,0.04), 0 6px 16px rgba(17,19,24,0.05)' }}>
+            <div style={{ position: 'absolute', inset: 0, borderRadius: tileS * 0.22, background: L.surface, border: `${Math.max(1.5, tileS * 0.017)}px solid ${L.dark ? 'rgba(255,255,255,0.14)' : '#DFD9D0'}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: L.dark ? '0 6px 18px rgba(20,26,51,0.35)' : '0 1px 1px rgba(25,35,72,0.04), 0 6px 16px rgba(25,35,72,0.05)' }}>
               {t.mark ?? <Icon name={t.icon ?? 'Box'} size={tileS * 0.48} color={t.dot} stroke={2.1} />}
             </div>
             <div style={{ position: 'absolute', left: tileS / 2 - dotS / 2, top: tileS - dotS * 0.35, width: dotS, height: dotS, borderRadius: dotS, background: t.dot, boxShadow: `0 0 0 ${dotS * 0.18}px ${L.ground}` }} />

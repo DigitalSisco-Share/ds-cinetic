@@ -39,7 +39,7 @@ export const TiltScroll: React.FC<{
   top?: number;
   ground?: string;
   children: React.ReactNode;
-}> = ({ at, speed = 7, ramp = 12, rushAt, w, tilt = 8, turn = -6, roll = -1.5, top, ground = '#0B0F18', children }) => {
+}> = ({ at, speed = 7, ramp = 12, rushAt, w, tilt = 8, turn = -6, roll = -1.5, top, ground = '#182245', children }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const id = useUid('tscroll');
@@ -56,7 +56,7 @@ export const TiltScroll: React.FC<{
         </filter>
       </svg>
       <AbsoluteFill style={{ transformStyle: 'preserve-3d', transform: `rotateX(${tilt}deg) rotateY(${turn}deg) rotateZ(${roll}deg)`, transformOrigin: '50% 40%' }}>
-        <div style={{ position: 'absolute', left: (W - pw) / 2, top: (top ?? H * 0.08) - y, width: pw, filter: smear > 0.4 ? `url(#${id})` : undefined, boxShadow: '0 40px 120px rgba(0,0,0,0.5)' }}>{children}</div>
+        <div style={{ position: 'absolute', left: (W - pw) / 2, top: (top ?? H * 0.08) - y, width: pw, filter: smear > 0.4 ? `url(#${id})` : undefined, boxShadow: '0 40px 120px rgba(20,26,51,0.5)' }}>{children}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );

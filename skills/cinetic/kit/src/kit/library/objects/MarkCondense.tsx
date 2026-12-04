@@ -23,7 +23,7 @@ export const MarkCondense: React.FC<{
   radius?: number;
   x?: number;
   y?: number;
-}> = ({ mark, at = 0, size, line = '#3C8DF0', radius = 0.22, x, y }) => {
+}> = ({ mark, at = 0, size, line = '#6F7BD9', radius = 0.22, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const id = useUid('markcondense');

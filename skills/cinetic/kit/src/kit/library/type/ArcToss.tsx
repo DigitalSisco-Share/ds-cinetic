@@ -29,7 +29,7 @@ export const ArcToss: React.FC<{
   font?: string;
   weight?: number;
   leaveAt?: number;
-}> = ({ text, at = 0, lag = 1.2, dur = 9, size = 220, color = '#F2F2F0', x, y, font = fonts.inter, weight = 600, leaveAt }) => {
+}> = ({ text, at = 0, lag = 1.2, dur = 9, size = 220, color = '#F7F1E7', x, y, font = fonts.inter, weight = 600, leaveAt }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.025em', lineHeight: 1.1 } as const;

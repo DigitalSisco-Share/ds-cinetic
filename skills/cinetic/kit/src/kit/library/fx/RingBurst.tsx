@@ -25,7 +25,7 @@ export const RingBurst: React.FC<{
   /** Dot pitch in px (default 1.5 % of the frame's short side). */
   pitch?: number;
   dim?: number;
-}> = ({ at, dur = 16, x, y, from = 40, to, color = '#F07A2E', pitch, dim = 0 }) => {
+}> = ({ at, dur = 16, x, y, from = 40, to, color = '#E46F6F', pitch, dim = 0 }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const cx = x ?? W / 2;

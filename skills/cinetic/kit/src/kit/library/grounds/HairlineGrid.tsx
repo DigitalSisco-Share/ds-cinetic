@@ -1,6 +1,6 @@
 // HairlineGrid (ground, build / idle): a white canvas ruled by 1 px hairlines that grow out of the centre crossing,
 // tiny marks at the crossings, and a few accent blocks that hop from cell to cell by cuts.
-// Numbers: lines #E5E5E5 at 1 px, cells 13 % of the height (a layout grid) or 3 % (graph paper); the centre lines
+// Numbers: lines #EAE4DB at 1 px, cells 13 % of the height (a layout grid) or 3 % (graph paper); the centre lines
 // first, each next line 2 f later, 16 f each; blocks fill one cell and hop to a neighbour every 6 f.
 // Caution: the structure must stay quiet (about 10 % contrast); one accent, used as a mark, never as decoration.
 // Catalogue: ../catalog/ground.ts; props and recipe: references/library-grounds.md.
@@ -62,7 +62,7 @@ export const HairlineGrid: React.FC<{
   /** Half-size in cells of the box round the centre the blocks keep out of. */
   clear?: [number, number];
   seed?: number;
-}> = ({ at = 0, dur = 16, ground = '#FFFFFF', color = '#E5E5E5', cell = 0.13, dash = 0, marks = 'diamond', markColor, drift = [0, 0], blocks = 0, accent = '#2A4BF2', step = 6, clear = [2, 1], seed = 1 }) => {
+}> = ({ at = 0, dur = 16, ground = '#FFFFFF', color = '#EAE4DB', cell = 0.13, dash = 0, marks = 'diamond', markColor, drift = [0, 0], blocks = 0, accent = '#6F7BD9', step = 6, clear = [2, 1], seed = 1 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const u = unit(Math.min(W, H));

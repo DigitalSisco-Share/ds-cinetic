@@ -35,7 +35,7 @@ export const TagSlap: React.FC<{
   leaveAt?: number;
   font?: string;
   weight?: number;
-}> = ({ tags, color = '#F0582A', ink = '#FFFFFF', size = 0.075, arrow = true, leaveAt, font = fonts.inter, weight = 600 }) => {
+}> = ({ tags, color = '#E46F6F', ink = '#FFFFFF', size = 0.075, arrow = true, leaveAt, font = fonts.inter, weight = 600 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   if (leaveAt !== undefined && frame >= leaveAt) return null;

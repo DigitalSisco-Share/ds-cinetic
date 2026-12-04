@@ -12,15 +12,15 @@ import { IMG, Pic } from './scenes';
 
 /** The corner label every segment here draws: the piece's number and name. */
 export const Label: React.FC<{ n: number; name: string; dark?: boolean }> = ({ n, name, dark }) => (
-  <div style={{ position: 'absolute', left: 56, bottom: 34, fontFamily: fonts.inter, fontSize: 26, fontWeight: 500, color: dark ? 'rgba(255,255,255,0.55)' : 'rgba(17,19,24,0.45)', zIndex: 500 }}>
+  <div style={{ position: 'absolute', left: 56, bottom: 34, fontFamily: fonts.inter, fontSize: 26, fontWeight: 500, color: dark ? 'rgba(255,255,255,0.55)' : 'rgba(25,35,72,0.45)', zIndex: 500 }}>
     <span style={{ fontVariantNumeric: 'tabular-nums', marginRight: 12, opacity: 0.7 }}>{n}</span>
     {name}
   </div>
 );
 
 const PICS = Object.values(IMG).map((f) => `img/${f}`);
-const CREAM = '#F3EEE6';
-const NAVY = '#16233A';
+const CREAM = '#F4EEE4';
+const NAVY = '#23305E';
 
 /** An invented mark: a split disc, its right half lifted a step (size: its height). */
 export const SplitDisc: React.FC<{ size: number; color?: string; p?: number }> = ({ size, color = NAVY, p = 1 }) => {
@@ -49,49 +49,49 @@ const DealtStackDemo = on('#FFFFFF', false, <DealtStack pics={PICS} at={2} befor
 const BlobMergeDemo = on(CREAM, false, <BlobMerge at={2} color={NAVY} mark={<SplitDisc size={190} />} />);
 const LockupTypeDemo = on(CREAM, false, <LockupType at={0} name="Halden" mark={(p) => <SplitDisc size={118} p={p} />} markW={128} hold={16} build={10} color={NAVY} />);
 const CubeSplitDemo = on('#FFFFFF', false, <CubeSplit at={2} side={0.08} />);
-const SquareTunnelDemo = on('#F7F5F1', false, <SquareTunnel at={4} color="#F0541E" />);
-const PixelMarkDemo = on('#060607', true, <PixelMark at={2} />);
+const SquareTunnelDemo = on('#FBF4EB', false, <SquareTunnel at={4} color="#E46F6F" />);
+const PixelMarkDemo = on('#151E3F', true, <PixelMark at={2} />);
 /** An invented glyph for the tile: two stacked chevrons. */
 const Chevrons: React.FC<{ size: number }> = ({ size }) => (
   <svg width={size} height={size} viewBox="0 0 10 10">
     <path d="M2 3.2 L5 5.6 L8 3.2 M2 5.6 L5 8 L8 5.6" stroke="#fff" strokeWidth={1.35} fill="none" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-const TumbleLockupDemo = on('#FFFFFF', false, <TumbleLockup at={4} name="Tandem" glyph={<Chevrons size={70} />} color="#E8452C" />);
+const TumbleLockupDemo = on('#FFFFFF', false, <TumbleLockup at={4} name="Tandem" glyph={<Chevrons size={70} />} color="#E46F6F" />);
 
-const DotRingDemo = on('#0C0D10', true, <DotRing at={2} label="linked" />);
-const CurlRingDemo = on('#F6F3EE', false, <CurlRing pics={PICS} at={2} />);
+const DotRingDemo = on('#172144', true, <DotRing at={2} label="linked" />);
+const CurlRingDemo = on('#F9F3E9', false, <CurlRing pics={PICS} at={2} />);
 const TOOLS = [
   { label: 'Notes', icon: 'StickyNote' }, { label: 'Mail', icon: 'Mail' }, { label: 'Sheets', icon: 'Sheet' }, { label: 'Calendar', icon: 'Calendar' },
   { label: 'Chat', icon: 'MessageSquare' }, { label: 'Docs', icon: 'FileText' }, { label: 'Tasks', icon: 'ListChecks' }, { label: 'Files', icon: 'Folder' }, { label: 'Drive', icon: 'Cloud' },
 ];
-const lineStyle: React.CSSProperties = { position: 'absolute', left: 0, right: 0, top: '50%', transform: 'translateY(-50%)', textAlign: 'center', fontFamily: fonts.inter, fontSize: 64, fontWeight: 520, letterSpacing: '-0.02em', color: '#17181C', zIndex: 20 };
+const lineStyle: React.CSSProperties = { position: 'absolute', left: 0, right: 0, top: '50%', transform: 'translateY(-50%)', textAlign: 'center', fontFamily: fonts.inter, fontSize: 64, fontWeight: 520, letterSpacing: '-0.02em', color: '#1B254C', zIndex: 20 };
 const PillLine: React.FC = () => {
   const f = useCurrentFrame();
   return <div style={lineStyle}>{f < 44 ? 'Across nine open tabs' : 'None of them talk'}</div>;
 };
 const PillBurstDemo = on('#FFFFFF', false, <><PillBurst items={TOOLS} at={2} fallAt={44} ground="#FFFFFF" size={38} /><PillLine /></>);
-const CellStackDemo = on('#F2F2F0', false, (
+const CellStackDemo = on('#F7F1E7', false, (
   <>
     <div style={{ ...lineStyle, top: '22%', fontSize: 60 }}>Reading your whole library</div>
     <CellStack at={2} radius={0.24} cell={0.026} y={600} />
-    <div style={{ ...lineStyle, top: '87%', fontSize: 30, fontWeight: 500, color: '#6B6F78' }}>1,204 files indexed</div>
+    <div style={{ ...lineStyle, top: '87%', fontSize: 30, fontWeight: 500, color: '#6A6F7C' }}>1,204 files indexed</div>
   </>
 ));
 const DiagonalStreamDemo = on('#FFFFFF', false, (
   <>
     <DiagonalStream pics={PICS} at={0} />
-    <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', padding: '22px 52px', borderRadius: 999, background: '#FFFFFF', boxShadow: softShadow(4, '#FFFFFF'), fontFamily: fonts.inter, fontSize: 84, fontWeight: 600, letterSpacing: '-0.03em', color: '#17181C', zIndex: 3000 }}>Collected</div>
+    <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', padding: '22px 52px', borderRadius: 999, background: '#FFFFFF', boxShadow: softShadow(4, '#FFFFFF'), fontFamily: fonts.inter, fontSize: 84, fontWeight: 600, letterSpacing: '-0.03em', color: '#1B254C', zIndex: 3000 }}>Collected</div>
   </>
 ));
-const BlockPrintDemo = on('#ECEEF1', false, (
+const BlockPrintDemo = on('#F3EDE3', false, (
   <>
     <BlockPrint pics={PICS} at={2} layout="corners" />
     <div style={{ ...lineStyle, fontSize: 96, fontWeight: 620, letterSpacing: '-0.035em' }}>The spring issue</div>
   </>
 ));
-const MarkDollyDemo = on('#EEF1F6', false, <MarkDolly at={2} flat={ARCH_SVG(504)} />);
-const PixelatePortraitDemo = on('#15110D', true, <PixelatePortrait src={PICS[3]} at={2} />);
+const MarkDollyDemo = on('#F6F0E6', false, <MarkDolly at={2} flat={ARCH_SVG(504)} />);
+const PixelatePortraitDemo = on('#192347', true, <PixelatePortrait src={PICS[3]} at={2} />);
 const PixelCells: React.FC<{ size: number }> = ({ size }) => (
   <svg width={size} height={size} viewBox="0 0 5 5">
     {[[0, 4], [1, 3], [2, 2], [3, 1], [4, 0], [2, 0], [3, 0], [4, 1], [4, 2]].map(([x, y]) => (
@@ -99,51 +99,51 @@ const PixelCells: React.FC<{ size: number }> = ({ size }) => (
     ))}
   </svg>
 );
-const PlateSqueezeDemo = on('#FFFFFF', false, <PlateSqueeze at={6} color="#3A6BF2" mark={<PixelCells size={70} />} />);
+const PlateSqueezeDemo = on('#FFFFFF', false, <PlateSqueeze at={6} color="#6F7BD9" mark={<PixelCells size={70} />} />);
 const IrisFrom: React.FC = () => (
-  <AbsoluteFill style={{ background: '#F1EFEA' }}>
+  <AbsoluteFill style={{ background: '#F5EEE5' }}>
     <div style={{ ...lineStyle, fontSize: 56 }}>Every idea, kept in one place</div>
   </AbsoluteFill>
 );
 const IrisTo: React.FC = () => (
-  <AbsoluteFill style={{ background: '#F4EEE9' }}>
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '27%', background: '#E8503F', borderTopLeftRadius: '60% 40%', borderTopRightRadius: '40% 30%' }} />
-    <div style={{ ...lineStyle, top: '44%', fontSize: 230, fontWeight: 700, letterSpacing: '-0.05em', color: '#1A0F0E' }}>nooka</div>
+  <AbsoluteFill style={{ background: '#F5EEE5' }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '27%', background: '#E46F6F', borderTopLeftRadius: '60% 40%', borderTopRightRadius: '40% 30%' }} />
+    <div style={{ ...lineStyle, top: '44%', fontSize: 230, fontWeight: 700, letterSpacing: '-0.05em', color: '#192348' }}>nooka</div>
   </AbsoluteFill>
 );
-const PixelIrisDemo = on('#F1EFEA', false, <PixelIris at={8} from={<IrisFrom />} to={<IrisTo />} />);
+const PixelIrisDemo = on('#F5EEE5', false, <PixelIris at={8} from={<IrisFrom />} to={<IrisTo />} />);
 
 const ConstructTypeDemo = on('#FFFFFF', false, <ConstructType at={2} name="Gridwell" />);
 const AppTile: React.FC<{ size: number }> = ({ size }) => (
-  <div style={{ width: size, height: size, borderRadius: size * 0.22, background: '#17181C', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{ARCH_SVG(size * 0.62, '#FFFFFF', '#8FA4BF')}</div>
+  <div style={{ width: size, height: size, borderRadius: size * 0.22, background: '#1B254C', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{ARCH_SVG(size * 0.62, '#FFFFFF', '#6F7BD9')}</div>
 );
-const MarkCondenseDemo = on('#EEF0F3', false, <MarkCondense at={2} mark={<AppTile size={300} />} size={324} />);
-const DotWaveDemo = on('#050506', true, <DotWave at={2} calmAt={36} />);
+const MarkCondenseDemo = on('#F5EFE5', false, <MarkCondense at={2} mark={<AppTile size={300} />} size={324} />);
+const DotWaveDemo = on('#141D3E', true, <DotWave at={2} calmAt={36} />);
 const ORBIT_ICONS: Array<[string, string, string]> = [
-  ['Calendar', '#FF8A5C', '#F0552B'], ['Mail', '#6FA8FF', '#2F6BFF'], ['Music', '#FF7FA0', '#E8406A'], ['Camera', '#9AA3B2', '#59616F'],
-  ['Map', '#5FC8F0', '#1E8FD0'], ['FileText', '#FFC65C', '#F09A1E'], ['MessageCircle', '#7FB2FF', '#3D74E8'],
+  ['Calendar', '#F99797', '#E46F6F'], ['Mail', '#6F7BD9', '#6F7BD9'], ['Music', '#F99797', '#E46F6F'], ['Camera', '#A4A2A0', '#5A6071'],
+  ['Map', '#9AA6F3', '#6F7BD9'], ['FileText', '#F99797', '#F99797'], ['MessageCircle', '#6F7BD9', '#6F7BD9'],
 ];
 const OrbitCentre: React.FC = () => (
-  <div style={{ width: 520, height: 340, borderRadius: 40, background: '#FFFFFF', boxShadow: softShadow(5, '#DDE6F2'), padding: 40, boxSizing: 'border-box', fontFamily: fonts.inter }}>
-    <div style={{ fontSize: 34, fontWeight: 620, color: '#15171C' }}>Today</div>
+  <div style={{ width: 520, height: 340, borderRadius: 40, background: '#FFFFFF', boxShadow: softShadow(5, '#EAE4DA'), padding: 40, boxSizing: 'border-box', fontFamily: fonts.inter }}>
+    <div style={{ fontSize: 34, fontWeight: 620, color: '#1A254B' }}>Today</div>
     {['Standup moved to 10:30', 'Draft sent to Mira', 'Flight checked in'].map((r, i) => (
-      <div key={r} style={{ marginTop: 22, display: 'flex', alignItems: 'center', gap: 16, fontSize: 29, color: '#3A3F4A' }}>
-        <div style={{ width: 12, height: 12, borderRadius: 6, background: ['#2F6BFF', '#F0552B', '#1E8FD0'][i] }} />
+      <div key={r} style={{ marginTop: 22, display: 'flex', alignItems: 'center', gap: 16, fontSize: 29, color: '#363E57' }}>
+        <div style={{ width: 12, height: 12, borderRadius: 6, background: ['#6F7BD9', '#E46F6F', '#6F7BD9'][i] }} />
         {r}
       </div>
     ))}
   </div>
 );
-const OrbitRingDemo = on('#DDE6F2', false, <OrbitRing at={2} ry={0.2} centre={<OrbitCentre />} items={ORBIT_ICONS.map(([g, a, b]) => <AppIcon key={g} size={130} colors={[a, b]} glyph={<Icon name={g} size={60} color="#fff" />} />)} />);
-const WireTetraDemo = on('#030304', true, <WireTetra at={2} />);
+const OrbitRingDemo = on('#EAE4DA', false, <OrbitRing at={2} ry={0.2} centre={<OrbitCentre />} items={ORBIT_ICONS.map(([g, a, b]) => <AppIcon key={g} size={130} colors={[a, b]} glyph={<Icon name={g} size={60} color="#fff" />} />)} />);
+const WireTetraDemo = on('#131C3B', true, <WireTetra at={2} />);
 
 const FAN_ICONS = ['Box', 'Database', 'Globe', 'Cpu', 'Table', 'FileJson', 'Image', 'Layers'];
 const FanCard: React.FC<{ i: number }> = ({ i }) => {
   const kind = i % 4;
-  const bg = kind === 0 ? '#EE5A2A' : kind === 1 ? '#17181C' : kind === 2 ? '#FFFFFF' : '#E9E6E1';
-  const ink = kind === 0 || kind === 1 ? '#FFFFFF' : '#17181C';
+  const bg = kind === 0 ? '#E46F6F' : kind === 1 ? '#1B254C' : kind === 2 ? '#FFFFFF' : '#ECE6DC';
+  const ink = kind === 0 || kind === 1 ? '#FFFFFF' : '#1B254C';
   return (
-    <div style={{ width: '100%', height: '100%', background: bg, borderRadius: 6, boxShadow: '0 1px 2px rgba(0,0,0,0.12), 0 6px 18px rgba(0,0,0,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ width: '100%', height: '100%', background: bg, borderRadius: 6, boxShadow: '0 1px 2px rgba(20,26,51,0.12), 0 6px 18px rgba(20,26,51,0.10)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <Icon name={FAN_ICONS[i % FAN_ICONS.length]} size={46} color={ink} stroke={2.2} />
     </div>
   );
@@ -152,8 +152,8 @@ const SpiralLine: React.FC = () => {
   const f = useCurrentFrame();
   return f >= 20 ? <div style={{ ...lineStyle, fontSize: 58, fontWeight: 600, letterSpacing: '-0.025em' }}>Every format, one call</div> : null;
 };
-const SpiralFanDemo = on('#F7F6F4', false, <><SpiralFan at={2} card={0.1} cards={Array.from({ length: 12 }, (_, i) => <FanCard key={i} i={i} />)} /><SpiralLine /></>);
-const SlotSwapDemo = on('#F4F4F2', false, <SlotSwap pics={PICS} at={2} before="Every" after="kept" />);
+const SpiralFanDemo = on('#FCF5EB', false, <><SpiralFan at={2} card={0.1} cards={Array.from({ length: 12 }, (_, i) => <FanCard key={i} i={i} />)} /><SpiralLine /></>);
+const SlotSwapDemo = on('#F9F3E9', false, <SlotSwap pics={PICS} at={2} before="Every" after="kept" />);
 
 const DriftCard: React.FC<{ i: number }> = ({ i }) => {
   const w = [220, 170, 250, 190][i % 4];
@@ -165,7 +165,7 @@ const DriftCard: React.FC<{ i: number }> = ({ i }) => {
   );
 };
 const DriftChip: React.FC<{ icon: string; label: string }> = ({ icon, label }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 20px', borderRadius: 999, background: '#17181C', color: '#fff', fontFamily: fonts.inter, fontSize: 26, fontWeight: 500 }}>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 20px', borderRadius: 999, background: '#1B254C', color: '#fff', fontFamily: fonts.inter, fontSize: 26, fontWeight: 500 }}>
     <Icon name={icon} size={26} color="#fff" />
     {label}
   </div>
@@ -212,4 +212,4 @@ export const SEGMENTS: Segment[] = [
 ];
 
 export const reelObjectsDuration = reelDuration(SEGMENTS);
-export const ReelObjects: React.FC = () => <Reel film="library-objects" segments={SEGMENTS} background="#E9EBEF" />;
+export const ReelObjects: React.FC = () => <Reel film="library-objects" segments={SEGMENTS} background="#F0EAE0" />;

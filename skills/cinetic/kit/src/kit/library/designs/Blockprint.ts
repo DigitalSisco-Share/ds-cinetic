@@ -11,9 +11,9 @@ import type { Design } from './_shared';
 export const Blockprint: Design = {
   name: 'Blockprint',
   look: 'flat poster fields with isometric blocks',
-  palette: { ground: '#FF6B1A', surface: '#FFFFFF', ink: '#0B0B0C', muted: '#5A2A10', accent: '#0B0B0C', accentInk: '#FFFFFF', line: '#E05A12' },
-  accents: ['#2340E8', '#D6E8F7', '#0B0B0C', '#F1EEE6'],
-  grounds: ['tangerine field #FF6B1A', 'cobalt field #2340E8', 'sky field #D6E8F7 (type in #2D7FD0)', 'black #0B0B0C with a #1C1C1C grid', 'bone #F1EEE6'],
+  palette: { ground: '#E46F6F', surface: '#FFFFFF', ink: '#172043', muted: '#B42318', accent: '#172043', accentInk: '#FFFFFF', line: '#E46F6F' },
+  accents: ['#6F7BD9', '#EBE4DB', '#172043', '#F4EDE4'],
+  grounds: ['tangerine field #E46F6F', 'cobalt field #6F7BD9', 'sky field #EBE4DB (type in #6F7BD9)', 'black #172043 with a #1C274E grid', 'bone #F4EDE4'],
   groundPiece: 'IsoFloor',
   type: { sizes: { long: 0.07, mid: 0.1, short: 0.12 }, font: fonts.inter, scale: { statement: 110, heading: 34, body: 24, label: 18 }, weights: { statement: 450, heading: 500, body: 400 }, tracking: '-0.02em', display: 130, second: { font: fonts.mono, role: 'labels on square tags, as written' }, case: 'lower' },
   radii: { small: 0, card: 0, window: 0 },

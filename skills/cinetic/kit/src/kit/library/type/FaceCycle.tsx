@@ -45,7 +45,7 @@ export const FaceCycle: React.FC<{
   glide?: number;
   /** A slow drift and push on the finished line (default true). */
   idle?: boolean;
-}> = ({ text, at = 0, gap = 4, times, size = 64, color = '#141414', accent = '#2F6BE0', holds = [2, 4], align = 'center', flip, serif = false, leaveAt, x, y, font = fonts.inter, weight = 500, glide = 4, idle = true }) => {
+}> = ({ text, at = 0, gap = 4, times, size = 64, color = '#192449', accent = '#6F7BD9', holds = [2, 4], align = 'center', flip, serif = false, leaveAt, x, y, font = fonts.inter, weight = 500, glide = 4, idle = true }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.015em', lineHeight: 1.2 } as const;

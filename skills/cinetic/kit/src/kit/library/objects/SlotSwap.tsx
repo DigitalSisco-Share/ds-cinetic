@@ -25,7 +25,7 @@ export const SlotSwap: React.FC<{
   seed?: number;
   x?: number;
   y?: number;
-}> = ({ pics, at = 0, before = '', after = '', gaps = [7, 6, 6, 5, 5, 4, 4, 4], ink = '#16181D', ground = '#F4F4F2', size, seed = 9, x, y }) => {
+}> = ({ pics, at = 0, before = '', after = '', gaps = [7, 6, 6, 5, 5, 4, 4, 4], ink = '#1B254B', ground = '#F9F3E9', size, seed = 9, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

@@ -11,7 +11,7 @@ import { ease, logScale, at as prog } from '../../motion';
 import { useTextLayout } from '../../type';
 import { absCentre, FrameCanvas, hash, useRaster } from './_shared';
 
-const LIGHT_HUES = ['#FFFFFF', '#FFE45C', '#FF5FA2', '#3FD3F2', '#7FB0FF', '#FF8A3D', '#F4F4F4'];
+const LIGHT_HUES = ['#FFFFFF', '#F99797', '#E46F6F', '#A8D0E6', '#6F7BD9', '#F99797', '#FAF3E9'];
 
 const SCRAMBLE = '&@/\\[]{}<>+%#1?!';
 
@@ -41,7 +41,7 @@ export const LightWord: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, resolveAt, decode = 24, size = 230, pitch = 34, hues = LIGHT_HUES, ground = '#050505', bulge = 0.22, x, y, font = fonts.inter, weight = 500, seed = 19 }) => {
+}> = ({ text, at = 0, resolveAt, decode = 24, size = 230, pitch = 34, hues = LIGHT_HUES, ground = '#141D3D', bulge = 0.22, x, y, font = fonts.inter, weight = 500, seed = 19 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1 } as const;
@@ -126,7 +126,7 @@ export const LightWord: React.FC<{
             // the word as white lights, the same size and place as the label
             const ox = cx - R.w / 2;
             const oy = cy - R.h / 2;
-            ctx.fillStyle = '#F4F4F2';
+            ctx.fillStyle = '#F9F3E9';
             R.cells.forEach((c, n) => {
               const pop = frame - res - (hash(n, seed + 2) < 0.5 ? 0 : 1);
               if (pop < 0) return;

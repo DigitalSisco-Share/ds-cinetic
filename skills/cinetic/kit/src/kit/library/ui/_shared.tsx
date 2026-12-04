@@ -24,29 +24,29 @@ export type Look = {
   font: string;
 };
 
-export const lookLight = (accent = '#2B5BFF', ground = '#EEF0F3'): Look => ({
+export const lookLight = (accent = '#6F7BD9', ground = '#F5EFE5'): Look => ({
   dark: false,
   ground,
   surface: '#FFFFFF',
-  ink: '#111318',
-  muted: '#6A7079',
-  faint: '#A3A8B0',
-  line: 'rgba(17,19,24,0.07)',
-  fill: '#F2F3F5',
+  ink: '#192348',
+  muted: '#6B6F7C',
+  faint: '#AAA7A4',
+  line: 'rgba(25,35,72,0.07)',
+  fill: '#F8F2E8',
   accent,
   accentInk: '#FFFFFF',
   font: 'Inter Variable, Inter, sans-serif',
 });
 
-export const lookDark = (accent = '#4F7BFF', ground = '#0C0D10'): Look => ({
+export const lookDark = (accent = '#6F7BD9', ground = '#172144'): Look => ({
   dark: true,
   ground,
-  surface: '#1B1C21',
-  ink: '#F3F4F6',
-  muted: '#9EA3AD',
-  faint: '#6B707A',
+  surface: '#1C274E',
+  ink: '#F9F3E9',
+  muted: '#A4A2A1',
+  faint: '#6B6F7C',
   line: 'rgba(255,255,255,0.08)',
-  fill: '#26282E',
+  fill: '#1F2B56',
   accent,
   accentInk: '#FFFFFF',
   font: 'Inter Variable, Inter, sans-serif',
@@ -100,7 +100,7 @@ export const surfaceStyle = (L: Look, level = 3, radius = 32): React.CSSProperti
 });
 
 /** A product glyph: a squircle tile with a two-stop gradient and a Lucide icon, or a letter (never a brand look-alike). */
-export const Glyph: React.FC<{ icon?: string; letter?: string; colors?: [string, string]; size?: number }> = ({ icon, letter, colors = ['#3D6BFF', '#1E46D8'], size = 76 }) => (
+export const Glyph: React.FC<{ icon?: string; letter?: string; colors?: [string, string]; size?: number }> = ({ icon, letter, colors = ['#6F7BD9', '#6F7BD9'], size = 76 }) => (
   <AppIcon
     size={size}
     colors={colors}
@@ -117,7 +117,7 @@ export const Glyph: React.FC<{ icon?: string; letter?: string; colors?: [string,
 );
 
 /** A round letter avatar (a person). */
-export const Face: React.FC<{ name: string; color?: string; size?: number }> = ({ name, color = '#C8692E', size = 64 }) => (
+export const Face: React.FC<{ name: string; color?: string; size?: number }> = ({ name, color = '#E46F6F', size = 64 }) => (
   <div
     style={{
       width: size,
@@ -176,8 +176,8 @@ export const KeyHint: React.FC<{ L: Look; k: string; size?: number; style?: Reac
       padding: `0 ${size * 0.4}px`,
       boxSizing: 'border-box',
       borderRadius: size * 0.38,
-      border: `1px solid ${L.dark ? 'rgba(255,255,255,0.12)' : 'rgba(17,19,24,0.12)'}`,
-      boxShadow: `inset 0 -1.5px 0 ${L.dark ? 'rgba(0,0,0,0.35)' : 'rgba(17,19,24,0.08)'}`,
+      border: `1px solid ${L.dark ? 'rgba(255,255,255,0.12)' : 'rgba(25,35,72,0.12)'}`,
+      boxShadow: `inset 0 -1.5px 0 ${L.dark ? 'rgba(20,26,51,0.35)' : 'rgba(25,35,72,0.08)'}`,
       background: L.dark ? 'rgba(255,255,255,0.04)' : '#FFFFFF',
       color: L.muted,
       fontFamily: L.font,
@@ -252,9 +252,9 @@ export const AppPane: React.FC<{
   const dot = size * 0.5;
   return (
     <div style={{ ...surfaceStyle(L, 5, size * 1.2), position: 'relative', width: w, height: h, overflow: 'hidden', ...style }}>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: bar, display: 'flex', alignItems: 'center', padding: `0 ${size * 0.9}px`, gap: size * 0.5, borderBottom: `1px solid ${L.line}`, background: L.dark ? 'rgba(255,255,255,0.015)' : '#FBFBFC', boxSizing: 'border-box' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: bar, display: 'flex', alignItems: 'center', padding: `0 ${size * 0.9}px`, gap: size * 0.5, borderBottom: `1px solid ${L.line}`, background: L.dark ? 'rgba(255,255,255,0.015)' : '#FFF8ED', boxSizing: 'border-box' }}>
         {[0, 1, 2].map((i) => (
-          <div key={i} style={{ width: dot, height: dot, borderRadius: dot, background: L.dark ? '#3A3C43' : '#DDDFE3', flexShrink: 0 }} />
+          <div key={i} style={{ width: dot, height: dot, borderRadius: dot, background: L.dark ? '#333B55' : '#E4DED4', flexShrink: 0 }} />
         ))}
         <div style={{ width: size * 0.6 }} />
         {title && (
@@ -267,7 +267,7 @@ export const AppPane: React.FC<{
         {right}
       </div>
       {sidebar && (
-        <div style={{ position: 'absolute', left: 0, top: bar, bottom: 0, width: sideW, borderRight: `1px solid ${L.line}`, background: L.dark ? 'rgba(255,255,255,0.02)' : '#F8F8FA', boxSizing: 'border-box' }}>{sidebar}</div>
+        <div style={{ position: 'absolute', left: 0, top: bar, bottom: 0, width: sideW, borderRight: `1px solid ${L.line}`, background: L.dark ? 'rgba(255,255,255,0.02)' : '#FEF7EE', boxSizing: 'border-box' }}>{sidebar}</div>
       )}
       <div style={{ position: 'absolute', left: sidebar ? sideW : 0, right: 0, top: bar, bottom: 0 }}>{children}</div>
     </div>
@@ -281,7 +281,7 @@ export const paneBar = (size = 26) => size * 2.5;
 export const PaneSidebar: React.FC<{ L: Look; items: Array<{ icon: string; label: string; count?: string }>; active?: number; size?: number; heading?: string; more?: Array<{ color: string; label: string }> }> = ({ L, items, active = 0, size = 26, heading, more }) => (
   <div style={{ padding: `${size * 0.9}px ${size * 0.6}px`, fontFamily: L.font }}>
     {items.map((it, i) => (
-      <div key={it.label} style={{ display: 'flex', alignItems: 'center', gap: size * 0.55, height: size * 1.9, padding: `0 ${size * 0.55}px`, borderRadius: size * 0.45, background: i === active ? (L.dark ? 'rgba(255,255,255,0.07)' : 'rgba(17,19,24,0.055)') : 'transparent', color: i === active ? L.ink : L.muted, fontSize: size * 0.92, fontWeight: i === active ? 600 : 500 }}>
+      <div key={it.label} style={{ display: 'flex', alignItems: 'center', gap: size * 0.55, height: size * 1.9, padding: `0 ${size * 0.55}px`, borderRadius: size * 0.45, background: i === active ? (L.dark ? 'rgba(255,255,255,0.07)' : 'rgba(25,35,72,0.055)') : 'transparent', color: i === active ? L.ink : L.muted, fontSize: size * 0.92, fontWeight: i === active ? 600 : 500 }}>
         <Icon name={it.icon} size={size * 0.95} stroke={2} />
         <span style={{ flex: 1, whiteSpace: 'nowrap' }}>{it.label}</span>
         {it.count && <span style={{ fontSize: size * 0.82, color: i === active ? L.ink : L.faint, fontVariantNumeric: 'tabular-nums' }}>{it.count}</span>}

@@ -33,7 +33,7 @@ export const PushApart: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ left, right, from = 0, at, node, objSize = 420, dur = 16, size = 120, color = '#141414', x, y, font = fonts.inter, weight = 550 }) => {
+}> = ({ left, right, from = 0, at, node, objSize = 420, dur = 16, size = 120, color = '#192449', x, y, font = fonts.inter, weight = 550 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1.2 } as const;

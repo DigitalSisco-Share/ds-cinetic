@@ -11,3 +11,4 @@ export * from './imagery';
 export * from './gl';
 export * from './library';
 export { fonts } from './fonts';
+export * from './brand';

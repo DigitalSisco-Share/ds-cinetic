@@ -42,7 +42,7 @@ export const ClipExit: React.FC<{
   weight?: number;
   /** A slow drift and push on the object once it rests (default true). */
   idle?: boolean;
-}> = ({ text, at = 0, dur, from = 'left', node, w, h, rest, objectAt, meet = 0.5, size = 96, color = '#141414', x, y, font = fonts.inter, weight = 500, idle = true }) => {
+}> = ({ text, at = 0, dur, from = 'left', node, w, h, rest, objectAt, meet = 0.5, size = 96, color = '#192449', x, y, font = fonts.inter, weight = 500, idle = true }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1.2 } as const;

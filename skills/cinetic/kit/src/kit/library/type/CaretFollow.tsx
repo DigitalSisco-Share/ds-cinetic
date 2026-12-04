@@ -45,7 +45,7 @@ export const CaretFollow: React.FC<{
   seed?: number;
   /** Half-life in frames of the centred line's glide to each new centre (default 2; 0: exact, a cut per letter). */
   glide?: number;
-}> = ({ text, at = 0, cps = 11, blinks = 2, fill = 0.95, edge = 0.6, follow = 0.6, accentFrom, accent = '#3A5BD9', size, color = '#E4E4E2', caretColor, leaveAt, y, font = fonts.inter, weight = 350, seed = 5, glide = 2 }) => {
+}> = ({ text, at = 0, cps = 11, blinks = 2, fill = 0.95, edge = 0.6, follow = 0.6, accentFrom, accent = '#6F7BD9', size, color = '#E9E3D9', caretColor, leaveAt, y, font = fonts.inter, weight = 350, seed = 5, glide = 2 }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const id = useUid('caret');

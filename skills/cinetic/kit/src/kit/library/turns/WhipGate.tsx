@@ -79,7 +79,7 @@ export const WhipGate: React.FC<
   }
   if (frame === gate + 1) {
     const dirn = horiz ? '180deg' : '90deg';
-    const lines = `repeating-linear-gradient(${dirn}, #000 0 2px, transparent 2px 5px, rgba(0,0,0,.7) 5px 6px, transparent 6px 11px)`;
+    const lines = `repeating-linear-gradient(${dirn}, #000 0 2px, transparent 2px 5px, rgba(20,26,51,.7) 5px 6px, transparent 6px 11px)`;
     return (
       <AbsoluteFill style={{ overflow: 'hidden' }}>
         {sm(`${uid}s`, smear * 1.6)}

@@ -38,7 +38,7 @@ export const DotLattice: React.FC<{
   hole?: { at: number; w: number; h: number; dur?: number };
   speed?: number;
   seed?: number;
-}> = ({ ground = '#050507', color = '#FFFFFF', pitch = 0.011, size = 0.6, shape = 'ring', base = 0.12, pools = 2, lit = 0.55, fill, hole, speed = 1, seed = 2 }) => {
+}> = ({ ground = '#141D3E', color = '#FFFFFF', pitch = 0.011, size = 0.6, shape = 'ring', base = 0.12, pools = 2, lit = 0.55, fill, hole, speed = 1, seed = 2 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const u = unit(Math.min(W, H));

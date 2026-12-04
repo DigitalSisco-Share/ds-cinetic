@@ -37,7 +37,7 @@ export const BarStack: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ lines, bar = 1, at = 0, size = 230, color = '#0E0E0E', barColor = '#0E0E0E', barInk = '#FFFFFF', offsets, drift, dur = 9, leaveAt, x, y, font = fonts.inter, weight = 700 }) => {
+}> = ({ lines, bar = 1, at = 0, size = 230, color = '#172145', barColor = '#172145', barInk = '#FFFFFF', offsets, drift, dur = 9, leaveAt, x, y, font = fonts.inter, weight = 700 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   if (frame < at) return null;

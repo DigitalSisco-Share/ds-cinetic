@@ -47,8 +47,8 @@ const PhoneDropInner: React.FC<{
   reply,
   at: start,
   older = [
-    { title: 'Calendar', body: 'Design review in 15 minutes', time: '9:30', icon: 'Calendar', colors: ['#FF7A6B', '#E2392E'] },
-    { title: 'Bank', body: 'You received $240.00', time: '8:12', icon: 'Landmark', colors: ['#6E7787', '#2F3542'] },
+    { title: 'Calendar', body: 'Design review in 15 minutes', time: '9:30', icon: 'Calendar', colors: ['#F99797', '#E46F6F'] },
+    { title: 'Bank', body: 'You received $240.00', time: '8:12', icon: 'Landmark', colors: ['#737681', '#23305E'] },
   ],
   date = 'Tuesday, 14 May',
   time = '9:41',
@@ -60,7 +60,7 @@ const PhoneDropInner: React.FC<{
   x: xIn,
   y = 560,
   w = 500,
-  screen = '#1B1D22',
+  screen = '#1C274F',
   speed = 1,
 }) => {
   // the frame's centre by default, in a composition of any size
@@ -95,7 +95,7 @@ const PhoneDropInner: React.FC<{
   const sent = at(frame, sendAt + 2, 8, ease.out);
   const fieldTop = stackTop + nH + size * 0.4;
   const focusY = y - ph / 2 + b + fieldTop + size * 1.2;
-  const glass: Look = { ...L, dark: false, surface: 'rgba(246,246,248,0.94)', ground: '#000000', line: 'rgba(255,255,255,0.5)' };
+  const glass: Look = { ...L, dark: false, surface: 'rgba(252,245,236,0.94)', ground: '#000000', line: 'rgba(255,255,255,0.5)' };
   const fieldP = at(frame, start + pushAt + 6, 8, ease.out);
   const iconW = 'rgba(255,255,255,0.92)';
   return (
@@ -129,13 +129,13 @@ const PhoneDropInner: React.FC<{
                 );
               })}
               <div style={{ position: 'absolute', left: side, top: stackTop + mix(np, -sw * 0.3, 0), opacity: np, filter: np < 1 ? `blur(${mix(np, 10, 0)}px)` : undefined, zIndex: 10, width: nW }}>
-                <Notice L={glass} n={n} w={nW} size={size} style={{ boxShadow: '0 10px 30px rgba(0,0,0,0.25)', border: 'none' }} />
-                <div style={{ marginTop: size * 0.4, height: size * 2.4, borderRadius: size * 1.2, background: 'rgba(246,246,248,0.94)', display: 'flex', alignItems: 'center', padding: `0 ${size * 0.35}px 0 ${size * 0.9}px`, fontFamily: L.font, fontSize: size, opacity: fieldP, transform: `translateY(${mix(fieldP, -10, 0)}px)` }}>
-                  <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', color: typed && sent < 1 ? L.ink : '#8C9098' }}>
+                <Notice L={glass} n={n} w={nW} size={size} style={{ boxShadow: '0 10px 30px rgba(20,26,51,0.25)', border: 'none' }} />
+                <div style={{ marginTop: size * 0.4, height: size * 2.4, borderRadius: size * 1.2, background: 'rgba(252,245,236,0.94)', display: 'flex', alignItems: 'center', padding: `0 ${size * 0.35}px 0 ${size * 0.9}px`, fontFamily: L.font, fontSize: size, opacity: fieldP, transform: `translateY(${mix(fieldP, -10, 0)}px)` }}>
+                  <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', color: typed && sent < 1 ? L.ink : '#8F9093' }}>
                     {sent > 0 ? <span style={{ opacity: sent }}>Sent</span> : typed ? <InkTyped text={reply} times={times} color={L.ink} born={L.accent} /> : 'Reply'}
                     {sent <= 0 && <Caret color={L.accent} height={size * 1.1} typing={frame < typedEnd + 2} since={typedEnd} hidden={frame < typeAt - 6} />}
                   </span>
-                  <div style={{ width: size * 1.7, height: size * 1.7, borderRadius: size, background: typed ? mixColor(L.accent, '#FFFFFF', pr * 0.15) : '#DCDDE1', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${1 - pr * 0.1})` }}>
+                  <div style={{ width: size * 1.7, height: size * 1.7, borderRadius: size, background: typed ? mixColor(L.accent, '#FFFFFF', pr * 0.15) : '#E3DCD3', color: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${1 - pr * 0.1})` }}>
                     {sent > 0.5 ? <Icon name="Check" size={size * 0.95} stroke={2.6} /> : <Icon name="ArrowUp" size={size * 0.95} stroke={2.4} />}
                   </div>
                 </div>

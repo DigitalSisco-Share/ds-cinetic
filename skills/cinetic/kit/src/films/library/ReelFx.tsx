@@ -28,7 +28,7 @@ const BloomDemo: React.FC = () => {
     <Ground color={NIGHT} light={false}>
       <Center>
         <Bloom radius={40} strength={0.42} pulse={{ at: 14, up: 3, down: 14, gain: 2.2 }}>
-          <div style={{ width: 1000, borderRadius: 40, overflow: 'hidden', background: '#16181C', transform: `scale(${mix(p, 0.92, 1)})`, opacity: clamp((f - 13) / 2), fontFamily: fonts.inter, color: '#fff', textAlign: 'left' }}>
+          <div style={{ width: 1000, borderRadius: 40, overflow: 'hidden', background: '#1B254B', transform: `scale(${mix(p, 0.92, 1)})`, opacity: clamp((f - 13) / 2), fontFamily: fonts.inter, color: '#fff', textAlign: 'left' }}>
             <div style={{ height: 480, position: 'relative' }}>
               <Pic src={IMG.waves} />
               <div style={{ position: 'absolute', left: 28, top: 28, display: 'flex', alignItems: 'center', gap: 12, padding: '10px 20px', borderRadius: 999, background: ORANGE, fontSize: 28, fontWeight: 600 }}>
@@ -41,7 +41,7 @@ const BloomDemo: React.FC = () => {
                 <div style={{ fontSize: 40, fontWeight: 600 }}>North beach, now</div>
                 <div style={{ fontSize: 28, opacity: 0.55, marginTop: 4 }}>2.1 m swell, 1,204 watching</div>
               </div>
-              <Avatars n={3} size={56} ring="#16181C" />
+              <Avatars n={3} size={56} ring="#1B254B" />
             </div>
           </div>
         </Bloom>
@@ -104,7 +104,7 @@ const DotScreenDemo: React.FC = () => {
         <Ground color={NIGHT} light={false}>
           <DotScreen pitch={15} dot={0.8 * (1 - out) + 0.001}>
             <Center>
-              <div style={{ ...say(420, '#F2F2F2', 800), letterSpacing: '-0.02em' }}>Ready</div>
+              <div style={{ ...say(420, '#F8F1E7', 800), letterSpacing: '-0.02em' }}>Ready</div>
             </Center>
           </DotScreen>
         </Ground>
@@ -160,7 +160,7 @@ const MorphDemo: React.FC = () => {
   const dots = (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'center', height: '100%' }}>
       {[0, 1, 2].map((i) => (
-        <div key={i} style={{ width: 16, height: 16, borderRadius: 8, background: '#5B6170', transform: `translateY(${Math.sin(f / 4 - i) * 5}px)` }} />
+        <div key={i} style={{ width: 16, height: 16, borderRadius: 8, background: '#5B6171', transform: `translateY(${Math.sin(f / 4 - i) * 5}px)` }} />
       ))}
     </div>
   );
@@ -178,7 +178,7 @@ const MorphDemo: React.FC = () => {
   );
   const win = (
     <div style={{ fontFamily: fonts.inter, color: INK, textAlign: 'left' }}>
-      <div style={{ height: 68, display: 'flex', alignItems: 'center', gap: 10, padding: '0 26px', borderBottom: '1px solid rgba(0,0,0,.07)' }}>
+      <div style={{ height: 68, display: 'flex', alignItems: 'center', gap: 10, padding: '0 26px', borderBottom: '1px solid rgba(20,26,51,.07)' }}>
         {[CORAL, SUN, SKY].map((c) => (
           <div key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c }} />
         ))}
@@ -189,7 +189,7 @@ const MorphDemo: React.FC = () => {
       </div>
       <div style={{ display: 'flex', gap: 24, padding: 30 }}>
         {([['Proposal', COBALT, IMG.delta, 'Due 12:00'], ['Layouts', ORANGE, IMG.waves, '6 screens'], ['Sync', SUN, IMG.cloud, '15:00, 30 min']] as const).map(([t, c, src, d]) => (
-          <div key={t} style={{ flex: 1, height: 330, borderRadius: 22, background: '#F3F4F6', overflow: 'hidden' }}>
+          <div key={t} style={{ flex: 1, height: 330, borderRadius: 22, background: '#F9F3E9', overflow: 'hidden' }}>
             <div style={{ height: 160 }}>
               <Pic src={src} />
             </div>
@@ -206,9 +206,9 @@ const MorphDemo: React.FC = () => {
   return (
     <Photo src={IMG.tide} zoom={1.06}>
       <MorphBox
-        shadow={softShadow(4, '#55606B')}
+        shadow={softShadow(4, '#585E6F')}
         stages={[
-          { at: 0, box: { x: 960, y: 560, w: 140, h: 72, r: 36 }, color: '#EEF1F6', content: dots },
+          { at: 0, box: { x: 960, y: 560, w: 140, h: 72, r: 36 }, color: '#F6F0E6', content: dots },
           { at: 16, box: { x: 960, y: 560, w: 520, h: 84, r: 42 }, color: '#FFFFFF', content: pill, dur: 10 },
           { at: 32, box: { x: 960, y: 560, w: 720, h: 320, r: 34 }, color: '#FFFFFF', content: card, dur: 14 },
           { at: 64, box: { x: 960, y: 560, w: 1240, h: 500, r: 28 }, color: '#FFFFFF', content: win, dur: 14 },
@@ -224,9 +224,9 @@ const GradeDemo: React.FC = () => {
   const W = 1500;
   const H = 600;
   return (
-    <AbsoluteFill style={{ background: '#FBFBFA' }}>
+    <AbsoluteFill style={{ background: '#FFF8ED' }}>
       <div style={{ position: 'absolute', left: 210, top: 150, fontFamily: fonts.inter, fontSize: 30, fontWeight: 560, color: INK }}>Library</div>
-      <div style={{ position: 'absolute', left: 190, top: 220, padding: 20, borderRadius: 30, background: '#F1F1EF' }}>
+      <div style={{ position: 'absolute', left: 190, top: 220, padding: 20, borderRadius: 30, background: '#F6F0E6' }}>
         <GradeResolve at={20} dur={9} to="grade" palette={GRADES.warm} cols={6} rows={3} w={W} h={H} seed={4}>
           {/* minmax(0, 1fr): without it the rows grow to the pictures' own height and run past the box the grade covers */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gridTemplateRows: 'repeat(3, minmax(0, 1fr))', width: W, height: H }}>
@@ -241,7 +241,7 @@ const GradeDemo: React.FC = () => {
         </GradeResolve>
       </div>
       {['People', 'Places', 'Moments'].map((t, i) => (
-        <div key={t} style={{ position: 'absolute', left: 214 + i * 500, top: 846, fontFamily: fonts.inter, fontSize: 24, color: '#6B7079' }}>{t}</div>
+        <div key={t} style={{ position: 'absolute', left: 214 + i * 500, top: 846, fontFamily: fonts.inter, fontSize: 24, color: '#6B6F7C' }}>{t}</div>
       ))}
     </AbsoluteFill>
   );
@@ -253,7 +253,7 @@ const SteppedDemo: React.FC = () => {
   const land = (a: number) => clamp((f - a) / 1);
   const disc = ease.out(clamp((f - 6) / 30));
   return (
-    <AbsoluteFill style={{ background: '#1A1512' }}>
+    <AbsoluteFill style={{ background: '#1A254A' }}>
       <Stepped n={3} jitter={2} turn={0.8} grain={0.05}>
         <AbsoluteFill>
           <div style={{ position: 'absolute', left: 960 - 330 * disc, top: 540 - 330 * disc, width: 660 * disc, height: 660 * disc, borderRadius: '50%', background: ORANGE }} />
@@ -263,12 +263,12 @@ const SteppedDemo: React.FC = () => {
             { a: 30, x: 880, y: 700, r: -2, img: IMG.waves, w: 460 },
           ].map((c) =>
             land(c.a) > 0 ? (
-              <div key={c.a} style={{ position: 'absolute', left: c.x - c.w / 2, top: c.y - c.w * 0.33, width: c.w, height: c.w * 0.66, transform: `rotate(${c.r + Math.sin((f - c.a) * 0.3) * 1.2}deg)`, boxShadow: '0 18px 40px rgba(0,0,0,0.45)', border: '10px solid #F4EFE6' }}>
+              <div key={c.a} style={{ position: 'absolute', left: c.x - c.w / 2, top: c.y - c.w * 0.33, width: c.w, height: c.w * 0.66, transform: `rotate(${c.r + Math.sin((f - c.a) * 0.3) * 1.2}deg)`, boxShadow: '0 18px 40px rgba(20,26,51,0.45)', border: '10px solid #F5EFE5' }}>
                 <Pic src={c.img} />
               </div>
             ) : null,
           )}
-          <div style={{ position: 'absolute', left: 0, right: 0, top: 880, textAlign: 'center', ...say(64, '#F4EFE6', 560) }}>{f >= 36 ? 'Made by hand' : ''}</div>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 880, textAlign: 'center', ...say(64, '#F5EFE5', 560) }}>{f >= 36 ? 'Made by hand' : ''}</div>
         </AbsoluteFill>
       </Stepped>
     </AbsoluteFill>
@@ -277,12 +277,12 @@ const SteppedDemo: React.FC = () => {
 
 /** A status line under a prompt, the band crossing on a loop; the words swap between passes. */
 const ShimmerDemo: React.FC = () => (
-  <AbsoluteFill style={{ background: '#F6F6F4', alignItems: 'center', justifyContent: 'center' }}>
+  <AbsoluteFill style={{ background: '#FBF5EB', alignItems: 'center', justifyContent: 'center' }}>
     <div style={{ width: 1500, display: 'flex', flexDirection: 'column', gap: 50, alignItems: 'flex-start' }}>
-      <div style={{ alignSelf: 'flex-end', padding: '30px 42px', borderRadius: 38, background: '#E9E9E6', fontFamily: fonts.inter, fontSize: 50, color: INK }}>Find the three slowest pages on the site</div>
+      <div style={{ alignSelf: 'flex-end', padding: '30px 42px', borderRadius: 38, background: '#EEE8DE', fontFamily: fonts.inter, fontSize: 50, color: INK }}>Find the three slowest pages on the site</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
         <div style={{ width: 30, height: 30, borderRadius: 15, background: COBALT }} />
-        <ShimmerText text="Reading the analytics" at={8} period={30} pass={18} color="#9BA0A8" light="#16181C" size={60} swaps={[{ at: 68, text: 'Checking load times' }]} />
+        <ShimmerText text="Reading the analytics" at={8} period={30} pass={18} color="#A19F9E" light="#1B254B" size={60} swaps={[{ at: 68, text: 'Checking load times' }]} />
       </div>
     </div>
   </AbsoluteFill>
@@ -290,8 +290,8 @@ const ShimmerDemo: React.FC = () => (
 
 /** A name set huge on a deep ground, the light passing through its letters once. */
 const SheenDemo: React.FC = () => (
-  <AbsoluteFill style={{ background: '#08131A', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-    <GlyphSheen text="Tidal" at={12} dur={26} size={560} fill="linear-gradient(180deg, #0F3440 0%, #2C7F8F 70%, #8FD3DA 100%)" style={{ fontWeight: 640, letterSpacing: '-0.045em' }} />
+  <AbsoluteFill style={{ background: '#192347', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+    <GlyphSheen text="Tidal" at={12} dur={26} size={560} fill="linear-gradient(180deg, #23305E 0%, #6F7BD9 70%, #A8D0E6 100%)" style={{ fontWeight: 640, letterSpacing: '-0.045em' }} />
   </AbsoluteFill>
 );
 
@@ -299,12 +299,12 @@ const SheenDemo: React.FC = () => (
 const PenDemo: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ background: '#05070B' }}>
-      <div style={{ position: 'absolute', left: 960 - 9, top: 470 - 9, width: 18, height: 18, borderRadius: 9, background: '#CFE3FF', boxShadow: '0 0 24px 8px rgba(110,170,255,0.55)' }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', ...say(44, '#F2F4F7', 520), opacity: f >= 4 ? 1 : 0 }}>every order lands here first</div>
+    <AbsoluteFill style={{ background: '#151E3F' }}>
+      <div style={{ position: 'absolute', left: 960 - 9, top: 470 - 9, width: 18, height: 18, borderRadius: 9, background: '#9AA6F3', boxShadow: '0 0 24px 8px rgba(111,123,217,0.55)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', ...say(44, '#F9F3E9', 520), opacity: f >= 4 ? 1 : 0 }}>every order lands here first</div>
       <PenMarks
         look="light"
-        color="#5E9BFF"
+        color="#6F7BD9"
         marks={[
           { kind: 'loop', x: 960, y: 470, r: 62, at: 10, dur: 5, out: 66 },
           { kind: 'arrow', x: 1040, y: 500, tx: 1330, ty: 440, bend: -0.35, at: 30, dur: 7, out: 70 },
@@ -328,14 +328,14 @@ const LensDemo: React.FC = () => (
 
 /** An export dialog held over reeded glow bars that rise from the lower left and lean as the shot goes on. */
 const GlowBarsDemo: React.FC = () => (
-  <GlowBars at={6} dur={34} color="#FF9A3C" rim="#D23A2A" ground="#0A0A0C" leanDur={120}>
+  <GlowBars at={6} dur={34} color="#F99797" rim="#E46F6F" ground="#162042" leanDur={120}>
     <Center>
-      <div style={{ width: 1040, padding: '52px 56px', borderRadius: 40, background: 'rgba(20,21,24,0.92)', boxShadow: '0 30px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08)', fontFamily: fonts.inter, color: '#F3F4F6', textAlign: 'left' }}>
+      <div style={{ width: 1040, padding: '52px 56px', borderRadius: 40, background: 'rgba(26,36,73,0.92)', boxShadow: '0 30px 80px rgba(20,26,51,0.55), inset 0 1px 0 rgba(255,255,255,0.08)', fontFamily: fonts.inter, color: '#F9F3E9', textAlign: 'left' }}>
         <div style={{ fontSize: 64, fontWeight: 600, letterSpacing: '-0.025em' }}>Export the cut</div>
         <div style={{ fontSize: 38, opacity: 0.6, marginTop: 10 }}>4K, 24 fps, 1 min 12 s</div>
         <div style={{ display: 'flex', gap: 18, marginTop: 40 }}>
           {['MP4', 'ProRes', 'Stills'].map((t, i) => (
-            <div key={t} style={{ padding: '18px 34px', borderRadius: 20, background: i === 0 ? '#F3F4F6' : 'rgba(255,255,255,0.1)', color: i === 0 ? INK : '#F3F4F6', fontSize: 36, fontWeight: 560 }}>{t}</div>
+            <div key={t} style={{ padding: '18px 34px', borderRadius: 20, background: i === 0 ? '#F9F3E9' : 'rgba(255,255,255,0.1)', color: i === 0 ? INK : '#F9F3E9', fontSize: 36, fontWeight: 560 }}>{t}</div>
           ))}
         </div>
       </div>
@@ -345,8 +345,8 @@ const GlowBarsDemo: React.FC = () => (
 
 /** A bold line on white; a blurred blob slides in under it and the words over it turn white. */
 const BlobKnockDemo: React.FC = () => (
-  <AbsoluteFill style={{ background: '#FBFBFC' }}>
-    <BlobKnock text="From draft to shipped" at={12} dur={10} from={0.84} to={0.53} color="#2747D9" ink="#141519" size={120} />
+  <AbsoluteFill style={{ background: '#FFF8ED' }}>
+    <BlobKnock text="From draft to shipped" at={12} dur={10} from={0.84} to={0.53} color="#6F7BD9" ink="#1A244A" size={120} />
   </AbsoluteFill>
 );
 
@@ -363,12 +363,12 @@ const CornerHuntDemo: React.FC = () => (
 
 /** A white card: a 4 x 4 grid of cells read row by row, and the line beside it saying what is read. */
 const StepScanDemo: React.FC = () => (
-  <AbsoluteFill style={{ background: '#F4F4F2', alignItems: 'center', justifyContent: 'center' }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: 70, padding: '70px 90px', borderRadius: 36, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(0,0,0,0.05), 0 20px 60px rgba(0,0,0,0.07)' }}>
-      <StepScan at={6} color="#E8492B" />
+  <AbsoluteFill style={{ background: '#F9F3E9', alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 70, padding: '70px 90px', borderRadius: 36, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(20,26,51,0.05), 0 20px 60px rgba(20,26,51,0.07)' }}>
+      <StepScan at={6} color="#E46F6F" />
       <div style={{ ...say(56, INK, 520), textAlign: 'left' }}>
         Reading 4,200 pages
-        <div style={{ ...say(32, '#7A7F88', 450), marginTop: 12 }}>row by row, every field</div>
+        <div style={{ ...say(32, '#7C7E87', 450), marginTop: 12 }}>row by row, every field</div>
       </div>
     </div>
   </AbsoluteFill>
@@ -388,14 +388,14 @@ const FrostDemo: React.FC = () => {
   const f = useCurrentFrame();
   const scroll = 240 * ease.inOut(clamp((f - 10) / 40));
   return (
-    <AbsoluteFill style={{ background: '#E6EEF6', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ width: 900, height: 860, borderRadius: 44, background: '#F7FAFD', boxShadow: '0 30px 80px rgba(40,70,110,0.18)', position: 'relative', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: '#F2ECE2', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ width: 900, height: 860, borderRadius: 44, background: '#FFF9EF', boxShadow: '0 30px 80px rgba(35,48,94,0.18)', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', left: 0, right: 0, top: 150 }}>
           <FrostEdge w={900} h={710} band={170}>
             <div style={{ padding: '60px 50px 0', display: 'flex', flexDirection: 'column', gap: 26, transform: `translateY(${-scroll}px)` }}>
               {MESSAGES.map(([t, me], i) => (
                 // the last reply arrives once the column has scrolled up to make room for it (nothing cut at the bottom)
-                <div key={i} style={{ visibility: i === MESSAGES.length - 1 && f < 36 ? 'hidden' : 'visible', alignSelf: me ? 'flex-end' : 'flex-start', maxWidth: 640, padding: '22px 30px', borderRadius: 30, background: me ? '#CFE2FA' : '#FFFFFF', boxShadow: me ? 'none' : '0 6px 20px rgba(40,70,110,0.08)', ...say(32, INK, 480), textAlign: 'left' }}>
+                <div key={i} style={{ visibility: i === MESSAGES.length - 1 && f < 36 ? 'hidden' : 'visible', alignSelf: me ? 'flex-end' : 'flex-start', maxWidth: 640, padding: '22px 30px', borderRadius: 30, background: me ? '#9AA6F3' : '#FFFFFF', boxShadow: me ? 'none' : '0 6px 20px rgba(35,48,94,0.08)', ...say(32, INK, 480), textAlign: 'left' }}>
                   {t}
                 </div>
               ))}
@@ -403,10 +403,10 @@ const FrostDemo: React.FC = () => {
           </FrostEdge>
         </div>
         <div style={{ position: 'absolute', left: 0, right: 0, top: 40, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 84, height: 84, borderRadius: 42, background: '#FFFFFF', boxShadow: '0 6px 20px rgba(40,70,110,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 84, height: 84, borderRadius: 42, background: '#FFFFFF', boxShadow: '0 6px 20px rgba(35,48,94,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="CalendarCheck" size={40} color={COBALT} />
           </div>
-          <div style={{ ...say(26, '#4B5563', 520) }}>Planner</div>
+          <div style={{ ...say(26, '#4D5468', 520) }}>Planner</div>
         </div>
       </div>
     </AbsoluteFill>
@@ -417,15 +417,15 @@ const FrostDemo: React.FC = () => {
  * passing between them; the figure says what the lights are. */
 const DriftDemo: React.FC = () => {
   return (
-    <AbsoluteFill style={{ background: '#05070D' }}>
-      <DriftField at={2} count={110} rate={0.5} area={[0.03, 0.05, 0.94, 0.9]} avoid={[0.25, 0.3, 0.5, 0.42]} color="#5B7BFF" glow={1.3} vx={0.22} vy={-0.12} />
-      <DriftField at={8} count={34} rate={1.4} area={[0.04, 0.08, 0.6, 0.84]} avoid={[0.25, 0.3, 0.5, 0.42]} shape="dash" color="#A9BBFF" seed={23} />
-      <DriftField at={14} count={14} rate={3} area={[0.06, 0.1, 0.88, 0.8]} avoid={[0.22, 0.26, 0.56, 0.5]} color="#DCE3FF" glow={1.6} vx={0.35} vy={-0.2} seed={41} />
+    <AbsoluteFill style={{ background: '#151E40' }}>
+      <DriftField at={2} count={110} rate={0.5} area={[0.03, 0.05, 0.94, 0.9]} avoid={[0.25, 0.3, 0.5, 0.42]} color="#6F7BD9" glow={1.3} vx={0.22} vy={-0.12} />
+      <DriftField at={8} count={34} rate={1.4} area={[0.04, 0.08, 0.6, 0.84]} avoid={[0.25, 0.3, 0.5, 0.42]} shape="dash" color="#9AA6F3" seed={23} />
+      <DriftField at={14} count={14} rate={3} area={[0.06, 0.1, 0.88, 0.8]} avoid={[0.22, 0.26, 0.56, 0.5]} color="#9AA6F3" glow={1.6} vx={0.35} vy={-0.2} seed={41} />
       <Center>
         <Rise at={24}>
-          <div style={{ padding: '44px 64px', borderRadius: 36, background: 'rgba(14,17,28,0.88)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 30px 80px rgba(0,0,0,0.6)', textAlign: 'center' }}>
-            <div style={{ ...say(132, '#F2F4FF', 600), letterSpacing: '-0.04em' }}>2,418</div>
-            <div style={{ ...say(40, '#9AA6C8', 480), marginTop: 6 }}>requests a minute, each one routed</div>
+          <div style={{ padding: '44px 64px', borderRadius: 36, background: 'rgba(25,35,71,0.88)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 30px 80px rgba(20,26,51,0.6)', textAlign: 'center' }}>
+            <div style={{ ...say(132, '#FAF4EA', 600), letterSpacing: '-0.04em' }}>2,418</div>
+            <div style={{ ...say(40, '#6F7BD9', 480), marginTop: 6 }}>requests a minute, each one routed</div>
           </div>
         </Rise>
       </Center>
@@ -438,10 +438,10 @@ const RingBurstDemo: React.FC = () => {
   const f = useCurrentFrame();
   const dip = f >= 14 && f < 20 ? 0.9 : 1;
   return (
-    <AbsoluteFill style={{ background: '#FAFAF9' }}>
-      <RingBurst at={16} dur={16} from={70} to={420} color="#F07A2E" dim={0} />
+    <AbsoluteFill style={{ background: '#FFF9EF' }}>
+      <RingBurst at={16} dur={16} from={70} to={420} color="#E46F6F" dim={0} />
       <Center>
-        <div style={{ width: 150, height: 150, borderRadius: 75, background: '#F07A2E', transform: `scale(${dip})`, boxShadow: '0 16px 40px rgba(240,122,46,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ width: 150, height: 150, borderRadius: 75, background: '#E46F6F', transform: `scale(${dip})`, boxShadow: '0 16px 40px rgba(228,111,111,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="Mic" size={70} color="#fff" />
         </div>
       </Center>
@@ -458,8 +458,8 @@ const BackdropDemo: React.FC = () => (
     ground="#000000"
     front={
       <Center>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '28px 40px', borderRadius: 26, background: '#1C1E23', boxShadow: '0 30px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)', ...say(40, '#F3F4F6', 520) }}>
-          <div style={{ width: 44, height: 44, borderRadius: 22, background: '#2F5BFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '28px 40px', borderRadius: 26, background: '#1C284F', boxShadow: '0 30px 80px rgba(20,26,51,0.6), inset 0 1px 0 rgba(255,255,255,0.08)', ...say(40, '#F9F3E9', 520) }}>
+          <div style={{ width: 44, height: 44, borderRadius: 22, background: '#6F7BD9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="Check" size={28} color="#fff" />
           </div>
           Done building
@@ -467,11 +467,11 @@ const BackdropDemo: React.FC = () => (
       </Center>
     }
   >
-    <AbsoluteFill style={{ background: '#0B0C0F', alignItems: 'center', justifyContent: 'center', gap: 40 }}>
-      <div style={{ ...say(120, '#F3F4F6', 600) }}>Plans</div>
+    <AbsoluteFill style={{ background: '#172143', alignItems: 'center', justifyContent: 'center', gap: 40 }}>
+      <div style={{ ...say(120, '#F9F3E9', 600) }}>Plans</div>
       <div style={{ display: 'flex', gap: 30 }}>
         {[['Free', '$0'], ['Team', '$12'], ['Studio', '$29']].map(([n, v]) => (
-          <div key={n} style={{ width: 360, padding: '30px 34px', borderRadius: 26, background: '#15171B', border: '1px solid rgba(255,255,255,0.08)', textAlign: 'left', fontFamily: fonts.inter, color: '#E9EBEF' }}>
+          <div key={n} style={{ width: 360, padding: '30px 34px', borderRadius: 26, background: '#1A254B', border: '1px solid rgba(255,255,255,0.08)', textAlign: 'left', fontFamily: fonts.inter, color: '#F0EAE0' }}>
             <div style={{ fontSize: 26, opacity: 0.6 }}>{n}</div>
             <div style={{ fontSize: 60, fontWeight: 600, marginTop: 8 }}>{v}<span style={{ fontSize: 26, opacity: 0.5 }}> / month</span></div>
             {['Unlimited drafts', 'Shared folders', 'Export to video'].map((t) => (

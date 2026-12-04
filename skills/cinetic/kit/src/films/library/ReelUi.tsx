@@ -59,13 +59,13 @@ import {
 import { Reel, reelDuration, type DemoProps, type Segment } from './reel';
 import { IMG, Photo } from './scenes';
 
-const BLUE: [string, string] = ['#5B86FF', '#2350E6'];
-const ORANGE: [string, string] = ['#FF9A5C', '#EC5A2A'];
-const AMBER: [string, string] = ['#FFCB5C', '#F29A1E'];
-const SKY: [string, string] = ['#6FD0FF', '#1F90E2'];
+const BLUE: [string, string] = ['#6F7BD9', '#6F7BD9'];
+const ORANGE: [string, string] = ['#F99797', '#E46F6F'];
+const AMBER: [string, string] = ['#F99797', '#F99797'];
+const SKY: [string, string] = ['#9AA6F3', '#6F7BD9'];
 
 const Label: React.FC<{ n: number; name: string; dark?: boolean }> = ({ n, name, dark }) => (
-  <div style={{ position: 'absolute', left: 56, bottom: 34, fontFamily: fonts.inter, fontSize: 26, fontWeight: 500, color: dark ? 'rgba(255,255,255,0.5)' : 'rgba(17,19,24,0.42)', letterSpacing: '-0.005em', zIndex: 500 }}>
+  <div style={{ position: 'absolute', left: 56, bottom: 34, fontFamily: fonts.inter, fontSize: 26, fontWeight: 500, color: dark ? 'rgba(255,255,255,0.5)' : 'rgba(25,35,72,0.42)', letterSpacing: '-0.005em', zIndex: 500 }}>
     <span style={{ fontVariantNumeric: 'tabular-nums', marginRight: 12, opacity: 0.7 }}>{n}</span>
     {name}
   </div>
@@ -94,17 +94,17 @@ const orders: NoticeData[] = [
 ].reverse();
 
 const S1: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookDark('#FF7A3D', '#0E0F13');
+  const L = lookDark('#F99797', '#182245');
   return (
     <Shot L={L} n={n} name={name}>
-      <NoticePile L={{ ...L, surface: '#1D1E24' }} items={orders} at={4} hold={40} collapseAt={132} y={300} w={1080} size={40} />
+      <NoticePile L={{ ...L, surface: '#1C2850' }} items={orders} at={4} hold={40} collapseAt={132} y={300} w={1080} size={40} />
     </Shot>
   );
 };
 
 const S2: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookDark('#5B86FF', '#0B0C0F');
-  const Ld = { ...L, surface: '#202228' };
+  const L = lookDark('#6F7BD9', '#172143');
+  const Ld = { ...L, surface: '#1E2952' };
   const card = (n: NoticeData, k: number) => <Notice key={k} L={Ld} n={n} w={1000} size={38} />;
   return (
     <Shot L={L} n={n} name={name}>
@@ -129,24 +129,24 @@ const S2: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const S3: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookDark('#5B86FF', '#111216');
+  const L = lookDark('#6F7BD9', '#192347');
   return (
     <Shot L={L} n={n} name={name}>
-      <BannerPop L={{ ...L, surface: '#1A1C22' }} at={8} n={{ title: 'Assistant', body: 'Want me to test a lower price this week?', time: 'now', icon: 'Tag', colors: BLUE }} y={520} w={1340} size={42} />
+      <BannerPop L={{ ...L, surface: '#1C274E' }} at={8} n={{ title: 'Assistant', body: 'Want me to test a lower price this week?', time: 'now', icon: 'Tag', colors: BLUE }} y={520} w={1340} size={42} />
     </Shot>
   );
 };
 
 const mail: MailData[] = [
-  { from: 'Priya Natarajan', color: '#3D6BFF', time: '10:24', subject: 'Final cut for Thursday', preview: 'Attached the last export. The colour pass is done, sound is next.', unread: true, attach: true, tag: { label: 'Clients', color: '#3D6BFF' } },
-  { from: 'Harbour Supplies', color: '#E8892A', time: '09:52', subject: 'Invoice 2041 for the May shoot', preview: 'Hi Dana, please find the invoice for the lighting and grip hire.', unread: true, attach: true, tag: { label: 'Finance', color: '#E8892A' } },
-  { from: 'Marco Bellini', color: '#4D5666', time: '09:10', subject: 'Location scout photos', preview: 'Forty frames from the old ferry terminal, the light is great after four.', attach: true },
-  { from: 'Studio calendar', color: '#D9534A', time: 'Yesterday', subject: 'Moved: grading session to 15:00', preview: 'Room 2 is booked instead of Room 4. Nothing else changes.', tag: { label: 'Urgent', color: '#D9534A' } },
-  { from: 'Jonas Weber', color: '#2C9BE8', time: 'Yesterday', subject: 'Re: Music licence', preview: 'They agreed to the two-year term. Contract is on its way.' },
+  { from: 'Priya Natarajan', color: '#6F7BD9', time: '10:24', subject: 'Final cut for Thursday', preview: 'Attached the last export. The colour pass is done, sound is next.', unread: true, attach: true, tag: { label: 'Clients', color: '#6F7BD9' } },
+  { from: 'Harbour Supplies', color: '#E46F6F', time: '09:52', subject: 'Invoice 2041 for the May shoot', preview: 'Hi Dana, please find the invoice for the lighting and grip hire.', unread: true, attach: true, tag: { label: 'Finance', color: '#E46F6F' } },
+  { from: 'Marco Bellini', color: '#4E5569', time: '09:10', subject: 'Location scout photos', preview: 'Forty frames from the old ferry terminal, the light is great after four.', attach: true },
+  { from: 'Studio calendar', color: '#E46F6F', time: 'Yesterday', subject: 'Moved: grading session to 15:00', preview: 'Room 2 is booked instead of Room 4. Nothing else changes.', tag: { label: 'Urgent', color: '#E46F6F' } },
+  { from: 'Jonas Weber', color: '#6F7BD9', time: 'Yesterday', subject: 'Re: Music licence', preview: 'They agreed to the two-year term. Contract is on its way.' },
 ];
 
 const S4: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#E9EBEF');
+  const L = lookLight('#6F7BD9', '#F0EAE0');
   const s = 31;
   const line = (a: string, b: string, strong = false) => (
     <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: L.font, fontSize: s, color: strong ? L.ink : L.muted, fontWeight: strong ? 650 : 400, padding: `${s * 0.42}px 0`, borderTop: `1px solid ${L.line}`, fontVariantNumeric: 'tabular-nums' }}>
@@ -175,8 +175,8 @@ const S4: React.FC<DemoProps> = ({ n, name }) => {
             {line('Grip and dolly, 2 days', '$460.00')}
             {line('Total due 28 May', '$1,240.00', true)}
           </div>,
-          <div key="a" style={{ marginTop: s * 0.9, display: 'inline-flex', alignItems: 'center', gap: s * 0.6, padding: `${s * 0.5}px ${s * 0.9}px ${s * 0.5}px ${s * 0.5}px`, borderRadius: s * 0.6, border: `1px solid ${L.line}`, fontFamily: L.font, background: '#FAFAFB' }}>
-            <div style={{ width: s * 1.9, height: s * 1.9, borderRadius: s * 0.4, background: '#FDECEA', color: '#D9534A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div key="a" style={{ marginTop: s * 0.9, display: 'inline-flex', alignItems: 'center', gap: s * 0.6, padding: `${s * 0.5}px ${s * 0.9}px ${s * 0.5}px ${s * 0.5}px`, borderRadius: s * 0.6, border: `1px solid ${L.line}`, fontFamily: L.font, background: '#FFF8ED' }}>
+            <div style={{ width: s * 1.9, height: s * 1.9, borderRadius: s * 0.4, background: '#F6F0E6', color: '#E46F6F', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Icon name="FileText" size={s} stroke={2} />
             </div>
             <div>
@@ -191,32 +191,32 @@ const S4: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const people: PersonRow[] = [
-  ['Ada Moreno', 'Design lead', '#C8692E'],
-  ['Ben Ito', 'Frontend', '#3D6BFF'],
-  ['Cleo Grant', 'Product', '#4D5666'],
-  ['Dev Rao', 'Backend', '#E8892A'],
-  ['Eva Lund', 'Research', '#2C9BE8'],
-  ['Finn Weber', 'Platform', '#D9534A'],
-  ['Gia Romano', 'Design', '#C8692E'],
-  ['Hugo Lam', 'Data', '#4D5666'],
-  ['Iris Novak', 'Frontend', '#3D6BFF'],
-  ['Jon Price', 'Security', '#E8892A'],
-  ['Kai Silva', 'Mobile', '#2C9BE8'],
-  ['Lea Fontaine', 'Frontend lead', '#D9534A'],
-  ['Milo Hart', 'Support', '#4D5666'],
-  ['Nina Berg', 'Design systems', '#C8692E'],
-  ['Omar Haddad', 'Infrastructure', '#3D6BFF'],
+  ['Ada Moreno', 'Design lead', '#E46F6F'],
+  ['Ben Ito', 'Frontend', '#6F7BD9'],
+  ['Cleo Grant', 'Product', '#4E5569'],
+  ['Dev Rao', 'Backend', '#E46F6F'],
+  ['Eva Lund', 'Research', '#6F7BD9'],
+  ['Finn Weber', 'Platform', '#E46F6F'],
+  ['Gia Romano', 'Design', '#E46F6F'],
+  ['Hugo Lam', 'Data', '#4E5569'],
+  ['Iris Novak', 'Frontend', '#6F7BD9'],
+  ['Jon Price', 'Security', '#E46F6F'],
+  ['Kai Silva', 'Mobile', '#6F7BD9'],
+  ['Lea Fontaine', 'Frontend lead', '#E46F6F'],
+  ['Milo Hart', 'Support', '#4E5569'],
+  ['Nina Berg', 'Design systems', '#E46F6F'],
+  ['Omar Haddad', 'Infrastructure', '#6F7BD9'],
 ].map(([name, role, color], i) => ({
   name,
   role,
   color,
-  presence: i % 3 === 0 ? '#2FA86B' : i % 3 === 1 ? '#F2A324' : '#C4C8CF',
-  status: i % 4 === 0 ? { label: 'In review', color: '#E8892A' } : i % 4 === 2 ? { label: 'Away', color: undefined } : { label: `${(i * 3) % 7 + 1} open`, color: '#3D6BFF' },
+  presence: i % 3 === 0 ? '#8FD3A0' : i % 3 === 1 ? '#F99797' : '#CDC7BD',
+  status: i % 4 === 0 ? { label: 'In review', color: '#E46F6F' } : i % 4 === 2 ? { label: 'Away', color: undefined } : { label: `${(i * 3) % 7 + 1} open`, color: '#6F7BD9' },
   trail: `${String(8 + ((i * 5) % 10)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`,
 }));
 
 const S5: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#E9EBEF');
+  const L = lookLight('#6F7BD9', '#F0EAE0');
   return (
     <Shot L={L} n={n} name={name}>
       <PickList L={L} rows={people} target={11} query="lea" at={8} dur={36} w={1320} size={30} />
@@ -225,33 +225,33 @@ const S5: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const S6: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#E8572A', '#ECEBE8');
+  const L = lookLight('#E46F6F', '#F0EAE0');
   const t = (label: string, color: string) => ({ label, color });
   const columns = [
     {
       name: 'To do',
-      color: '#A3A8B0',
+      color: '#AAA7A4',
       cards: [
-        { id: 'WEB-214', title: 'Pricing page for teams', tag: t('Web', '#3D6BFF'), who: 'Ada Moreno', whoColor: '#C8692E', due: 'May 16', comments: 4, checks: '2/5' },
-        { id: 'APP-88', title: 'Offline mode for notes', tag: t('Mobile', '#E8892A'), who: 'Kai Silva', whoColor: '#2C9BE8', due: 'May 20', comments: 1, checks: '0/3' },
-        { id: 'WEB-219', title: 'Invite flow copy', tag: t('Content', '#D9534A'), who: 'Cleo Grant', whoColor: '#4D5666', due: 'May 22', comments: 7 },
+        { id: 'WEB-214', title: 'Pricing page for teams', tag: t('Web', '#6F7BD9'), who: 'Ada Moreno', whoColor: '#E46F6F', due: 'May 16', comments: 4, checks: '2/5' },
+        { id: 'APP-88', title: 'Offline mode for notes', tag: t('Mobile', '#E46F6F'), who: 'Kai Silva', whoColor: '#6F7BD9', due: 'May 20', comments: 1, checks: '0/3' },
+        { id: 'WEB-219', title: 'Invite flow copy', tag: t('Content', '#E46F6F'), who: 'Cleo Grant', whoColor: '#4E5569', due: 'May 22', comments: 7 },
       ],
     },
     {
       name: 'In progress',
-      color: '#F2A324',
+      color: '#F99797',
       cards: [
-        { id: 'API-301', title: 'Rate limits per workspace', tag: t('Platform', '#4D5666'), who: 'Finn Weber', whoColor: '#D9534A', due: 'May 15', comments: 12, checks: '4/6' },
-        { id: 'WEB-207', title: 'Billing settings redesign', tag: t('Web', '#3D6BFF'), who: 'Gia Romano', whoColor: '#C8692E', due: 'May 17', comments: 3, checks: '1/4' },
+        { id: 'API-301', title: 'Rate limits per workspace', tag: t('Platform', '#4E5569'), who: 'Finn Weber', whoColor: '#E46F6F', due: 'May 15', comments: 12, checks: '4/6' },
+        { id: 'WEB-207', title: 'Billing settings redesign', tag: t('Web', '#6F7BD9'), who: 'Gia Romano', whoColor: '#E46F6F', due: 'May 17', comments: 3, checks: '1/4' },
       ],
     },
     {
       name: 'Done',
-      color: '#3D6BFF',
+      color: '#6F7BD9',
       cards: [
-        { id: 'APP-80', title: 'Push notification settings', tag: t('Mobile', '#E8892A'), who: 'Ben Ito', whoColor: '#3D6BFF', due: 'May 9', comments: 5, checks: '6/6' },
-        { id: 'WEB-198', title: 'Search keyboard shortcuts', tag: t('Web', '#3D6BFF'), who: 'Iris Novak', whoColor: '#3D6BFF', due: 'May 8', comments: 2, checks: '3/3' },
-        { id: 'API-290', title: 'Audit log export', tag: t('Platform', '#4D5666'), who: 'Jon Price', whoColor: '#E8892A', due: 'May 6', comments: 9 },
+        { id: 'APP-80', title: 'Push notification settings', tag: t('Mobile', '#E46F6F'), who: 'Ben Ito', whoColor: '#6F7BD9', due: 'May 9', comments: 5, checks: '6/6' },
+        { id: 'WEB-198', title: 'Search keyboard shortcuts', tag: t('Web', '#6F7BD9'), who: 'Iris Novak', whoColor: '#6F7BD9', due: 'May 8', comments: 2, checks: '3/3' },
+        { id: 'API-290', title: 'Audit log export', tag: t('Platform', '#4E5569'), who: 'Jon Price', whoColor: '#E46F6F', due: 'May 6', comments: 9 },
       ],
     },
   ];
@@ -263,7 +263,7 @@ const S6: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const S7: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#E8572A', '#F1F0EE');
+  const L = lookLight('#E46F6F', '#F6EFE6');
   const items = [
     { label: 'Video', icon: 'Video' },
     { label: 'Web pages', icon: 'Globe' },
@@ -284,16 +284,16 @@ const S7: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const S8: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookDark('#4F7BFF', '#0B0C10');
+  const L = lookDark('#6F7BD9', '#172143');
   return (
     <Shot L={L} n={n} name={name}>
-      <TaskRun L={{ ...L, surface: '#17181D' }} at={10} working="Setting up" done="Created" doneAt={78} w={1180} size={38} title="Setting up your store" tasks={['Brand colours', 'Product page', 'Checkout', 'Order emails', 'Shipping rates', 'Tax settings', 'Domain', 'Analytics', 'Launch checklist']} />
+      <TaskRun L={{ ...L, surface: '#1B254C' }} at={10} working="Setting up" done="Created" doneAt={78} w={1180} size={38} title="Setting up your store" tasks={['Brand colours', 'Product page', 'Checkout', 'Order emails', 'Shipping rates', 'Tax settings', 'Domain', 'Analytics', 'Launch checklist']} />
     </Shot>
   );
 };
 
 const S9: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#E9EBEF');
+  const L = lookLight('#6F7BD9', '#F0EAE0');
   const s = 34;
   const W = 1180;
   const top = 200;
@@ -322,14 +322,14 @@ const S9: React.FC<DemoProps> = ({ n, name }) => {
               <Icon name="FileCode" size={s * 0.95} color={L.muted} stroke={2} />
               <span style={{ flex: 1, fontSize: s * 0.9, color: L.ink, fontFamily: fonts.mono ?? L.font }}>{f}</span>
               <span style={{ fontSize: s * 0.82, color: L.accent, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{a}</span>
-              <span style={{ width: s * 1.6, textAlign: 'right', fontSize: s * 0.82, color: '#D9534A', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{d}</span>
+              <span style={{ width: s * 1.6, textAlign: 'right', fontSize: s * 0.82, color: '#E46F6F', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{d}</span>
             </div>
           ))}
           <div style={{ display: 'flex', alignItems: 'center', gap: s * 0.5, marginTop: s * 0.8, fontSize: s * 0.8, color: L.muted }}>
             <div style={{ display: 'flex' }}>
-              <Face name="Ada Moreno" color="#C8692E" size={s * 1.3} />
+              <Face name="Ada Moreno" color="#E46F6F" size={s * 1.3} />
               <div style={{ marginLeft: -s * 0.3, borderRadius: s, boxShadow: '0 0 0 2px #FFF' }}>
-                <Face name="Ben Ito" color="#3D6BFF" size={s * 1.3} />
+                <Face name="Ben Ito" color="#6F7BD9" size={s * 1.3} />
               </div>
             </div>
             Reviewed by Ada and Ben
@@ -337,13 +337,13 @@ const S9: React.FC<DemoProps> = ({ n, name }) => {
         </div>
       </div>
       <ActionMorph L={L} label="Publish" working="Publishing" doneLabel="Live on field.studio" at={8} pressAt={pressAt} hoverAt={pressAt - 9} dur={44} x={bx} y={by} size={40} w={400} trackW={W - s * 2.4} />
-      <Pointer keys={[{ f: 8 + pressAt - 34, x: bx + 520, y: by + 300 }, { f: 8 + pressAt - 4, x: bx + 30, y: by + 10 }, { f: 8 + pressAt + 30, x: bx + 260, y: by + 150 }]} clicks={[8 + pressAt]} size={78} ring="#9DB6FF" exitAt={8 + pressAt + 34} />
+      <Pointer keys={[{ f: 8 + pressAt - 34, x: bx + 520, y: by + 300 }, { f: 8 + pressAt - 4, x: bx + 30, y: by + 10 }, { f: 8 + pressAt + 30, x: bx + 260, y: by + 150 }]} clicks={[8 + pressAt]} size={78} ring="#9AA6F3" exitAt={8 + pressAt + 34} />
     </Shot>
   );
 };
 
 const S10: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#E8572A', '#EFEDEA');
+  const L = lookLight('#E46F6F', '#F3EDE3');
   return (
     <Shot L={L} n={n} name={name}>
       <PromptAnswer
@@ -361,7 +361,7 @@ const S10: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const S11: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B7BFF', '#E9EBEF');
+  const L = lookLight('#6F7BD9', '#F0EAE0');
   return (
     <Shot L={L} n={n} name={name}>
       <ChatThread
@@ -385,7 +385,7 @@ const S11: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const S12: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#E9EBEF');
+  const L = lookLight('#6F7BD9', '#F0EAE0');
   return (
     <Shot L={L} n={n} name={name}>
       <SettingsCard
@@ -406,8 +406,8 @@ const S12: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const S13: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#E9EBEF');
-  const C = { blue: '#3D6BFF', orange: '#E8742E', amber: '#E0A21E', red: '#D9534A', sky: '#2C9BE8', slate: '#4D5666' };
+  const L = lookLight('#6F7BD9', '#F0EAE0');
+  const C = { blue: '#6F7BD9', orange: '#E46F6F', amber: '#F99797', red: '#E46F6F', sky: '#6F7BD9', slate: '#4E5569' };
   const ev = [
     { day: 0, start: 9, len: 1, title: 'Stand-up', color: C.blue },
     { day: 0, start: 11, len: 2, title: 'Design review', color: C.orange },
@@ -431,7 +431,7 @@ const S13: React.FC<DemoProps> = ({ n, name }) => {
 };
 
 const S14: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#E6E8EC');
+  const L = lookLight('#6F7BD9', '#EDE7DD');
   return (
     <Shot L={L} n={n} name={name}>
       <PhoneDrop L={L} at={4} n={{ title: 'Rosa Diaz', body: 'Can we move it to tomorrow?', time: 'now', letter: 'R', colors: ORANGE }} reply="Sure, see you at ten" y={570} w={480} />
@@ -441,7 +441,7 @@ const S14: React.FC<DemoProps> = ({ n, name }) => {
 
 // a selection frame dragged open over a card on a canvas
 const S15: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#E9EBEF');
+  const L = lookLight('#6F7BD9', '#F0EAE0');
   const box = { left: 660, top: 300, w: 600, h: 400 };
   return (
     <Shot L={L} n={n} name={name}>
@@ -460,7 +460,7 @@ const S15: React.FC<DemoProps> = ({ n, name }) => {
 
 // words append into a hub pill; each word brings a tool tile with its connector dot; the tiles fly out past the camera
 const S16: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#1D1F24', '#F6F4EF');
+  const L = lookLight('#1D2850', '#FAF3E9');
   const t = (brand: string, dot: string, dx: number, dy: number, word: number) => ({ mark: <Brand name={brand} size={76} />, dot, dx, dy, word });
   return (
     <Shot L={L} n={n} name={name}>
@@ -470,20 +470,20 @@ const S16: React.FC<DemoProps> = ({ n, name }) => {
         words={['Works', 'inside', 'your', 'stack']}
         every={[12, 14, 9]}
         flyAt={62}
-        tiles={[t('figma', '#F2B33D', -0.31, -0.21, 0), t('notion', '#E0566B', 0.03, -0.33, 1), t('slack', '#3F7FE0', -0.21, 0.29, 2), t('github', '#2B2F36', 0.2, 0.29, 3), t('google-drive', '#E0566B', 0.36, -0.12, 3)]}
+        tiles={[t('figma', '#F99797', -0.31, -0.21, 0), t('notion', '#E46F6F', 0.03, -0.33, 1), t('slack', '#6F7BD9', -0.21, 0.29, 2), t('github', '#212E5A', 0.2, 0.29, 3), t('google-drive', '#E46F6F', 0.36, -0.12, 3)]}
       />
     </Shot>
   );
 };
 
 // ghost slots round the mark take their colours one tile at a time, faster and faster
-const GF_COLORS: Array<[string, string]> = [['#FF9A5C', '#EC5A2A'], ['#6FD0FF', '#1F90E2'], ['#FF8FB1', '#E2457A'], ['#FFCB5C', '#F29A1E'], ['#5B86FF', '#2350E6'], ['#9AA3B5', '#5B6478'], ['#FF7A6B', '#D93A30'], ['#63D3C8', '#169C93']];
+const GF_COLORS: Array<[string, string]> = [['#F99797', '#E46F6F'], ['#9AA6F3', '#6F7BD9'], ['#F99797', '#E46F6F'], ['#F99797', '#F99797'], ['#6F7BD9', '#6F7BD9'], ['#A4A2A0', '#5E6473'], ['#F99797', '#E46F6F'], ['#A8D0E6', '#6F7BD9']];
 const GF_ICONS = ['Clapperboard', 'Layers', 'Music', 'Type', 'Video', 'Scissors', 'Film', 'Shapes', 'Palette', 'AudioLines', 'Crop', 'SlidersHorizontal', 'Captions', 'Image', 'Pen', 'Aperture'];
 const GF_SLOTS: Array<[number, number]> = [[0, -2], [-2, -1], [2, -1], [-1, -1], [1, -1], [-3, 0], [-1, 0], [1, 0], [3, 0], [-2, 1], [2, 1], [-1, 2], [1, 2], [0, -3], [-3, -2], [3, 2]];
 const ghostItems: GhostItem[] = GF_SLOTS.map(([c, r], i) => ({ c, r, icon: GF_ICONS[i], colors: GF_COLORS[i % GF_COLORS.length] }));
 
 const S17: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#F7F5F0');
+  const L = lookLight('#6F7BD9', '#FBF4EA');
   return (
     <Shot L={L} n={n} name={name}>
       <GhostFill
@@ -492,7 +492,7 @@ const S17: React.FC<DemoProps> = ({ n, name }) => {
         items={ghostItems}
         cols={5}
         rows={3}
-        center={<div style={{ width: 92, height: 92, borderRadius: 26, background: '#141519', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="Hexagon" size={48} color="#FFFFFF" stroke={2.4} /></div>}
+        center={<div style={{ width: 92, height: 92, borderRadius: 26, background: '#1A244A', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="Hexagon" size={48} color="#FFFFFF" stroke={2.4} /></div>}
         labels={[{ item: 0, text: 'Beat sync', f: 52 }, { item: 9, text: 'Auto captions', f: 58 }, { item: 11, text: 'Colour match', f: 64 }]}
         tile={92}
       />
@@ -502,23 +502,23 @@ const S17: React.FC<DemoProps> = ({ n, name }) => {
 
 // a comment feed fills, rushes into a smear while the counter races, lands on one highlighted row
 const feed: FeedRow[] = [
-  ['Nora Field', '#3D6BFF', '2 hours ago', 'Finally a routine I can do in a small flat'],
-  ['Tomas Reyes', '#E8892A', '3 hours ago', 'How long before I should add weight?'],
-  ['Mila Novak', '#D9534A', '5 hours ago', 'Day 12 and my back feels so much better'],
-  ['Arjun Mehta', '#2C9BE8', '6 hours ago', 'Could you make a version for mornings?'],
-  ['Ellie Brandt', '#4D5666', '8 hours ago', 'The breathing cue at 4:10 changed everything'],
-  ['Sven Olsen', '#C8692E', '9 hours ago', 'Shared this with my whole running club'],
-  ['Hana Sato', '#3D6BFF', '11 hours ago', 'Any tips for tight hips after sitting all day?'],
-  ['Luca Bianchi', '#E8892A', '12 hours ago', 'Three weeks in, zero missed sessions'],
-  ['Ines Duarte', '#2C9BE8', '1 day ago', 'Please do one on mobility for desk workers'],
-  ['Owen Price', '#D9534A', '1 day ago', 'Been doing this for a month. When do I go heavier?'],
-  ['Zoe Laurent', '#4D5666', '1 day ago', 'My physio approved, which says a lot'],
-  ['Kofi Mensah', '#C8692E', '2 days ago', 'The pacing is perfect for beginners'],
-  ['Rita Gomes', '#3D6BFF', '2 days ago', 'Is there a printable plan somewhere?'],
+  ['Nora Field', '#6F7BD9', '2 hours ago', 'Finally a routine I can do in a small flat'],
+  ['Tomas Reyes', '#E46F6F', '3 hours ago', 'How long before I should add weight?'],
+  ['Mila Novak', '#E46F6F', '5 hours ago', 'Day 12 and my back feels so much better'],
+  ['Arjun Mehta', '#6F7BD9', '6 hours ago', 'Could you make a version for mornings?'],
+  ['Ellie Brandt', '#4E5569', '8 hours ago', 'The breathing cue at 4:10 changed everything'],
+  ['Sven Olsen', '#E46F6F', '9 hours ago', 'Shared this with my whole running club'],
+  ['Hana Sato', '#6F7BD9', '11 hours ago', 'Any tips for tight hips after sitting all day?'],
+  ['Luca Bianchi', '#E46F6F', '12 hours ago', 'Three weeks in, zero missed sessions'],
+  ['Ines Duarte', '#6F7BD9', '1 day ago', 'Please do one on mobility for desk workers'],
+  ['Owen Price', '#E46F6F', '1 day ago', 'Been doing this for a month. When do I go heavier?'],
+  ['Zoe Laurent', '#4E5569', '1 day ago', 'My physio approved, which says a lot'],
+  ['Kofi Mensah', '#E46F6F', '2 days ago', 'The pacing is perfect for beginners'],
+  ['Rita Gomes', '#6F7BD9', '2 days ago', 'Is there a printable plan somewhere?'],
 ].map(([name, color, time, text]) => ({ name, color, time, text }));
 
 const S18: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#E9EBEF');
+  const L = lookLight('#6F7BD9', '#F0EAE0');
   return (
     <Shot L={L} n={n} name={name}>
       <FeedRush L={L} rows={feed} target={9} at={8} intro={3} every={8} dur={54} pass={24} total={3412} size={34} w={1240} />
@@ -528,7 +528,7 @@ const S18: React.FC<DemoProps> = ({ n, name }) => {
 
 // stat cards over a picture appear blank and count up, each at its own rate
 const S19: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#1F8A8A', '#E9EBEF');
+  const L = lookLight('#6F7BD9', '#F0EAE0');
   return (
     <AbsoluteFill>
       <Photo src={IMG.tide} zoom={1.08} drift={0.0004} dim={0.12} />
@@ -536,9 +536,9 @@ const S19: React.FC<DemoProps> = ({ n, name }) => {
         L={L}
         at={6}
         cards={[
-          { label: 'Onboarding cost', sub: 'Last month', from: 10, to: 1240, rate: 27, prefix: '$', pill: { label: 'Paid', color: '#1F8A8A' }, f: 0, cx: 0.3, cy: 0.64, w: 0.27 },
+          { label: 'Onboarding cost', sub: 'Last month', from: 10, to: 1240, rate: 27, prefix: '$', pill: { label: 'Paid', color: '#6F7BD9' }, f: 0, cx: 0.3, cy: 0.64, w: 0.27 },
           { label: 'Hours trained', sub: 'This week', from: 0, to: 420, rate: 10, pill: { label: 'Logged' }, f: 11, cx: 0.2, cy: 0.25, w: 0.23 },
-          { label: 'Shifts covered', sub: 'Today', from: 0, to: 64, rate: 2, pill: { label: 'Live', color: '#E8742E' }, f: 18, cx: 0.79, cy: 0.4, w: 0.23 },
+          { label: 'Shifts covered', sub: 'Today', from: 0, to: 64, rate: 2, pill: { label: 'Live', color: '#E46F6F' }, f: 18, cx: 0.79, cy: 0.4, w: 0.23 },
         ]}
       />
       <Label n={n} name={name} dark />
@@ -549,7 +549,7 @@ const S19: React.FC<DemoProps> = ({ n, name }) => {
 
 // scattered squares hop in and lock as the handles of a selection round a word typed in fresh ink
 const S20: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#FFFFFF');
+  const L = lookLight('#6F7BD9', '#FFFFFF');
   return (
     <Shot L={L} n={n} name={name}>
       <HandleGather L={L} text="Your release notes" at={8} size={56} />
@@ -559,7 +559,7 @@ const S20: React.FC<DemoProps> = ({ n, name }) => {
 
 // a dot drops into the address field and becomes the caret; the field widens, the view pushes in, a query types
 const S21: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#F0F0F0');
+  const L = lookLight('#6F7BD9', '#F6EFE5');
   return (
     <Shot L={L} n={n} name={name}>
       <DotCaret L={L} at={6} dropAt={10} text="brand assets from the spring shoot" typeAt={30} size={100} />
@@ -569,7 +569,7 @@ const S21: React.FC<DemoProps> = ({ n, name }) => {
 
 // an app chip inside the line rolls like a slot reel to the next tool
 const S22: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#F0F0F0');
+  const L = lookLight('#6F7BD9', '#F6EFE5');
   return (
     <Shot L={L} n={n} name={name}>
       <ChipRoll
@@ -593,12 +593,12 @@ const S22: React.FC<DemoProps> = ({ n, name }) => {
 
 // connectors draw from the sources into a panel, pulses run along them, rows land lit and settle, totals count
 const S23: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookDark('#3D8BFF', '#08090C');
+  const L = lookDark('#6F7BD9', '#161F41');
   const thumb = (src: string) => <img src={staticFile(`img/${src}`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />;
   return (
-    <Shot L={{ ...L, surface: '#16181D' }} n={n} name={name}>
+    <Shot L={{ ...L, surface: '#1B254B' }} n={n} name={name}>
       <LinkPanel
-        L={{ ...L, surface: '#16181D' }}
+        L={{ ...L, surface: '#1B254B' }}
         at={6}
         size={34}
         srcX={0.12}
@@ -622,7 +622,7 @@ const S23: React.FC<DemoProps> = ({ n, name }) => {
 
 // tiles fly in from every side and brake into a bento grid
 const S24: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#1E3A5F', '#F4F1EA');
+  const L = lookLight('#23305E', '#F7F0E7');
   const im = (k: keyof typeof IMG) => `img/${IMG[k]}`;
   return (
     <Shot L={L} n={n} name={name}>
@@ -633,10 +633,10 @@ const S24: React.FC<DemoProps> = ({ n, name }) => {
         rows={3}
         tiles={[
           { c: 0, r: 0, cw: 2, kind: 'photo', src: im('tide'), from: 'left' },
-          { c: 2, r: 0, kind: 'disc', color: '#1E3A5F', icon: 'Briefcase', from: 'top', delay: 1 },
+          { c: 2, r: 0, kind: 'disc', color: '#23305E', icon: 'Briefcase', from: 'top', delay: 1 },
           { c: 3, r: 0, kind: 'photo', src: im('farms'), from: 'right', delay: 2 },
           { c: 0, r: 1, rh: 2, kind: 'photo', src: im('waves'), from: 'left', delay: 1 },
-          { c: 1, r: 1, kind: 'solid', color: '#1E3A5F', from: 'bottom', delay: 0, node: (
+          { c: 1, r: 1, kind: 'solid', color: '#23305E', from: 'bottom', delay: 0, node: (
             <div style={{ position: 'absolute', inset: 0, padding: '34px 40px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', fontFamily: fonts.inter, color: '#FFFFFF' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 28, fontWeight: 520, color: 'rgba(255,255,255,0.72)' }}>
                 <Icon name="MapPin" size={28} color="rgba(255,255,255,0.72)" stroke={2} />
@@ -649,7 +649,7 @@ const S24: React.FC<DemoProps> = ({ n, name }) => {
             </div>
           ) },
           { c: 2, r: 1, cw: 2, kind: 'photo', src: im('cloud'), from: 'right', delay: 3 },
-          { c: 1, r: 2, kind: 'pill', color: '#E8742E', node: <span style={{ fontFamily: fonts.inter, fontSize: 40, fontWeight: 600, color: '#FFFFFF', letterSpacing: '-0.01em' }}>Open roles</span>, from: 'bottom', delay: 4 },
+          { c: 1, r: 2, kind: 'pill', color: '#E46F6F', node: <span style={{ fontFamily: fonts.inter, fontSize: 40, fontWeight: 600, color: '#FFFFFF', letterSpacing: '-0.01em' }}>Open roles</span>, from: 'bottom', delay: 4 },
           { c: 2, r: 2, kind: 'photo', src: im('shore'), from: 'bottom', delay: 5 },
           { c: 3, r: 2, kind: 'disc', src: im('delta'), from: 'right', delay: 7 },
         ]}
@@ -661,8 +661,8 @@ const S24: React.FC<DemoProps> = ({ n, name }) => {
 
 // send: the button lifts away, the composer falls, a spark on the dark leads the app window in
 const S25: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookDark('#E8E8EA', '#0F0F10');
-  const Lw = { ...L, surface: '#18181A' };
+  const L = lookDark('#EEE7DE', '#182245');
+  const Lw = { ...L, surface: '#1B254C' };
   const code = [
     ['1', 'import', ' { Calendar, Pass } ', 'from', " './ui'"],
     ['2', 'import', ' { useSlots } ', 'from', " './booking'"],
@@ -682,11 +682,11 @@ const S25: React.FC<DemoProps> = ({ n, name }) => {
   const win = (
     <AppPane L={Lw} w={1300} h={800} title="Climb app" icon="Mountain" size={30}>
       <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 440, borderRight: `1px solid ${Lw.line}`, padding: 28, boxSizing: 'border-box', fontFamily: Lw.font }}>
-        <div style={{ marginLeft: 40, padding: '16px 20px', borderRadius: 18, background: '#26272B', color: Lw.ink, fontSize: 30, lineHeight: 1.35 }}>Build a booking app for a climbing gym, with day passes</div>
+        <div style={{ marginLeft: 40, padding: '16px 20px', borderRadius: 18, background: '#1F2B55', color: Lw.ink, fontSize: 30, lineHeight: 1.35 }}>Build a booking app for a climbing gym, with day passes</div>
         <div style={{ marginTop: 26, display: 'inline-flex', alignItems: 'center', gap: 10, padding: '8px 16px', borderRadius: 30, border: `1px solid ${Lw.line}`, color: Lw.muted, fontSize: 26 }}>Building the app…</div>
         {steps.map(([ic, label, done]) => (
           <div key={label} style={{ marginTop: 22, display: 'flex', alignItems: 'center', gap: 14, fontSize: 26, color: done ? Lw.muted : Lw.ink }}>
-            <Icon name={done ? 'Check' : ic} size={26} color={done ? '#7FB4FF' : Lw.ink} stroke={2.2} />
+            <Icon name={done ? 'Check' : ic} size={26} color={done ? '#6F7BD9' : Lw.ink} stroke={2.2} />
             {label}
           </div>
         ))}
@@ -694,11 +694,11 @@ const S25: React.FC<DemoProps> = ({ n, name }) => {
       <div style={{ position: 'absolute', left: 440, right: 0, top: 0, bottom: 0, padding: '28px 30px', fontFamily: fonts.mono, fontSize: 28, lineHeight: 1.62 }}>
         {code.map((c) => (
           <div key={c[0]} style={{ whiteSpace: 'pre' }}>
-            <span style={{ color: '#5C5F66', display: 'inline-block', width: 52, marginRight: 14, textAlign: 'right' }}>{c[0]}</span>
-            <span style={{ color: '#E08A6B' }}>{c[1]}</span>
-            <span style={{ color: '#D8D9DC' }}>{c[2]}</span>
-            <span style={{ color: '#7FB4FF' }}>{c[3]}</span>
-            <span style={{ color: '#E9C46A' }}>{c[4]}</span>
+            <span style={{ color: '#595F70', display: 'inline-block', width: 52, marginRight: 14, textAlign: 'right' }}>{c[0]}</span>
+            <span style={{ color: '#E46F6F' }}>{c[1]}</span>
+            <span style={{ color: '#DED8CF' }}>{c[2]}</span>
+            <span style={{ color: '#6F7BD9' }}>{c[3]}</span>
+            <span style={{ color: '#F99797' }}>{c[4]}</span>
           </div>
         ))}
       </div>
@@ -706,7 +706,7 @@ const S25: React.FC<DemoProps> = ({ n, name }) => {
   );
   return (
     <AbsoluteFill>
-      <SendLaunch L={{ ...L, surface: '#1C1C1E' }} at={24} size={36} prompt="Build a booking app for a climbing gym, with day passes" window={win} winW={1300} winH={800} />
+      <SendLaunch L={{ ...L, surface: '#1C274E' }} at={24} size={36} prompt="Build a booking app for a climbing gym, with day passes" window={win} winW={1300} winH={800} />
       <Label n={n} name={name} dark />
     </AbsoluteFill>
   );
@@ -714,7 +714,7 @@ const S25: React.FC<DemoProps> = ({ n, name }) => {
 
 // the pointer carries a file in on an arc, the file swinging from its tip, and drops it into the composer
 const S26: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#C4623E', '#F3F1EC');
+  const L = lookLight('#E46F6F', '#F7F0E6');
   return (
     <Shot L={L} n={n} name={name}>
       <FileDrop L={L} at={6} size={36} file={{ name: 'Lease agreement.pdf', size: '2.4 MB · 18 pages' }} greeting="What should we look at?" />
@@ -724,7 +724,7 @@ const S26: React.FC<DemoProps> = ({ n, name }) => {
 
 // an extruded cursor glides onto a button and presses; the button flips to its requested state
 const S27: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2F4BD8', '#E6EAF5');
+  const L = lookLight('#6F7BD9', '#F0E9E0');
   const f = useUiFrame();
   const click = 34;
   const p = pressOf(f, [click]);
@@ -735,7 +735,7 @@ const S27: React.FC<DemoProps> = ({ n, name }) => {
     <Shot L={L} n={n} name={name}>
       <div style={{ ...surfaceStyle(L, 4, 34), position: 'absolute', left: 560, top: 250, width: 800, height: 560, padding: 44, fontFamily: L.font }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-          <Face name="Lena Ortiz" color="#C8692E" size={64} />
+          <Face name="Lena Ortiz" color="#E46F6F" size={64} />
           <div>
             <div style={{ fontSize: 30, fontWeight: 620, color: L.ink }}>Lena Ortiz</div>
             <div style={{ fontSize: 27, color: L.muted }}>Research lead · Coastal lab</div>
@@ -744,14 +744,14 @@ const S27: React.FC<DemoProps> = ({ n, name }) => {
         <div style={{ marginTop: 32, fontSize: 40, fontWeight: 640, letterSpacing: '-0.02em', color: L.ink, lineHeight: 1.15 }}>Tide data for the northern estuary</div>
         <div style={{ marginTop: 18, fontSize: 28, color: L.muted, lineHeight: 1.4 }}>Hourly readings from eleven stations since 2019, cleaned and labelled. Access on request.</div>
         <div style={{ marginTop: 26, display: 'flex', gap: 12 }}>
-          <Pill L={L} label="Oceanography" color="#2C9BE8" size={22} />
+          <Pill L={L} label="Oceanography" color="#6F7BD9" size={22} />
           <Pill L={L} label="Open data" size={22} />
         </div>
       </div>
-      <div style={{ position: 'absolute', left: bx - 150, top: by - 6, width: 300, height: 76, borderRadius: 20, background: done ? mixColor(L.surface, L.accent, 0.12) : L.accent, color: done ? L.accent : '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: L.font, fontSize: 28, fontWeight: 600, transform: `scale(${1 - p * 0.04})`, boxShadow: done ? 'none' : '0 6px 16px rgba(47,75,216,0.3)' }}>
+      <div style={{ position: 'absolute', left: bx - 150, top: by - 6, width: 300, height: 76, borderRadius: 20, background: done ? mixColor(L.surface, L.accent, 0.12) : L.accent, color: done ? L.accent : '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: L.font, fontSize: 28, fontWeight: 600, transform: `scale(${1 - p * 0.04})`, boxShadow: done ? 'none' : '0 6px 16px rgba(111,123,217,0.3)' }}>
         {done ? 'Requested' : 'Request access'}
       </div>
-      <Cursor3D keys={[{ f: 10, x: bx + 260, y: by + 380 }, { f: 30, x: bx + 40, y: by + 40 }, { f: 70, x: bx + 70, y: by + 60 }]} clicks={[click]} ground="#2A2F3A" color="#F4F5F7" size={84} />
+      <Cursor3D keys={[{ f: 10, x: bx + 260, y: by + 380 }, { f: 30, x: bx + 40, y: by + 40 }, { f: 70, x: bx + 70, y: by + 60 }]} clicks={[click]} ground="#212E5A" color="#FAF4EA" size={84} />
     </Shot>
   );
 };
@@ -766,27 +766,27 @@ const S28: React.FC<DemoProps> = ({ n, name }) => {
         every={5}
         end
         h={0.82}
-        ground="#E7E8EA"
-        backdrops={[{ src: im('waves') }, { src: im('tide') }, { color: '#1E4E8C' }, { src: im('shore') }, { src: im('cloud') }, { color: '#0F2F57' }, { src: im('farms') }]}
+        ground="#EDE7DD"
+        backdrops={[{ src: im('waves') }, { src: im('tide') }, { color: '#6F7BD9' }, { src: im('shore') }, { src: im('cloud') }, { color: '#23305E' }, { src: im('farms') }]}
       >
-        <div style={{ position: 'absolute', inset: 0, background: '#F5F6F8', fontFamily: fonts.inter, padding: '70px 22px 0' }}>
-          <div style={{ fontSize: 34, fontWeight: 650, color: '#111318' }}>Cards</div>
-          <div style={{ marginTop: 16, height: 168, borderRadius: 18, background: 'linear-gradient(140deg, #2D6BD8, #133E8F)', boxShadow: '0 8px 20px rgba(19,62,143,0.35)', padding: 18, boxSizing: 'border-box', color: '#FFFFFF' }}>
+        <div style={{ position: 'absolute', inset: 0, background: '#FBF5EB', fontFamily: fonts.inter, padding: '70px 22px 0' }}>
+          <div style={{ fontSize: 34, fontWeight: 650, color: '#192348' }}>Cards</div>
+          <div style={{ marginTop: 16, height: 168, borderRadius: 18, background: 'linear-gradient(140deg, #6F7BD9, #23305E)', boxShadow: '0 8px 20px rgba(35,48,94,0.35)', padding: 18, boxSizing: 'border-box', color: '#FFFFFF' }}>
             <div style={{ fontSize: 22, fontWeight: 600, opacity: 0.9 }}>Travel</div>
             <div style={{ marginTop: 64, fontSize: 24, letterSpacing: '0.08em', fontVariantNumeric: 'tabular-nums' }}>•••• 4821</div>
           </div>
           {[['Contactless', 'On'], ['Spend abroad', 'No fees']].map(([a, b]) => (
-            <div key={a} style={{ display: 'flex', justifyContent: 'space-between', marginTop: 22, fontSize: 22, color: '#111318' }}>
+            <div key={a} style={{ display: 'flex', justifyContent: 'space-between', marginTop: 22, fontSize: 22, color: '#192348' }}>
               <span>{a}</span>
-              <span style={{ color: '#2D6BD8', fontWeight: 600 }}>{b}</span>
+              <span style={{ color: '#6F7BD9', fontWeight: 600 }}>{b}</span>
             </div>
           ))}
-          <div style={{ marginTop: 30, height: 56, borderRadius: 28, background: '#111318', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 23, fontWeight: 600 }}>Add to wallet</div>
-          <div style={{ marginTop: 34, fontSize: 20, fontWeight: 600, color: '#6B7080' }}>Recent</div>
+          <div style={{ marginTop: 30, height: 56, borderRadius: 28, background: '#192348', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 23, fontWeight: 600 }}>Add to wallet</div>
+          <div style={{ marginTop: 34, fontSize: 20, fontWeight: 600, color: '#6C707D' }}>Recent</div>
           {[['Plane', 'Lisbon flight', '−€184'], ['Coffee', 'Café Nata', '−€4.20'], ['TrainFront', 'Airport line', '−€2.90']].map(([ic, a, b]) => (
-            <div key={a} style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 16, fontSize: 21, color: '#111318' }}>
-              <div style={{ width: 40, height: 40, borderRadius: 12, background: '#E4E8F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Icon name={ic} size={21} color="#2D6BD8" stroke={2} />
+            <div key={a} style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 16, fontSize: 21, color: '#192348' }}>
+              <div style={{ width: 40, height: 40, borderRadius: 12, background: '#EDE7DD', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name={ic} size={21} color="#6F7BD9" stroke={2} />
               </div>
               <span style={{ flex: 1 }}>{a}</span>
               <span style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{b}</span>
@@ -801,7 +801,7 @@ const S28: React.FC<DemoProps> = ({ n, name }) => {
 
 // the cards round a line flood with colour and blow away outward
 const S29: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2F45D0', '#F7F8FC');
+  const L = lookLight('#6F7BD9', '#FEF7EE');
   const mini = (title: string, body: string, icon: string, c: [string, string]) => <Notice L={L} n={{ title, body, icon, colors: c, time: 'now' }} w={557} size={30} style={{ width: '100%', height: '100%' }} />;
   const cards = [
     { node: mini('Standup notes', 'Three blockers, one owner', 'FileText', BLUE), x: 0.17, y: 0.2, w: 0.29, h: 0.13, rot: -3 },
@@ -814,14 +814,14 @@ const S29: React.FC<DemoProps> = ({ n, name }) => {
   return (
     <Shot L={L} n={n} name={name}>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center', fontFamily: fonts.inter, fontSize: 64, fontWeight: 560, color: L.ink, letterSpacing: '-0.025em' }}>Too many places to look</div>
-      <FloodAway cards={cards} at={14} color="#2F45D0" order={[3, 1, 4, 0, 5, 2]} blowAt={6} radius={31.5 / 140} />
+      <FloodAway cards={cards} at={14} color="#6F7BD9" order={[3, 1, 4, 0, 5, 2]} blowAt={6} radius={31.5 / 140} />
     </Shot>
   );
 };
 
 // a sticky label stretches while it types and draws its connector to the heading
 const S30: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#E8742E', '#ECECEE');
+  const L = lookLight('#E46F6F', '#F2EBE2');
   return (
     <Shot L={L} n={n} name={name}>
       <div style={{ ...surfaceStyle(L, 3, 20), position: 'absolute', left: 560, top: 230, width: 800, height: 600, padding: 56, fontFamily: L.font }}>
@@ -832,14 +832,14 @@ const S30: React.FC<DemoProps> = ({ n, name }) => {
           <img src={staticFile(`img/${IMG.farms}`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
       </div>
-      <StickyType L={L} text="Make the title shorter" at={10} x={1160} y={150} to={{ x: 1200, y: 335 }} color="#FFD8BC" ink="#4A2A14" line="#4A2A14" size={30} />
+      <StickyType L={L} text="Make the title shorter" at={10} x={1160} y={150} to={{ x: 1200, y: 335 }} color="#F99797" ink="#B42318" line="#B42318" size={30} />
     </Shot>
   );
 };
 
 // a progress log: each verb lands in its icon's colour and cools to the ink as the next arrives
 const S31: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#2B5BFF', '#EEF0F3');
+  const L = lookLight('#6F7BD9', '#F5EFE5');
   return (
     <Shot L={L} n={n} name={name}>
       <RowCool
@@ -852,11 +852,11 @@ const S31: React.FC<DemoProps> = ({ n, name }) => {
         size={42}
         title="Working"
         rows={[
-          { icon: 'Search', color: '#2B6BE8', verb: 'Searching', detail: '42 shots across three shoot days' },
-          { icon: 'FileText', color: '#E0782E', verb: 'Reading', detail: 'The brief and the client notes' },
-          { icon: 'Columns2', color: '#1E9CB8', verb: 'Comparing', detail: 'Takes 3, 7 and 12 of the opening' },
-          { icon: 'PenLine', color: '#D9A21E', verb: 'Drafting', detail: 'A 30 second cut with captions' },
-          { icon: 'ShieldCheck', color: '#D9534A', verb: 'Checking', detail: 'Music rights and logo clearance' },
+          { icon: 'Search', color: '#6F7BD9', verb: 'Searching', detail: '42 shots across three shoot days' },
+          { icon: 'FileText', color: '#E46F6F', verb: 'Reading', detail: 'The brief and the client notes' },
+          { icon: 'Columns2', color: '#6F7BD9', verb: 'Comparing', detail: 'Takes 3, 7 and 12 of the opening' },
+          { icon: 'PenLine', color: '#F99797', verb: 'Drafting', detail: 'A 30 second cut with captions' },
+          { icon: 'ShieldCheck', color: '#E46F6F', verb: 'Checking', detail: 'Music rights and logo clearance' },
         ]}
       />
     </Shot>
@@ -865,10 +865,10 @@ const S31: React.FC<DemoProps> = ({ n, name }) => {
 
 // skeleton bars cascade in, then a warm band sweeps across and turns them into the answer
 const S32: React.FC<DemoProps> = ({ n, name }) => {
-  const L = lookLight('#E07A2E', '#FFFFFF');
+  const L = lookLight('#E46F6F', '#FFFFFF');
   return (
     <Shot L={L} n={n} name={name}>
-      <div style={{ position: 'absolute', right: 520, top: 170, padding: '18px 26px', borderRadius: 22, background: '#F0F1EC', fontFamily: L.font, fontSize: 32, color: L.ink, maxWidth: 760, lineHeight: 1.35 }}>Turn these notes into a brief for the next shoot</div>
+      <div style={{ position: 'absolute', right: 520, top: 170, padding: '18px 26px', borderRadius: 22, background: '#F6F0E6', fontFamily: L.font, fontSize: 32, color: L.ink, maxWidth: 760, lineHeight: 1.35 }}>Turn these notes into a brief for the next shoot</div>
       <div style={{ position: 'absolute', left: 340, top: 318, display: 'flex', alignItems: 'center', gap: 14, fontFamily: L.font, fontSize: 30, fontWeight: 600, color: L.ink }}>
         <div style={{ width: 46, height: 46, borderRadius: 14, background: L.accent, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="PenLine" size={26} color="#FFFFFF" stroke={2.2} />
@@ -933,4 +933,4 @@ export const SEGMENTS: Segment[] = [
 ];
 
 export const reelUiDuration = reelDuration(SEGMENTS);
-export const ReelUi: React.FC = () => <Reel film="library-ui" segments={SEGMENTS} background="#E9EBEF" />;
+export const ReelUi: React.FC = () => <Reel film="library-ui" segments={SEGMENTS} background="#F0EAE0" />;

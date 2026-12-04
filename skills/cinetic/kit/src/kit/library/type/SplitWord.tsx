@@ -37,7 +37,7 @@ export const SplitWord: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, split, at = 0, stagger = 5, slide = false, pictures, swaps = [], w = 1.3, h = 1, size = 190, color = '#111111', leaveAt, x, y, font = fonts.inter, weight = 600 }) => {
+}> = ({ text, split, at = 0, stagger = 5, slide = false, pictures, swaps = [], w = 1.3, h = 1, size = 190, color = '#182347', leaveAt, x, y, font = fonts.inter, weight = 600 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const id = useUid('splitword');
@@ -76,7 +76,7 @@ export const SplitWord: React.FC<{
       </svg>
       {frame >= at + stagger && <span style={{ ...style, position: 'absolute', left: bX, top, whiteSpace: 'pre', color, clipPath: `inset(-20% -20% -20% ${Math.max(0, cx - bX)}px)` }}>{B}</span>}
       <span style={{ ...style, position: 'absolute', left: aX, top, whiteSpace: 'pre', color, clipPath: `inset(-20% ${Math.max(0, aX + LA.width - cx)}px -20% -20%)` }}>{A}</span>
-      <div style={{ position: 'absolute', left: cx - pw / 2, top: midY - ph / 2, width: pw, height: ph, overflow: 'hidden', background: '#CFCCC6' }}>
+      <div style={{ position: 'absolute', left: cx - pw / 2, top: midY - ph / 2, width: pw, height: ph, overflow: 'hidden', background: '#D2CCC2' }}>
         <Img src={staticFile(pic)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: smear ? `url(#${id})` : undefined, transform: smear ? 'scale(1.08)' : undefined }} />
       </div>
     </>

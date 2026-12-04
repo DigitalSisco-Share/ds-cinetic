@@ -18,7 +18,7 @@ const DotRevealDemo: React.FC = () => {
     return (
       <Ground color={WHITE} light={false}>
         <Center>
-          <Phone w={560} ground={WHITE} screen="#DCE3EC" style={{ marginTop: 560, transform: `translateY(${mix(p, 40, 0) + q * 760}px)` }}>
+          <Phone w={560} ground={WHITE} screen="#E8E1D8" style={{ marginTop: 560, transform: `translateY(${mix(p, 40, 0) + q * 760}px)` }}>
             <Pic src={IMG.tide} style={{ position: 'absolute', inset: 0, height: '100%', opacity: 0.9 }} />
             <div style={{ position: 'absolute', left: 22, right: 22, top: 110 }}>
               <Notice w={486} app="Calendar" title="Move lunch to 12:30?" body="Sam is running late" />
@@ -40,7 +40,7 @@ const DotRevealDemo: React.FC = () => {
       </Center>
     );
   };
-  return <DotReveal from={<PhoneScene />} to={<Photo src={IMG.tide} />} front={<Front />} at={T} origin="top" wash="#7CCBFF" />;
+  return <DotReveal from={<PhoneScene />} to={<Photo src={IMG.tide} />} front={<Front />} at={T} origin="top" wash="#9AA6F3" />;
 };
 
 const PixelDissolveDemo: React.FC = () => {
@@ -72,12 +72,12 @@ const BlockBurstDemo: React.FC = () => {
   const TY = 540;
   const from = (
     <Ground color={NIGHT} light={false}>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 497 + 100 + 40, textAlign: 'center', ...say(44, '#C9CCD3', 500) }}>Pay the surf school</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 497 + 100 + 40, textAlign: 'center', ...say(44, '#D1CBC2', 500) }}>Pay the surf school</div>
     </Ground>
   );
   const line = (p: number) => (
     <div style={{ position: 'absolute', left: TX + 150, top: TY - 82, overflow: 'hidden', paddingBottom: 20 }}>
-      <div style={{ ...say(150, '#fff', 560), textShadow: '0 4px 40px rgba(0,0,0,.35)', transform: `translateY(${mix(p, 110, 0)}%)` }}>Paid in seconds</div>
+      <div style={{ ...say(150, '#fff', 560), textShadow: '0 4px 40px rgba(20,26,51,.35)', transform: `translateY(${mix(p, 110, 0)}%)` }}>Paid in seconds</div>
     </div>
   );
   const Carried: React.FC = () => {
@@ -103,7 +103,7 @@ const BlockBurstDemo: React.FC = () => {
   const receipt = (
     <Ground color={NIGHT} light={false}>
       <Center>
-        <div style={{ width: 760, borderRadius: 40, background: '#17191E', boxShadow: `inset 0 1px 0 rgba(255,255,255,.06), ${softShadow(5, NIGHT)}`, padding: '44px 48px', boxSizing: 'border-box', fontFamily: fonts.inter, color: '#fff', textAlign: 'left' }}>
+        <div style={{ width: 760, borderRadius: 40, background: '#1B264C', boxShadow: `inset 0 1px 0 rgba(255,255,255,.06), ${softShadow(5, NIGHT)}`, padding: '44px 48px', boxSizing: 'border-box', fontFamily: fonts.inter, color: '#fff', textAlign: 'left' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
             <div style={{ width: 72, height: 72, borderRadius: 20, background: ORANGE, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Icon name="Check" size={40} color="#fff" stroke={2.6} />
@@ -192,7 +192,7 @@ const DiveIntoDemo: React.FC = () => {
   const from = (
     <Ground color={PAPER} light={false}>
       <div style={{ position: 'absolute', left: 100, top: 110, width: 1720, height: 900, borderRadius: 36, background: '#fff', boxShadow: softShadow(5, PAPER), fontFamily: fonts.inter, color: INK, overflow: 'hidden' }}>
-        <div style={{ height: 76, display: 'flex', alignItems: 'center', gap: 12, padding: '0 30px', borderBottom: '1px solid rgba(0,0,0,.07)' }}>
+        <div style={{ height: 76, display: 'flex', alignItems: 'center', gap: 12, padding: '0 30px', borderBottom: '1px solid rgba(20,26,51,.07)' }}>
           {[CORAL, SUN, SKY].map((c) => (
             <div key={c} style={{ width: 16, height: 16, borderRadius: 8, background: c }} />
           ))}
@@ -200,7 +200,7 @@ const DiveIntoDemo: React.FC = () => {
         </div>
         <div style={{ position: 'absolute', left: 24, top: 100, width: 400 }}>
           {reports.map(([t, d, on]) => (
-            <div key={t} style={{ padding: '20px 22px', borderRadius: 20, background: on ? '#EEF2FF' : 'transparent', marginBottom: 8, textAlign: 'left' }}>
+            <div key={t} style={{ padding: '20px 22px', borderRadius: 20, background: on ? '#F8F2E8' : 'transparent', marginBottom: 8, textAlign: 'left' }}>
               <div style={{ fontSize: 30, fontWeight: on ? 600 : 500 }}>{t}</div>
               <div style={{ fontSize: 25, opacity: 0.5, marginTop: 4 }}>{d}</div>
             </div>
@@ -267,7 +267,7 @@ const ShoveDemo: React.FC = () => {
   const to = (
     <Ground color={WHITE} light={false}>
       <AbsoluteFill style={{ alignItems: 'center' }}>
-        <Phone w={580} ground={WHITE} screen="#DCE3EC" style={{ marginTop: -600 }}>
+        <Phone w={580} ground={WHITE} screen="#E8E1D8" style={{ marginTop: -600 }}>
           <Pic src={IMG.waves} style={{ position: 'absolute', inset: 0, height: '100%' }} />
           <div style={{ position: 'absolute', left: 22, right: 22, bottom: 110, display: 'flex', flexDirection: 'column', gap: 14 }}>
             <Notice w={492} app="Mail" title="4 replies drafted" body="Ready for you to send" icon="Mail" />
@@ -363,7 +363,7 @@ const WindowOpenDemo: React.FC = () => {
   const to = (
     <Ground color={PAPER} light={false}>
       <div style={{ position: 'absolute', left: WO_WIN.x - WO_WIN.w / 2, top: WO_WIN.y - WO_WIN.h / 2, width: WO_WIN.w, height: WO_WIN.h, borderRadius: WO_WIN.r, background: '#fff', boxShadow: softShadow(5, PAPER), overflow: 'hidden', fontFamily: fonts.inter, color: INK, textAlign: 'left' }}>
-        <div style={{ height: 76, display: 'flex', alignItems: 'center', gap: 12, padding: '0 30px', borderBottom: '1px solid rgba(0,0,0,.07)' }}>
+        <div style={{ height: 76, display: 'flex', alignItems: 'center', gap: 12, padding: '0 30px', borderBottom: '1px solid rgba(20,26,51,.07)' }}>
           {[CORAL, SUN, SKY].map((c) => (
             <div key={c} style={{ width: 16, height: 16, borderRadius: 8, background: c }} />
           ))}
@@ -374,7 +374,7 @@ const WindowOpenDemo: React.FC = () => {
         </div>
         <div style={{ position: 'absolute', left: 24, top: 100, width: 420 }}>
           {rows.map(([t, d, on]) => (
-            <div key={t} style={{ padding: '20px 22px', borderRadius: 20, background: on ? '#EEF2FF' : 'transparent', marginBottom: 8 }}>
+            <div key={t} style={{ padding: '20px 22px', borderRadius: 20, background: on ? '#F8F2E8' : 'transparent', marginBottom: 8 }}>
               <div style={{ fontSize: 31, fontWeight: on ? 600 : 500 }}>{t}</div>
               <div style={{ fontSize: 26, opacity: 0.5, marginTop: 4 }}>{d}</div>
             </div>
@@ -418,7 +418,7 @@ const DotIrisDemo: React.FC = () => {
     <Ground color={PAPER} light={false}>
       <DriftLine ink={INK} text="Every morning" />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 660, display: 'flex', justifyContent: 'center' }}>
-        <Rise at={T + 12} style={say(58, '#4A505B', 500)}>
+        <Rise at={T + 12} style={say(58, '#484F64', 500)}>
           a plan for the day, ready before you are
         </Rise>
       </div>
@@ -460,7 +460,7 @@ const FD = { x: 640, y: 430, r: 210 };
 // old scene, so it never rides along the face's edge)
 const FaceLabel: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
-  return <div style={{ position: 'absolute', left: FD.x - 200, width: 400, top: FD.y + FD.r + 130, textAlign: 'center', ...say(38, '#D5D8DE', 500), opacity: 1 - clamp((f - at) / 3) }}>Sources</div>;
+  return <div style={{ position: 'absolute', left: FD.x - 200, width: 400, top: FD.y + FD.r + 130, textAlign: 'center', ...say(38, '#DDD7CD', 500), opacity: 1 - clamp((f - at) / 3) }}>Sources</div>;
 };
 const FaceDiveDemo: React.FC = () => {
   const T = 30;
@@ -468,16 +468,16 @@ const FaceDiveDemo: React.FC = () => {
     <Ground color={NIGHT} light={false}>
       <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
         <defs>
-          <linearGradient id="fdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFB49C" /><stop offset="1" stopColor={CORAL} /></linearGradient>
-          <linearGradient id="fdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFE08A" /><stop offset="1" stopColor={SUN} /></linearGradient>
+          <linearGradient id="fdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F99797" /><stop offset="1" stopColor={CORAL} /></linearGradient>
+          <linearGradient id="fdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F99797" /><stop offset="1" stopColor={SUN} /></linearGradient>
         </defs>
         {hexSides(1040, 640, 150, CORAL)}
-        <polygon points={hexPts(1040, 640, 150)} fill="url(#fdA)" />
+        <polygon points={hexPts(1040, 640, 150)} fill="url(#F99797)" />
         {hexSides(1360, 420, 110, SUN)}
-        <polygon points={hexPts(1360, 420, 110)} fill="url(#fdB)" />
+        <polygon points={hexPts(1360, 420, 110)} fill="url(#F99797)" />
       </svg>
       {[['Routing', 1040, 640 + 250], ['Limits', 1360, 420 + 190]].map(([t, x, y]) => (
-        <div key={t as string} style={{ position: 'absolute', left: (x as number) - 200, width: 400, top: y as number, textAlign: 'center', ...say(38, '#D5D8DE', 500) }}>{t}</div>
+        <div key={t as string} style={{ position: 'absolute', left: (x as number) - 200, width: 400, top: y as number, textAlign: 'center', ...say(38, '#DDD7CD', 500) }}>{t}</div>
       ))}
       <FaceLabel at={T} />
     </Ground>
@@ -491,7 +491,7 @@ const FaceDiveDemo: React.FC = () => {
       </div>
     </Photo>
   );
-  return <FaceDive from={from} to={to} at={T} x={FD.x} y={FD.y} r={FD.r} preview={T} solid="#3E8C96" />;
+  return <FaceDive from={from} to={to} at={T} x={FD.x} y={FD.y} r={FD.r} preview={T} solid="#6F7BD9" />;
 };
 
 const VelocityCutDemo: React.FC = () => {
@@ -592,7 +592,7 @@ const PixelStairDemo: React.FC = () => {
     </Photo>
   );
   const to = (
-    <Ground color="#E7E5E0" light={false}>
+    <Ground color="#EBE4DB" light={false}>
       <Center>
         <Rise at={36} style={say(96, INK, 540)}>in one place</Rise>
       </Center>
@@ -613,7 +613,7 @@ const PixelStairDemo: React.FC = () => {
   return (
     <>
       <Sequence durationInFrames={70}>
-        <PixelStair from={from} to={to} at={22} tints={['#FFD27A', '#FFA48C', '#FFE9B8']} />
+        <PixelStair from={from} to={to} at={22} tints={['#F99797', '#F99797', '#F99797']} />
       </Sequence>
       <Sequence from={70}>
         <PixelStair from={board} to={field} at={16} front="scatter" />
@@ -625,9 +625,9 @@ const PixelStairDemo: React.FC = () => {
 const TileFloodDemo: React.FC = () => {
   // three photo cards with their captions: the things the flood carries into the night view
   const slab = (x: number, y: number, src: string, t: string) => (
-    <div key={t} style={{ position: 'absolute', left: x - 190, top: y - 135, width: 380, height: 270, borderRadius: 30, overflow: 'hidden', boxShadow: softShadow(4, '#9AA3B0') }}>
+    <div key={t} style={{ position: 'absolute', left: x - 190, top: y - 135, width: 380, height: 270, borderRadius: 30, overflow: 'hidden', boxShadow: softShadow(4, '#A4A2A0') }}>
       <Pic src={src} />
-      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 120, background: 'linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.55))' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 120, background: 'linear-gradient(rgba(20,26,51,0), rgba(20,26,51,0.55))' }} />
       <div style={{ position: 'absolute', left: 28, bottom: 22, ...say(40, '#fff', 560) }}>{t}</div>
     </div>
   );
@@ -643,7 +643,7 @@ const TileFloodDemo: React.FC = () => {
       <AbsoluteFill style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: '80px 80px' }} />
     </Ground>
   );
-  return <TileFlood from={grid(WHITE, 'rgba(0,0,0,.05)')} to={grid(NIGHT, 'rgba(255,255,255,.05)')} front={front} at={20} />;
+  return <TileFlood from={grid(WHITE, 'rgba(20,26,51,.05)')} to={grid(NIGHT, 'rgba(255,255,255,.05)')} front={front} at={20} />;
 };
 
 const InterleaveDemo: React.FC = () => {
@@ -659,14 +659,14 @@ const InterleaveDemo: React.FC = () => {
 
 const StampHopDemo: React.FC = () => {
   const g = <Ground color={NIGHT} light={false} />;
-  return <StampHop from={g} to={g} at={30} text="They read it once" next="Now it stays" style={say(96, '#F2F3F5', 500)} color="#F2F3F5" />;
+  return <StampHop from={g} to={g} at={30} text="They read it once" next="Now it stays" style={say(96, '#F8F2E8', 500)} color="#F8F2E8" />;
 };
 
 const CollapsePillDemo: React.FC = () => {
-  const rowA = { x: 960, y: 540, w: 1280, h: 150, r: 34, color: '#F2F3F5' };
+  const rowA = { x: 960, y: 540, w: 1280, h: 150, r: 34, color: '#F8F2E8' };
   const pillB = { x: 960, y: 820, w: 540, h: 84, r: 42, color: COBALT };
   const other = (y: number, t: string, who: string) => (
-    <div style={{ position: 'absolute', left: 960 - 640, top: y - 75, width: 1280, height: 150, borderRadius: 34, background: 'rgba(255,255,255,.06)', display: 'flex', alignItems: 'center', gap: 24, padding: '0 34px', boxSizing: 'border-box', ...say(40, '#C9CCD3', 500) }}>
+    <div style={{ position: 'absolute', left: 960 - 640, top: y - 75, width: 1280, height: 150, borderRadius: 34, background: 'rgba(255,255,255,.06)', display: 'flex', alignItems: 'center', gap: 24, padding: '0 34px', boxSizing: 'border-box', ...say(40, '#D1CBC2', 500) }}>
       <Avatars n={1} size={72} ring={NIGHT} />
       <div style={{ textAlign: 'left' }}>
         <div style={{ fontSize: 30, opacity: 0.6 }}>{who}</div>
@@ -682,7 +682,7 @@ const CollapsePillDemo: React.FC = () => {
   );
   const row = (
     <div style={{ width: rowA.w, height: rowA.h, display: 'flex', alignItems: 'center', gap: 24, padding: '0 34px', boxSizing: 'border-box', ...say(40, INK, 520) }}>
-      <Avatars n={2} size={72} ring="#F2F3F5" />
+      <Avatars n={2} size={72} ring="#F8F2E8" />
       <div style={{ textAlign: 'left' }}>
         <div style={{ fontSize: 30, opacity: 0.55 }}>Sam, 3 replies</div>
         Can someone send the new times to everyone?
@@ -706,7 +706,7 @@ const CollapsePillDemo: React.FC = () => {
 };
 
 const StepTearDemo: React.FC = () => (
-  <StepTear from={<Ground color={WHITE} light={false} />} to={<Photo src={IMG.waves} zoom={1.04} />} at={24} words={['Read', 'the', 'whole', 'tide']} style={say(84, '#B5482F', 560)} ink="#B5482F" inkTo="#10263A" y={250} />
+  <StepTear from={<Ground color={WHITE} light={false} />} to={<Photo src={IMG.waves} zoom={1.04} />} at={24} words={['Read', 'the', 'whole', 'tide']} style={say(84, '#E46F6F', 560)} ink="#E46F6F" inkTo="#23305E" y={250} />
 );
 
 /** A demo and its name in the corner. */

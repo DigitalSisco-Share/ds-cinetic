@@ -59,7 +59,7 @@ const DotCaretInner: React.FC<{
   const typing = !!text && frame >= typed[0] && frame <= (typed[typed.length - 1] ?? 0) + 2;
   const advance = useTextWidth(text.slice(0, nTyped) || ' ', { fontFamily: L.font, fontSize: h * 0.4 });
   const pill = (w: number, children: React.ReactNode, lft: number, key: string) => (
-    <div key={key} style={{ position: 'absolute', left: lft, top: -h / 2, width: w, height: h, borderRadius: h, background: L.surface, boxShadow: L.dark ? '0 1px 0 rgba(255,255,255,0.05) inset, 0 6px 18px rgba(0,0,0,0.35)' : '0 1px 2px rgba(17,19,24,0.05), 0 4px 16px rgba(17,19,24,0.06)', display: 'flex', alignItems: 'center', boxSizing: 'border-box' }}>
+    <div key={key} style={{ position: 'absolute', left: lft, top: -h / 2, width: w, height: h, borderRadius: h, background: L.surface, boxShadow: L.dark ? '0 1px 0 rgba(255,255,255,0.05) inset, 0 6px 18px rgba(20,26,51,0.35)' : '0 1px 2px rgba(25,35,72,0.05), 0 4px 16px rgba(25,35,72,0.06)', display: 'flex', alignItems: 'center', boxSizing: 'border-box' }}>
       {children}
     </div>
   );

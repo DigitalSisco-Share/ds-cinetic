@@ -18,24 +18,27 @@ const bz = (a: number, b: number, c: number, d: number): Ease => Easing.bezier(a
  * over 24-30 f); shorter reads as an angular landing. `expo(6)` is `ease.expoOut`.
  */
 export const expo = (k = 6): Ease => (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : (1 - Math.exp(-k * t)) / (1 - Math.exp(-k)));
-const expoOut = expo(6);
+// DS motion character: calm and sure of itself. Arrivals settle a touch softer than upstream cinetic, nothing bounces
+// for show (overshoot is capped near 2 %), springs land without wobble, and holds drift without rolling. Honest motion:
+// the move shows the thing, it does not perform. (Upstream values are noted beside each change.)
+const expoOut = expo(5); // upstream: expo(6)
 
 /** The house curves. Names say the feel; numbers are cubic-beziers you can paste into CSS or After Effects. */
 export const ease = {
-  /** Expo out: the default arrival. Half-way at ~10 % of the time. cubic-bezier(0.16, 1, 0.3, 1). */
-  out: bz(0.16, 1, 0.3, 1),
+  /** Expo out: the default arrival, a little softer than upstream. cubic-bezier(0.2, 1, 0.32, 1) (upstream 0.16, 1, 0.3, 1). */
+  out: bz(0.2, 1, 0.32, 1),
   /** Quint out: a softer arrival for big, heavy things (a hero card, a lockup). */
-  soft: bz(0.22, 1, 0.36, 1),
-  /** Snap: an even sharper arrival for small UI pops, chips and cursor targets. */
-  snap: bz(0.05, 0.9, 0.1, 1),
+  soft: bz(0.24, 1, 0.38, 1),
+  /** Snap: a sharp arrival for small UI pops, chips and cursor targets, without the flick (upstream 0.05, 0.9, 0.1, 1). */
+  snap: bz(0.12, 0.92, 0.2, 1),
   /** Expo in-out: camera travel and object moves that start and end at rest. */
   inOut: bz(0.87, 0, 0.13, 1),
   /** Quart in-out: a gentler travel for long pans. */
   glide: bz(0.76, 0, 0.24, 1),
   /** Expo in: leaving. Ends at full speed: cut, wipe or hand off on the last frame. */
   in: bz(0.7, 0, 0.84, 0),
-  /** Back out: a small overshoot (about 6 %). For things that land with weight: a stamp, a badge, a logo. */
-  back: bz(0.34, 1.36, 0.64, 1),
+  /** Back out: a hint of overshoot (about 2 %, upstream 6 %). For things that land with weight: a stamp, a badge, a logo. */
+  back: bz(0.3, 1.12, 0.6, 1),
   /** Only for colour fades, real rates and clocks. Never for a position, scale, rotation or blur. */
   linear: (t: number) => t,
   /**
@@ -156,7 +159,8 @@ export type LiveOptions = {
  * second; the defaults sit there.
  */
 export const live = (frame: number, o: LiveOptions = {}) => {
-  const { fps = 30, drift = 5, push = 0.006, breath = 0, roll = 0.12, start = 0, seed = 1 } = o;
+  // DS: a steadier hold, slow drift and no roll (upstream drift 5, roll 0.12)
+  const { fps = 30, drift = 4, push = 0.006, breath = 0, roll = 0, start = 0, seed = 1 } = o;
   const s = frame / fps;
   const ph = rand(seed) * Math.PI * 2;
   const ph2 = rand(seed + 7) * Math.PI * 2;
@@ -173,10 +177,10 @@ export const live = (frame: number, o: LiveOptions = {}) => {
 export const springs = {
   /** UI: crisp, no visible overshoot. */
   ui: { damping: 26, stiffness: 220, mass: 0.9 } satisfies Partial<SpringConfig>,
-  /** Card: a lively landing with a hair of overshoot. */
-  card: { damping: 18, stiffness: 160, mass: 1 } satisfies Partial<SpringConfig>,
-  /** Pop: a chip, a badge, an icon: visible bounce, settles fast. */
-  pop: { damping: 11, stiffness: 240, mass: 0.7 } satisfies Partial<SpringConfig>,
+  /** Card: a clean landing, no visible overshoot (upstream damping 18). */
+  card: { damping: 24, stiffness: 160, mass: 1 } satisfies Partial<SpringConfig>,
+  /** Pop: a chip, a badge, an icon: a quick, small settle, no bounce for show (upstream damping 11, stiffness 240). */
+  pop: { damping: 17, stiffness: 220, mass: 0.7 } satisfies Partial<SpringConfig>,
   /** Heavy: a big object or a word block with mass. */
   heavy: { damping: 22, stiffness: 90, mass: 1.4 } satisfies Partial<SpringConfig>,
 } as const;

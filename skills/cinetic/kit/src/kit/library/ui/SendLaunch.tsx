@@ -32,7 +32,7 @@ const SendLaunchInner: React.FC<{
   w?: number;
   size?: number;
   speed?: number;
-}> = ({ L, prompt, at: press, window: win, winW: winWIn, winH: winHIn, night = '#121212', w: wIn, size: sizeIn, speed = 1 }) => {
+}> = ({ L, prompt, at: press, window: win, winW: winWIn, winH: winHIn, night = '#192347', w: wIn, size: sizeIn, speed = 1 }) => {
   const { width: W, height: H } = useVideoConfig();
   const frame = press + (useUiFrame() - press) * speed;
   const idA = useUid('slA');
@@ -68,7 +68,7 @@ const SendLaunchInner: React.FC<{
           </div>
         </div>
         {/* the send button: lifted away */}
-        <div style={{ position: 'absolute', left: bx + up * W * 0.08, top: by + (fall > 0 ? 0 : 0) - up * H * 0.27, width: bs, height: bs, borderRadius: bs, background: mixColor(L.ink, '#FFFFFF', dip * 0.25), transform: `scale(${(1 - dip * 0.08) * mix(up, 1, 0.9)})`, filter: up > 0.1 ? `blur(${up * 4}px)` : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.18)' }}>
+        <div style={{ position: 'absolute', left: bx + up * W * 0.08, top: by + (fall > 0 ? 0 : 0) - up * H * 0.27, width: bs, height: bs, borderRadius: bs, background: mixColor(L.ink, '#FFFFFF', dip * 0.25), transform: `scale(${(1 - dip * 0.08) * mix(up, 1, 0.9)})`, filter: up > 0.1 ? `blur(${up * 4}px)` : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(20,26,51,0.18)' }}>
           <Icon name="ArrowUp" size={bs * 0.5} color={L.surface} stroke={2.6} />
         </div>
       </AbsoluteFill>
@@ -87,7 +87,7 @@ const SendLaunchInner: React.FC<{
   const smear = Math.min(30, vx * 0.5);
   const wx = W - winW - W * 0.06 + (1 - inP) * W * 0.45;
   const wy = (H - winH) / 2 + (1 - inP) * H * 0.3;
-  const ground = mixColor(night, '#3A3A3A', lift * 0.75);
+  const ground = mixColor(night, '#303953', lift * 0.75);
   return (
     <AbsoluteFill style={{ background: night }}>
       <SmearFilter id={idW} x={smear} y={0} />

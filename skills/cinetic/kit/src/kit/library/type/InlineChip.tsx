@@ -42,7 +42,7 @@ export const InlineChip: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, after, at = 0, open = 4, w = 1.4, h = 0.8, pictures, every = 11, times, grow, words: wordTimes, size = 96, color = '#141414', chip = '#D9D6D0', leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
+}> = ({ text, after, at = 0, open = 4, w = 1.4, h = 0.8, pictures, every = 11, times, grow, words: wordTimes, size = 96, color = '#192449', chip = '#DCD6CC', leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1.2 } as const;
@@ -80,7 +80,7 @@ export const InlineChip: React.FC<{
         ) : null,
       )}
       {p >= 0 && (
-        <div style={{ position: 'absolute', left: chipX, top: chipY, width: cw, height: ch, borderRadius: ch * 0.22, overflow: 'hidden', background: chip, boxShadow: `inset 0 0 0 1px rgba(0,0,0,0.06)` }}>
+        <div style={{ position: 'absolute', left: chipX, top: chipY, width: cw, height: ch, borderRadius: ch * 0.22, overflow: 'hidden', background: chip, boxShadow: `inset 0 0 0 1px rgba(20,26,51,0.06)` }}>
           {typeof pic === 'string' ? <Img src={staticFile(pic)} style={{ position: 'absolute', left: '50%', top: '50%', width: Math.max(cw, ch * 1.6), height: Math.max(ch, cw / 1.6), objectFit: 'cover', transform: 'translate(-50%, -50%)' }} /> : pic}
         </div>
       )}

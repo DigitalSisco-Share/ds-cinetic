@@ -83,7 +83,7 @@ export const PenMarks: React.FC<{
   width?: number;
   n?: number;
   seed?: number;
-}> = ({ marks, look = 'light', color = '#7FB4FF', width, n = 2, seed = 9 }) => {
+}> = ({ marks, look = 'light', color = '#6F7BD9', width, n = 2, seed = 9 }) => {
   const frame0 = useCurrentFrame();
   const frame = n > 1 ? onTwos(frame0, n) : frame0;
   const { width: W, height: H } = useVideoConfig();

@@ -30,7 +30,7 @@ export const LetterRewrite: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ from, to, at = 0, out = 2, per = 2.5, keep = 0, size = 120, color = '#141414', toColor, leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
+}> = ({ from, to, at = 0, out = 2, per = 2.5, keep = 0, size = 120, color = '#192449', toColor, leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1.2 } as const;

@@ -28,7 +28,7 @@ export const GlitchCut: React.FC<
     /** Colour of the grid lines in the grid states. */
     grid?: string;
   }
-> = ({ from, to, at: start, steps = ['slice', 'from', 'grid-from', 'to', 'scan-to', 'slice', 'to', 'rgb-to'], hold = 1, seed = 7, shift = 130, grid = 'rgba(20,20,24,.55)' }) => {
+> = ({ from, to, at: start, steps = ['slice', 'from', 'grid-from', 'to', 'scan-to', 'slice', 'to', 'rgb-to'], hold = 1, seed = 7, shift = 130, grid = 'rgba(25,36,73,.55)' }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const uid = useUid('gc');
@@ -63,7 +63,7 @@ export const GlitchCut: React.FC<
   if (st === 'grid-from' || st === 'grid-to') {
     const id = `${uid}p${idx}`;
     const cell = 18;
-    const lines = `repeating-linear-gradient(0deg, ${grid} 0 1px, transparent 1px ${cell}px), repeating-linear-gradient(90deg, ${grid} 0 1px, transparent 1px ${cell}px), repeating-linear-gradient(45deg, transparent 0 ${cell * 0.62}px, rgba(20,20,24,.25) ${cell * 0.62}px ${cell * 0.62 + 1}px, transparent ${cell * 0.62 + 1}px ${cell * 0.71}px)`;
+    const lines = `repeating-linear-gradient(0deg, ${grid} 0 1px, transparent 1px ${cell}px), repeating-linear-gradient(90deg, ${grid} 0 1px, transparent 1px ${cell}px), repeating-linear-gradient(45deg, transparent 0 ${cell * 0.62}px, rgba(25,36,73,.25) ${cell * 0.62}px ${cell * 0.62 + 1}px, transparent ${cell * 0.62 + 1}px ${cell * 0.71}px)`;
     return (
       <AbsoluteFill style={{ overflow: 'hidden' }}>
         <PixelFilter id={id} step={cell} />

@@ -29,7 +29,7 @@ export const BackdropSwap: React.FC<{
   /** Show the ground (no backdrop) after the last one. */
   end?: boolean;
   seed?: number;
-}> = ({ backdrops, at: start, every = 5, children, h, ground = '#E9E9E7', end = false, seed = 4 }) => {
+}> = ({ backdrops, at: start, every = 5, children, h, ground = '#EEE8DE', end = false, seed = 4 }) => {
   const { width: W, height: H } = useVideoConfig();
   const frame = useUiFrame();
   const k = Math.floor((frame - start) / every);
@@ -50,7 +50,7 @@ export const BackdropSwap: React.FC<{
         </AbsoluteFill>
       )}
       <div style={{ position: 'absolute', left: W / 2 - pw / 2 + jx, top: H / 2 - ph / 2 + jy, transform: `rotate(${rot}deg) scale(${sc})` }}>
-        <Phone w={pw} ground={b?.color ?? '#3A3A3A'}>
+        <Phone w={pw} ground={b?.color ?? '#303953'}>
           {children}
         </Phone>
       </div>

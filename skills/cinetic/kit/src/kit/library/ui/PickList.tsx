@@ -96,7 +96,7 @@ const PickListInner: React.FC<{
         <div style={{ ...surfaceStyle(L, 6, s * 1.1), position: 'absolute', inset: 0 }} />
         {/* title */}
         <div style={{ position: 'absolute', left: s * 1.1, right: s * 1.1, top: 0, height: titleH, display: 'flex', alignItems: 'center', gap: s * 0.5 }}>
-          <MarkSlot mark={mark} icon="UserPlus" colors={['#5B86FF', '#2350E6']} size={s * 1.2} />
+          <MarkSlot mark={mark} icon="UserPlus" colors={['#6F7BD9', '#6F7BD9']} size={s * 1.2} />
           <div style={{ fontSize: s * 0.9, fontWeight: 600, color: L.muted, whiteSpace: 'nowrap' }}>{title}</div>
           <div style={{ flex: 1 }} />
           <div style={{ fontSize: s * 0.8, color: L.faint, whiteSpace: 'nowrap' }}>Pull request 482</div>

@@ -61,10 +61,10 @@ const StatCountInner: React.FC<{ L: Look; cards: StatCard[]; at: number; glass?:
               overflow: 'hidden',
               transform: `scale(${mix(q, 1.05, 1)})`,
               filter: q < 1 ? `blur(${mix(q, 10, 0)}px)` : undefined,
-              background: glass ? (L.dark ? 'rgba(28,30,36,0.62)' : 'rgba(255,255,255,0.74)') : L.surface,
+              background: glass ? (L.dark ? 'rgba(28,40,79,0.62)' : 'rgba(255,255,255,0.74)') : L.surface,
               backdropFilter: glass ? 'blur(22px) saturate(1.3)' : undefined,
               border: `1px solid ${L.dark ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.7)'}`,
-              boxShadow: `inset 0 1px 0 rgba(255,255,255,${L.dark ? 0.12 : 0.9}), 0 2px 4px rgba(0,0,0,0.06), 0 18px 48px rgba(0,0,0,${L.dark ? 0.4 : 0.16})`,
+              boxShadow: `inset 0 1px 0 rgba(255,255,255,${L.dark ? 0.12 : 0.9}), 0 2px 4px rgba(20,26,51,0.06), 0 18px 48px rgba(0,0,0,${L.dark ? 0.4 : 0.16})`,
               boxSizing: 'border-box',
               fontFamily: L.font,
             }}

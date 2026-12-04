@@ -35,7 +35,7 @@ export const ExposureRamp: React.FC<{
   darkSurface?: string;
   lightSurface?: string;
   children: (e: Exposure) => React.ReactNode;
-}> = ({ at, dur = 32, curve = ease.inOut, dark = '#141518', light = '#E7E8EA', darkSurface = '#2A2C31', lightSurface = '#F6F6F7', children }) => {
+}> = ({ at, dur = 32, curve = ease.inOut, dark = '#1A2449', light = '#EDE7DD', darkSurface = '#202D58', lightSurface = '#FCF5EB', children }) => {
   const frame = useCurrentFrame();
   const p = curve(clamp((frame - at) / dur));
   const e: Exposure = {

@@ -27,7 +27,7 @@ export const GlowBars: React.FC<{
   leanDur?: number;
   corner?: 'left' | 'right' | 'center';
   children?: React.ReactNode;
-}> = ({ at = 0, dur = 34, color = '#FF8A3D', rim = '#C2264B', ground = '#0A0A0C', pitch, lean = [0, 28], leanDur = 110, corner = 'left', children }) => {
+}> = ({ at = 0, dur = 34, color = '#F99797', rim = '#E46F6F', ground = '#162042', pitch, lean = [0, 28], leanDur = 110, corner = 'left', children }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const pz = pitch ?? Math.round(W * 0.045);
@@ -62,7 +62,7 @@ export const GlowBars: React.FC<{
                 background: `linear-gradient(0deg, ${color} 0%, ${color} 14%, ${rim} 52%, ${ground}00 100%)`,
               }}
             >
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 22%, rgba(255,255,255,0.08) 45%, rgba(0,0,0,0.1) 80%, rgba(0,0,0,0.42) 100%)' }} />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(20,26,51,0.42) 0%, rgba(20,26,51,0) 22%, rgba(255,255,255,0.08) 45%, rgba(20,26,51,0.1) 80%, rgba(20,26,51,0.42) 100%)' }} />
             </div>
           ) : null,
         )}

@@ -40,7 +40,7 @@ export const CornerLine: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, gap = 8, times, size = 84, color = '#141414', tint = '#7A2E45', settle = 18, mark = 'square', markColor, flash, lead = 0.65, space = 'still', anticipate = 1, leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
+}> = ({ text, at = 0, gap = 8, times, size = 84, color = '#192449', tint = '#B42318', settle = 18, mark = 'square', markColor, flash, lead = 0.65, space = 'still', anticipate = 1, leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1.2 } as const;

@@ -119,7 +119,7 @@ export const LensBulge: React.FC<{
           }}
         />
       )}
-      {vignette > 0 && <AbsoluteFill style={{ pointerEvents: 'none', background: `radial-gradient(ellipse 72% 72% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,${vignette}) 100%)` }} />}
+      {vignette > 0 && <AbsoluteFill style={{ pointerEvents: 'none', background: `radial-gradient(ellipse 72% 72% at 50% 50%, rgba(20,26,51,0) 55%, rgba(0,0,0,${vignette}) 100%)` }} />}
     </AbsoluteFill>
   );
 };

@@ -36,12 +36,12 @@ const archPoints = (): Array<[number, number]> => {
  * The default mark (invented): an arch in the accent standing on a step in ink, a doorway. `ARCH_SVG` draws the same
  * mark flat for the cut (`flatSize(H)` tall).
  */
-export const ARCH_ARMS = (accent = '#2F6BFF', ink = '#15171C'): MarkArm[] => [
+export const ARCH_ARMS = (accent = '#6F7BD9', ink = '#1A254B'): MarkArm[] => [
   { points: archPoints(), color: accent },
   { points: [[-0.98, -0.72], [0.98, -0.72], [0.98, -0.98], [-0.98, -0.98]], color: ink },
 ];
 /** The default mark drawn flat (an SVG path in a -1..1 box, y down), for `flat`. */
-export const ARCH_SVG = (size: number, accent = '#2F6BFF', ink = '#15171C') => (
+export const ARCH_SVG = (size: number, accent = '#6F7BD9', ink = '#1A254B') => (
   <svg width={size} height={size} viewBox="-1 -1 2 2">
     <path d={`M${archPoints().map(([x, y]) => `${x.toFixed(3)} ${(-y).toFixed(3)}`).join(' L')} Z`} fill={accent} />
     <rect x={-0.98} y={0.72} width={1.96} height={0.26} fill={ink} />
@@ -65,7 +65,7 @@ export const MarkDolly: React.FC<{
   ground?: string;
   /** World id (one per different mark in a film). */
   id?: string;
-}> = ({ at = 0, dur = 26, arms, flat, ground = '#EEF1F6', id = 'markdolly' }) => {
+}> = ({ at = 0, dur = 26, arms, flat, ground = '#F6F0E6', id = 'markdolly' }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

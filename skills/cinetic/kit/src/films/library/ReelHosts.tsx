@@ -26,7 +26,7 @@ import {
 import { Reel, reelDuration, type DemoProps, type Segment } from './reel';
 
 const Label: React.FC<{ n: number; name: string; dark?: boolean }> = ({ n, name, dark }) => (
-  <div style={{ position: 'absolute', left: 56, bottom: 24, fontFamily: fonts.inter, fontSize: 26, fontWeight: 500, color: dark ? 'rgba(255,255,255,0.55)' : 'rgba(17,19,24,0.45)', zIndex: 500 }}>
+  <div style={{ position: 'absolute', left: 56, bottom: 24, fontFamily: fonts.inter, fontSize: 26, fontWeight: 500, color: dark ? 'rgba(255,255,255,0.55)' : 'rgba(25,35,72,0.45)', zIndex: 500 }}>
     <span style={{ fontVariantNumeric: 'tabular-nums', marginRight: 12, opacity: 0.7 }}>{n}</span>
     {name}
   </div>
@@ -34,7 +34,7 @@ const Label: React.FC<{ n: number; name: string; dark?: boolean }> = ({ n, name,
 
 // the product's own neutral mark (an invented tool): a rounded tile with a package glyph
 const ProductMark: React.FC<{ size: number }> = ({ size }) => (
-  <div style={{ width: size, height: size, borderRadius: size * 0.26, background: 'linear-gradient(170deg, #3D6BFF, #2350E6)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3)' }}>
+  <div style={{ width: size, height: size, borderRadius: size * 0.26, background: 'linear-gradient(170deg, #6F7BD9, #6F7BD9)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3)' }}>
     <Icon name="Package" size={size * 0.62} color="#FFFFFF" stroke={2.2} />
   </div>
 );
@@ -43,15 +43,15 @@ const ProductMark: React.FC<{ size: number }> = ({ size }) => (
 // 1. A Projects column fills; one card is dragged to the next column
 const L1 = (n: string, c: string) => ({ name: n, color: c });
 const TODO: GHIssue[] = [
-  { repo: 'ledger/web', number: 481, title: 'Plan picker with yearly toggle', labels: [L1('frontend', '#1D76DB'), L1('design', '#D876E3')] },
-  { repo: 'ledger/web', number: 479, title: 'Notification settings page', labels: [L1('frontend', '#1D76DB')] },
-  { repo: 'ledger/web', number: 476, title: 'Invoice row, overdue state', labels: [L1('bug', '#D73A4A')] },
-  { repo: 'ledger/api', number: 212, title: 'Currency rates every hour', labels: [L1('backend', '#0E8A16')] },
+  { repo: 'ledger/web', number: 481, title: 'Plan picker with yearly toggle', labels: [L1('frontend', '#6F7BD9'), L1('design', '#E46F6F')] },
+  { repo: 'ledger/web', number: 479, title: 'Notification settings page', labels: [L1('frontend', '#6F7BD9')] },
+  { repo: 'ledger/web', number: 476, title: 'Invoice row, overdue state', labels: [L1('bug', '#E46F6F')] },
+  { repo: 'ledger/api', number: 212, title: 'Currency rates every hour', labels: [L1('backend', '#166534')] },
 ];
 const DOING: GHIssue[] = [
-  { ...TODO[0], state: 'open', assignees: [{ login: 'maya', color: '#7B5CC4' }] },
-  { repo: 'ledger/web', number: 468, title: 'Billing history table', labels: [L1('frontend', '#1D76DB')], assignees: [{ login: 'theo', color: '#C4683F' }] },
-  { repo: 'ledger/api', number: 209, title: 'Export to CSV', labels: [L1('backend', '#0E8A16')] },
+  { ...TODO[0], state: 'open', assignees: [{ login: 'maya', color: '#6F7BD9' }] },
+  { repo: 'ledger/web', number: 468, title: 'Billing history table', labels: [L1('frontend', '#6F7BD9')], assignees: [{ login: 'theo', color: '#E46F6F' }] },
+  { repo: 'ledger/api', number: 209, title: 'Export to CSV', labels: [L1('backend', '#166534')] },
 ];
 const COL_A = { x: 200, y: 30 };
 const COL_B = { x: 1040, y: 30 };
@@ -71,12 +71,12 @@ const S1: React.FC<DemoProps> = ({ n, name }) => {
   const carrying = f >= S1_GRAB && f < S1_DROP;
   const lift = at(f, S1_GRAB, 6, ease.out);
   return (
-    <AbsoluteFill style={{ background: '#E9EBEF' }}>
+    <AbsoluteFill style={{ background: '#F0EAE0' }}>
       <GitHubIssueColumn name="To do" items={TODO} times={[4, 10, 15, 19]} gone={{ index: 0, at: S1_GRAB }} w={340} h={480} style={{ position: 'absolute', left: COL_A.x, top: COL_A.y }} />
-      <GitHubIssueColumn name="In progress" color="#BF8700" items={DOING} times={[S1_DROP, 0, 0]} w={340} h={480} style={{ position: 'absolute', left: COL_B.x, top: COL_B.y }} />
+      <GitHubIssueColumn name="In progress" color="#E46F6F" items={DOING} times={[S1_DROP, 0, 0]} w={340} h={480} style={{ position: 'absolute', left: COL_B.x, top: COL_B.y }} />
       {carrying && (
         <div style={{ position: 'absolute', left: p.x - 520, top: p.y - 120, transform: `rotate(${mix(lift, 0, -2)}deg)` }}>
-          <GitHubIssueCard issue={TODO[0]} w={322} lift={lift} ground="#E9EBEF" />
+          <GitHubIssueCard issue={TODO[0]} w={322} lift={lift} ground="#F0EAE0" />
         </div>
       )}
       <Pointer keys={keys} clicks={[S1_GRAB]} size={60} ring={false} />
@@ -92,10 +92,10 @@ const PR: GitHubPRProps = {
   repo: 'web',
   number: 482,
   title: 'Add PlanPicker with a yearly toggle',
-  author: { login: 'maya-okafor', color: '#7B5CC4' },
+  author: { login: 'maya-okafor', color: '#6F7BD9' },
   branch: 'plan-picker',
   commits: 1,
-  body: ['Builds the plan picker from the design file with our components:', 'Card, SegmentedControl, Price, Button. Five states, 568 to 1280 px.', 'Closes #481'],
+  body: ['Builds the plan picker from the design file with our components:', 'Card, SegmentedControl, Price, Button. Five states, 568 to 1280 px.', 'Closes #166534'],
   commit: { message: 'Add PlanPicker and its five states', sha: '4e1c9a2' },
   checks: [
     { name: 'ci / typecheck', time: '14s' },
@@ -161,7 +161,7 @@ const FILES = [
   { name: 'README.md' },
 ];
 const S3: React.FC<DemoProps> = ({ n, name }) => (
-  <AbsoluteFill style={{ background: '#1F1F1F' }}>
+  <AbsoluteFill style={{ background: '#1D2850' }}>
     <VSCodeWindow
       h={500}
       theme="dark"
@@ -207,20 +207,20 @@ const S5: React.FC<DemoProps> = ({ n, name }) => {
   const f = useCurrentFrame();
   const z = mix(at(f, 20, 40, ease.inOut), 1, 1.4);
   return (
-    <AbsoluteFill style={{ background: '#F4F5F7', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: '#FAF4EA', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', left: 960, top: 560, transform: `scale(${z})`, transformOrigin: '0 0' }}>
         <DotCanvas w={4000} h={3000} style={{ left: -2000, top: -1500 }} />
-        <div style={{ position: 'absolute', left: -300, top: -230, fontFamily: fonts.inter, fontSize: 18, color: '#5D6470' }}>Pricing / Desktop</div>
-        <div style={{ position: 'absolute', left: -300, top: -200, width: 600, height: 400, borderRadius: 18, background: '#FFFFFF', boxShadow: softShadow(4, '#F4F5F7'), padding: 34, boxSizing: 'border-box', fontFamily: fonts.inter, color: '#15171C' }}>
+        <div style={{ position: 'absolute', left: -300, top: -230, fontFamily: fonts.inter, fontSize: 18, color: '#5E6373' }}>Pricing / Desktop</div>
+        <div style={{ position: 'absolute', left: -300, top: -200, width: 600, height: 400, borderRadius: 18, background: '#FFFFFF', boxShadow: softShadow(4, '#FAF4EA'), padding: 34, boxSizing: 'border-box', fontFamily: fonts.inter, color: '#1A254B' }}>
           <div style={{ fontSize: 40, fontWeight: 640, letterSpacing: '-0.02em' }}>Pro</div>
-          <div style={{ marginTop: 16, height: 52, borderRadius: 26, background: '#EEF0F2' }} />
+          <div style={{ marginTop: 16, height: 52, borderRadius: 26, background: '#F5EFE5' }} />
           <div style={{ marginTop: 18, fontSize: 92, fontWeight: 620, letterSpacing: '-0.045em', lineHeight: 1 }}>
-            $24<span style={{ fontSize: 24, fontWeight: 500, color: '#5D6470', letterSpacing: 0 }}>/month</span>
+            $24<span style={{ fontSize: 24, fontWeight: 500, color: '#5E6373', letterSpacing: 0 }}>/month</span>
           </div>
-          <div style={{ marginTop: 26, height: 62, borderRadius: 16, background: '#15171C' }} />
+          <div style={{ marginTop: 26, height: 62, borderRadius: 16, background: '#1A254B' }} />
         </div>
       </div>
-      <CanvasChrome mark={<ProductMark size={30} />} product="Ledger" path={['web']} file="pricing.fig" people={[{ initials: 'MO', color: '#5B6B8C' }, { initials: 'LP', color: '#8C6B5B' }]} action={{ label: 'Synced', icon: <Brand name="vscode" size={22} /> }} activeTool={f < 64 ? 0 : 1} zoom={z} />
+      <CanvasChrome mark={<ProductMark size={30} />} product="Ledger" path={['web']} file="pricing.fig" people={[{ initials: 'MO', color: '#6F7BD9' }, { initials: 'LP', color: '#E46F6F' }]} action={{ label: 'Synced', icon: <Brand name="vscode" size={22} /> }} activeTool={f < 64 ? 0 : 1} zoom={z} />
       <Label n={n} name={name} />
     </AbsoluteFill>
   );
@@ -249,4 +249,4 @@ export const SEGMENTS: Segment[] = [
 ];
 
 export const reelHostsDuration = reelDuration(SEGMENTS);
-export const ReelHosts: React.FC = () => <Reel film="library-hosts" segments={SEGMENTS} background="#E9EBEF" />;
+export const ReelHosts: React.FC = () => <Reel film="library-hosts" segments={SEGMENTS} background="#F0EAE0" />;

@@ -31,7 +31,7 @@ export const LightStreak: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, leaveAt, size = 64, color = '#F4F4F2', glow = '#CFE3FF', x, y, font = fonts.inter, weight = 500 }) => {
+}> = ({ text, at = 0, leaveAt, size = 64, color = '#F9F3E9', glow = '#9AA6F3', x, y, font = fonts.inter, weight = 500 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const idA = useUid('streakA');

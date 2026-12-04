@@ -31,7 +31,7 @@ export const TumbleLockup: React.FC<{
   y?: number;
   /** The colour the letters are born in (default the ink: they never land in the tile's colour and change). */
   born?: string;
-}> = ({ name, glyph, at = 0, color = '#F24A2E', ink = '#1B1416', size, gap = 2, style, x, y, born }) => {
+}> = ({ name, glyph, at = 0, color = '#E46F6F', ink = '#1A254A', size, gap = 2, style, x, y, born }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const ts = size ?? Math.min(W, H) * 0.1;

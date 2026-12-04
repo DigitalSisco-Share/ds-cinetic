@@ -114,7 +114,7 @@ const PromptAnswerInner: React.FC<{
           <div style={{ ...surfaceStyle(L, 3, s * 0.95), position: 'absolute', left: x - w / 2, top: cardTop, width: w, height: cardH * grow, overflow: 'hidden' }}>
             <div style={{ position: 'absolute', left: cardPad, right: cardPad, top: cardPad, opacity: clamp(grow * 1.5 - 0.3) }}>
               <div style={{ height: headH - s * 0.5, display: 'flex', alignItems: 'center', gap: s * 0.5, marginBottom: s * 0.5 }}>
-                <MarkSlot mark={mark} icon="MessageSquareText" colors={['#FF9A5C', '#EC5A2A']} size={s * 1.3} />
+                <MarkSlot mark={mark} icon="MessageSquareText" colors={['#F99797', '#E46F6F']} size={s * 1.3} />
                 <span style={{ fontSize: s * 0.92, fontWeight: 620, color: L.ink }}>{name}</span>
                 <span style={{ fontSize: s * 0.86, color: L.faint }}>·</span>
                 <span style={{ position: 'relative', fontSize: s * 0.86, whiteSpace: 'nowrap' }}>
@@ -124,7 +124,7 @@ const PromptAnswerInner: React.FC<{
               </div>
               <div style={{ fontSize: s, lineHeight: 1.45, color: L.ink, letterSpacing: '-0.006em', minHeight: ansLines * lineH }}>{frame >= ansStart && <InkWords text={answer} start={ansStart} every={2} color={L.ink} born={L.accent} />}</div>
               {result && (
-                <div style={{ marginTop: s * 0.9, height: s * 3.6, borderRadius: s * 0.6, border: `1px solid ${L.line}`, background: L.dark ? 'rgba(255,255,255,0.03)' : '#FAFAFB', display: 'flex', alignItems: 'center', gap: s * 0.6, padding: `0 ${s * 0.6}px`, boxSizing: 'border-box', opacity: res, transform: `translateY(${mix(res, 16, 0)}px)` }}>
+                <div style={{ marginTop: s * 0.9, height: s * 3.6, borderRadius: s * 0.6, border: `1px solid ${L.line}`, background: L.dark ? 'rgba(255,255,255,0.03)' : '#FFF8ED', display: 'flex', alignItems: 'center', gap: s * 0.6, padding: `0 ${s * 0.6}px`, boxSizing: 'border-box', opacity: res, transform: `translateY(${mix(res, 16, 0)}px)` }}>
                   <div style={{ width: s * 2.2, height: s * 2.2, borderRadius: s * 0.45, background: mixColor(L.surface, L.accent, 0.12), color: L.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Icon name={result.icon ?? 'FileText'} size={s * 1.1} stroke={2} />
                   </div>
@@ -132,11 +132,11 @@ const PromptAnswerInner: React.FC<{
                     <div style={{ fontSize: s * 0.92, fontWeight: 600, color: L.ink, whiteSpace: 'nowrap' }}>{result.title}</div>
                     <div style={{ fontSize: s * 0.8, color: L.muted, whiteSpace: 'nowrap', marginTop: s * 0.08 }}>{result.sub}</div>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: s * 0.35, height: s * 1.8, padding: `0 ${s * 0.7}px`, borderRadius: s * 0.45, border: `1px solid ${L.dark ? 'rgba(255,255,255,0.12)' : 'rgba(17,19,24,0.12)'}`, fontSize: s * 0.82, fontWeight: 600, color: L.ink, whiteSpace: 'nowrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: s * 0.35, height: s * 1.8, padding: `0 ${s * 0.7}px`, borderRadius: s * 0.45, border: `1px solid ${L.dark ? 'rgba(255,255,255,0.12)' : 'rgba(25,35,72,0.12)'}`, fontSize: s * 0.82, fontWeight: 600, color: L.ink, whiteSpace: 'nowrap' }}>
                     <Icon name="Copy" size={s * 0.82} stroke={2.2} />
                     Copy
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: s * 0.35, height: s * 1.8, padding: `0 ${s * 0.75}px`, borderRadius: s * 0.45, background: L.ink, fontSize: s * 0.82, fontWeight: 600, color: L.dark ? '#111318' : '#FFFFFF', whiteSpace: 'nowrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: s * 0.35, height: s * 1.8, padding: `0 ${s * 0.75}px`, borderRadius: s * 0.45, background: L.ink, fontSize: s * 0.82, fontWeight: 600, color: L.dark ? '#192348' : '#FFFFFF', whiteSpace: 'nowrap' }}>
                     <Icon name="CornerDownLeft" size={s * 0.82} stroke={2.2} />
                     Insert
                   </div>

@@ -188,7 +188,7 @@ export const AppIcon: React.FC<{
   depth?: number;
   rim?: boolean;
   style?: React.CSSProperties;
-}> = ({ size = 160, colors = ['#4A4D57', '#1C1D22'], glyph, gloss = 0.6, depth = 1, rim = true, style }) => {
+}> = ({ size = 160, colors = ['#454D62', '#1C274F'], glyph, gloss = 0.6, depth = 1, rim = true, style }) => {
   // unique in the page (two icons, a sheet's cells): React's id, letters and digits only
   const id = `aico${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const c0 = colors[0];

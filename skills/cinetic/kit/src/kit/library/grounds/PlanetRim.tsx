@@ -27,7 +27,7 @@ export const PlanetRim: React.FC<{
   rim?: string;
   band?: string;
   light?: string;
-}> = ({ at = 0, sinkAt, top = 0.8, x = 0.5, fromX, radius = 1.1, ground = '#000000', body = '#080302', rim = '#F4C6A2', band = '#B4451A', light = '#8E4120' }) => {
+}> = ({ at = 0, sinkAt, top = 0.8, x = 0.5, fromX, radius = 1.1, ground = '#000000', body = '#141D3C', rim = '#F99797', band = '#E46F6F', light = '#B42318' }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const id = useUid('planet');

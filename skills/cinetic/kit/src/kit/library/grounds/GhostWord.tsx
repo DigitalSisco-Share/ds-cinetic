@@ -22,7 +22,7 @@ export const GhostWord: React.FC<{
   drift?: number;
   blur?: number;
   y?: number;
-}> = ({ text, at = 0, ground = '#E4E6E2', color = '#ECEDEA', font = fonts.serif, weight = 400, italic = true, size = 1.15, drift = 0.5, blur = 2, y = 0.5 }) => {
+}> = ({ text, at = 0, ground = '#EBE4DB', color = '#F2ECE2', font = fonts.serif, weight = 400, italic = true, size = 1.15, drift = 0.5, blur = 2, y = 0.5 }) => {
   const f = useCurrentFrame();
   const { height: H } = useVideoConfig();
   const u = H / 1080;

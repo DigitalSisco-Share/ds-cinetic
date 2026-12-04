@@ -35,7 +35,7 @@ export const PartStack: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, after, at = 0, pictures, every = 2.5, gap = 2.6, size = 90, color = '#F2F1EE', edge = 'rgba(255,255,255,0.85)', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 3 }) => {
+}> = ({ text, after, at = 0, pictures, every = 2.5, gap = 2.6, size = 90, color = '#F7F0E6', edge = 'rgba(255,255,255,0.85)', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 3 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.015em', lineHeight: 1.2 } as const;
@@ -74,7 +74,7 @@ export const PartStack: React.FC<{
         const X = slotMid - clusterW / 2 + fx * (clusterW - tw);
         const Y = midY + fy * th - th / 2;
         return (
-          <div key={i} style={{ position: 'absolute', left: X, top: Y, width: tw, height: th, overflow: 'hidden', border: `${Math.max(1, size * 0.03)}px solid ${edge}`, background: '#9a9a9a', boxSizing: 'border-box' }}>
+          <div key={i} style={{ position: 'absolute', left: X, top: Y, width: tw, height: th, overflow: 'hidden', border: `${Math.max(1, size * 0.03)}px solid ${edge}`, background: '#9B9A9A', boxSizing: 'border-box' }}>
             {typeof p === 'string' ? <Img src={staticFile(p)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : p}
           </div>
         );

@@ -31,7 +31,7 @@ export const DiagonalStream: React.FC<{
   dark?: string;
   light?: string;
   seed?: number;
-}> = ({ pics, at = 0, angle = 35, flow = 'opposite', card = 0.21, offset = 0.26, speed = 0.005, develop = false, toCentre = false, dark = '#6F6A9E', light = '#F7DCCF', seed = 8 }) => {
+}> = ({ pics, at = 0, angle = 35, flow = 'opposite', card = 0.21, offset = 0.26, speed = 0.005, develop = false, toCentre = false, dark = '#6F7BD9', light = '#E8E1D8', seed = 8 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const id = useUid('diagstream');

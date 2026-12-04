@@ -13,13 +13,13 @@ import { useUid } from '../_shared';
 /** Gradient-map palettes, dark to light. */
 export const GRADES = {
   /** warm orange to pink to cream (the analysis look) */
-  warm: ['#7A1E2C', '#E2552E', '#F59A5C', '#F7C6C9', '#FFF3E6'],
+  warm: ['#B42318', '#E46F6F', '#F99797', '#F99797', '#FBF4EA'],
   /** deep blue to cyan to white */
-  cool: ['#0E1B4D', '#1F5FD1', '#46B6E8', '#BFEAF5', '#FFFFFF'],
+  cool: ['#23305E', '#6F7BD9', '#6F7BD9', '#A8D0E6', '#FFFFFF'],
   /** heat: indigo, magenta, orange, yellow */
-  thermal: ['#1A1446', '#7B1F8C', '#E0336B', '#FF8A2A', '#FFE680'],
+  thermal: ['#23305E', '#B42318', '#E46F6F', '#F99797', '#F99797'],
   /** two-tone: ink and a pale teal */
-  teal: ['#0F2F33', '#2E8C86', '#A9E3D6'],
+  teal: ['#23305E', '#6F7BD9', '#A8D0E6'],
 } as const;
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);

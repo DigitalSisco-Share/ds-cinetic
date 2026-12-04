@@ -24,8 +24,8 @@ export const ToggleSwitch: React.FC<{ L: Look; onAt: number; offAt?: number; siz
   const col = clamp(at(frame, onAt, 6, ease.out) - (offAt !== undefined ? at(frame, offAt, 6, ease.out) : 0));
   const glow = at(frame, onAt + 2, 14, ease.out);
   return (
-    <div style={{ position: 'relative', width: W, height: size, flexShrink: 0, borderRadius: size, background: mixColor(L.dark ? '#3A3C43' : '#DCDFE4', L.accent, col), boxShadow: `inset 0 1px 2px rgba(0,0,0,0.08), 0 0 ${glow * 40}px ${(1 - glow) * 12}px ${L.accent}${Math.round((1 - glow) * 80).toString(16).padStart(2, '0')}`, ...style }}>
-      <div style={{ position: 'absolute', top: g, left: g + p * (W - g * 2 - k) - (kw - k) * clamp(p), width: kw, height: k, borderRadius: k, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(0,0,0,0.12), 0 4px 10px rgba(0,0,0,0.12)' }} />
+    <div style={{ position: 'relative', width: W, height: size, flexShrink: 0, borderRadius: size, background: mixColor(L.dark ? '#333B55' : '#E4DED4', L.accent, col), boxShadow: `inset 0 1px 2px rgba(20,26,51,0.08), 0 0 ${glow * 40}px ${(1 - glow) * 12}px ${L.accent}${Math.round((1 - glow) * 80).toString(16).padStart(2, '0')}`, ...style }}>
+      <div style={{ position: 'absolute', top: g, left: g + p * (W - g * 2 - k) - (kw - k) * clamp(p), width: kw, height: k, borderRadius: k, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(20,26,51,0.12), 0 4px 10px rgba(20,26,51,0.12)' }} />
     </div>
   );
 };

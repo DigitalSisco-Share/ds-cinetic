@@ -97,7 +97,7 @@ const LinkPanelInner: React.FC<{
     }
     return P[P.length - 1];
   };
-  const lineC = L.dark ? 'rgba(255,255,255,0.22)' : 'rgba(17,19,24,0.2)';
+  const lineC = L.dark ? 'rgba(255,255,255,0.22)' : 'rgba(25,35,72,0.2)';
   const glow = L.accent;
   const rowAt = (i: number) => start + 22 + i * 3; // as the first pulse along its line arrives
   const totalsAt = rowAt(n - 1) + 12;
@@ -119,7 +119,7 @@ const LinkPanelInner: React.FC<{
       {/* the panel */}
       <div style={{ ...surfaceStyle(L, 5, s * 1.05), position: 'absolute', left: px0, top: py0, width: pw, height: ph, opacity: clamp(enterP * 2), transform: `translateY(${mix(enterP, 24, 0)}px)` }}>
         <div style={{ position: 'absolute', left: s * 1.1, right: s * 1.1, top: 0, height: headH, display: 'flex', alignItems: 'center', gap: s * 0.55, borderBottom: `1px solid ${L.line}` }}>
-          <MarkSlot mark={mark} icon="Link" colors={['#5B86FF', '#2350E6']} size={s * 1.5} />
+          <MarkSlot mark={mark} icon="Link" colors={['#6F7BD9', '#6F7BD9']} size={s * 1.5} />
           <div style={{ fontSize: s * 1.02, fontWeight: 640, color: L.ink }}>{title}</div>
           <div style={{ fontSize: s * 0.82, color: L.muted }}>{sub ?? `${n} active`}</div>
           <div style={{ flex: 1 }} />
@@ -131,9 +131,9 @@ const LinkPanelInner: React.FC<{
           const q = at(frame, t0, 3, ease.out);
           const lit = frame < t0 ? 0 : 1 - at(frame, t0 + 6, 10, ease.out);
           const wait = mixColor(L.ink, L.surface, 0.45);
-          const blank = L.dark ? 'rgba(255,255,255,0.08)' : 'rgba(17,19,24,0.07)';
+          const blank = L.dark ? 'rgba(255,255,255,0.08)' : 'rgba(25,35,72,0.07)';
           return (
-            <div key={`r${i}`} style={{ position: 'absolute', left: s * 0.6, right: s * 0.6, top: rowTop(i), height: rowMidH, borderRadius: s * 0.5, background: mixColor(L.dark ? mixColor(L.surface, '#FFFFFF', 0.03) : '#F7F8FA', L.accent, lit * 0.9), display: 'flex', alignItems: 'center', gap: s * 0.6, padding: `0 ${s * 0.6}px`, boxSizing: 'border-box', fontSize: s * 0.86, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
+            <div key={`r${i}`} style={{ position: 'absolute', left: s * 0.6, right: s * 0.6, top: rowTop(i), height: rowMidH, borderRadius: s * 0.5, background: mixColor(L.dark ? mixColor(L.surface, '#FFFFFF', 0.03) : '#FEF7ED', L.accent, lit * 0.9), display: 'flex', alignItems: 'center', gap: s * 0.6, padding: `0 ${s * 0.6}px`, boxSizing: 'border-box', fontSize: s * 0.86, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
               <div style={{ width: s * 2.2, height: s * 1.5, borderRadius: s * 0.28, overflow: 'hidden', background: mixColor(L.surface, src.color ?? L.accent, 0.55), flexShrink: 0, boxShadow: '0 0 0 1px rgba(255,255,255,0.08)', opacity: mix(q, 0.55, 1) }}>{src.thumb}</div>
               <div style={{ flex: 1, color: mixColor(mixColor(wait, L.ink, q), '#FFFFFF', lit), fontWeight: 560, overflow: 'hidden', textOverflow: 'ellipsis' }}>{src.row.label}</div>
               <div style={{ position: 'relative', color: lit > 0.5 ? '#FFFFFF' : L.muted }}>

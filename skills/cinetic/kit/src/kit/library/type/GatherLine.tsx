@@ -37,7 +37,7 @@ export const GatherLine: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, gatherAt, by = 'word', mode = 'snap', dur = 4, spread = [0.5, 0.32], drift = 4, colors, size = 72, color = '#141414', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 11 }) => {
+}> = ({ text, at = 0, gatherAt, by = 'word', mode = 'snap', dur = 4, spread = [0.5, 0.32], drift = 4, colors, size = 72, color = '#192449', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 11 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.015em', lineHeight: 1.2 } as const;

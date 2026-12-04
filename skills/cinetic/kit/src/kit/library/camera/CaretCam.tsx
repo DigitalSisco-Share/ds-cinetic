@@ -61,7 +61,7 @@ export const CaretCam: React.FC<{
   /** Half-life in frames of the camera's glide to each word start (default 3; 0: the measured 3 f catch, then a hold). */
   glide?: number;
   children?: React.ReactNode;
-}> = ({ text, at, rate = 2, inAt, outAt, size, wideSize, w, x, y, anchor = 0.4, color = 'rgba(255,255,255,0.62)', ink = '#121317', accent = '#121317', seed = 7, glide = 3, children }) => {
+}> = ({ text, at, rate = 2, inAt, outAt, size, wideSize, w, x, y, anchor = 0.4, color = 'rgba(255,255,255,0.62)', ink = '#192348', accent = '#192348', seed = 7, glide = 3, children }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const S = size ?? Math.round(Math.min(W, H) * 0.3);
@@ -97,7 +97,7 @@ export const CaretCam: React.FC<{
   const wide = (
     <AbsoluteFill>
       {children}
-      <div style={{ position: 'absolute', left: cx - bw / 2, top: cy - bh / 2, width: bw, height: bh, borderRadius: bh / 2, background: color, backdropFilter: 'blur(14px)', boxShadow: `0 ${s * 0.3}px ${s * 1.6}px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.7)`, display: 'flex', alignItems: 'center', padding: `0 ${bh * 0.5}px`, boxSizing: 'border-box' }}>
+      <div style={{ position: 'absolute', left: cx - bw / 2, top: cy - bh / 2, width: bw, height: bh, borderRadius: bh / 2, background: color, backdropFilter: 'blur(14px)', boxShadow: `0 ${s * 0.3}px ${s * 1.6}px rgba(20,26,51,0.10), inset 0 1px 0 rgba(255,255,255,0.7)`, display: 'flex', alignItems: 'center', padding: `0 ${bh * 0.5}px`, boxSizing: 'border-box' }}>
         <div style={{ flex: 1, fontFamily: fonts.inter, fontSize: s, fontWeight: 450, color: ink, whiteSpace: 'pre', overflow: 'hidden' }}>
           {typed}
           {caret(s * 1.15, Math.max(1, s * 0.08))}

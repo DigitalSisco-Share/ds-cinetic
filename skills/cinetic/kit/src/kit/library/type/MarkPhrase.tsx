@@ -40,7 +40,7 @@ export const MarkPhrase: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, marks, size = 110, color = '#141414', x, y, font = fonts.inter, weight = 550 }) => {
+}> = ({ text, at = 0, marks, size = 110, color = '#192449', x, y, font = fonts.inter, weight = 550 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.025em', lineHeight: 1.25 } as const;

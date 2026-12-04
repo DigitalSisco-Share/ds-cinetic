@@ -29,7 +29,7 @@ export const TokenBlocks: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ lines, at = 0, rate = 1.5, size = 44, color = '#E8E6E1', lineHeight = 1.6, x, y, font = fonts.mono, weight = 400, seed = 21 }) => {
+}> = ({ lines, at = 0, rate = 1.5, size = 44, color = '#ECE5DC', lineHeight = 1.6, x, y, font = fonts.mono, weight = 400, seed = 21 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, lineHeight: 1.2 } as const;

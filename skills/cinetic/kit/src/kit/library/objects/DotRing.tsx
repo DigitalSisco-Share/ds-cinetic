@@ -40,7 +40,7 @@ export const DotRing: React.FC<{
   seed?: number;
   x?: number;
   y?: number;
-}> = ({ at = 0, count = 7, from, dot = '#FFFFFF', color = '#2457F5', light = '#7FD8FA', disc, label, labelColor = '#FFFFFF', radius = 0.36, seed = 4, x, y }) => {
+}> = ({ at = 0, count = 7, from, dot = '#FFFFFF', color = '#6F7BD9', light = '#9AA6F3', disc, label, labelColor = '#FFFFFF', radius = 0.36, seed = 4, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

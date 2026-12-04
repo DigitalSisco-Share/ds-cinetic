@@ -30,7 +30,7 @@ export const DotWord: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, per = 3, size = 420, cell = 22, color = '#F4F4F1', glitch = [], shape = 'square', x, y, font = fonts.geist, weight = 500, seed = 5 }) => {
+}> = ({ text, at = 0, per = 3, size = 420, cell = 22, color = '#F9F3E9', glitch = [], shape = 'square', x, y, font = fonts.geist, weight = 500, seed = 5 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const R = useRaster(text, { font, size, weight, cell, threshold: 0.45 });
@@ -66,7 +66,7 @@ export const DotWord: React.FC<{
               ctx.beginPath();
               ctx.roundRect(X, Y, d, d, d * 0.22);
               ctx.fill();
-              ctx.fillStyle = 'rgba(0,0,0,0.16)';
+              ctx.fillStyle = 'rgba(20,26,51,0.16)';
               ctx.fillRect(X + d * 0.12, Y + d * 0.8, d * 0.76, d * 0.12);
             }
           });

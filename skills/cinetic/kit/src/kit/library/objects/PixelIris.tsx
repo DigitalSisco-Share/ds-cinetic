@@ -25,7 +25,7 @@ export const PixelIris: React.FC<{
   seed?: number;
   x?: number;
   y?: number;
-}> = ({ from, to, at, colors = ['#8C1D2E', '#D8344A', '#2A0C12', '#F06A6A'], pixel = 0.028, seed = 3, x, y }) => {
+}> = ({ from, to, at, colors = ['#B42318', '#E46F6F', '#B42318', '#E46F6F'], pixel = 0.028, seed = 3, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const t = f - at;

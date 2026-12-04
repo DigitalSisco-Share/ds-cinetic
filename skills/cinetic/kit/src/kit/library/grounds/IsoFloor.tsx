@@ -33,7 +33,7 @@ export const IsoFloor: React.FC<{
   tilt?: number;
   turn?: number;
   scale?: number;
-}> = ({ at = 0, dur = 12, flatAt, field = '#FF6B1A', line, cell = 1 / 6, pan = [0, 0], tiles = [], tilt = 55, turn = -22, scale = 0.9 }) => {
+}> = ({ at = 0, dur = 12, flatAt, field = '#E46F6F', line, cell = 1 / 6, pan = [0, 0], tiles = [], tilt = 55, turn = -22, scale = 0.9 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const u = H / 1080;

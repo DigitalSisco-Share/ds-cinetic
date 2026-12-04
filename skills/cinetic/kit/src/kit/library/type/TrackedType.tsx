@@ -39,7 +39,7 @@ export const TrackedType: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, size = 260, color = '#FFFFFF', box = '#E0245E', dot = '#FFC24A', path = 'rgba(255,255,255,0.72)', bend = -130, dur = 40, labels = true, paths = 5, glitch = [], x, y, font = fonts.inter, weight = 500, seed = 7 }) => {
+}> = ({ text, at = 0, size = 260, color = '#FFFFFF', box = '#E46F6F', dot = '#F99797', path = 'rgba(255,255,255,0.72)', bend = -130, dur = 40, labels = true, paths = 5, glitch = [], x, y, font = fonts.inter, weight = 500, seed = 7 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '0em', lineHeight: 1.04 } as const;

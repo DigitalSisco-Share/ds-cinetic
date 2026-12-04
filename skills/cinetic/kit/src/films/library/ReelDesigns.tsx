@@ -16,7 +16,7 @@ import { IMG } from './scenes';
 
 /** The corner label every segment here draws: the piece's number and name. */
 export const Label: React.FC<{ n: number; name: string; dark?: boolean }> = ({ n, name, dark }) => (
-  <div style={{ position: 'absolute', left: 56, bottom: 34, fontFamily: fonts.inter, fontSize: 26, fontWeight: 500, color: dark ? 'rgba(255,255,255,0.55)' : 'rgba(17,19,24,0.45)', zIndex: 500 }}>
+  <div style={{ position: 'absolute', left: 56, bottom: 34, fontFamily: fonts.inter, fontSize: 26, fontWeight: 500, color: dark ? 'rgba(255,255,255,0.55)' : 'rgba(25,35,72,0.45)', zIndex: 500 }}>
     <span style={{ fontVariantNumeric: 'tabular-nums', marginRight: 12, opacity: 0.7 }}>{n}</span>
     {name}
   </div>
@@ -44,14 +44,14 @@ export const SEGMENTS: Segment[] = [
   { name: 'Gallery', from: 300, dur: 75, render: demo(Gallery, 'The work, done together', { picture: 'tide' }) },
   { name: 'Quiet', from: 375, dur: 75, render: demo(Quiet, 'Your work, in one place', { picture: 'waves' }) },
   { name: 'Cream', from: 450, dur: 75, render: demo(Cream, 'And no time to read it all', { ground: <OrbitLines at={-30} ground={Cream.palette.ground} />, picture: 'shore' }) },
-  { name: 'Folio', from: 525, dur: 75, render: demo(Folio, 'Made for the shoot', { ground: <HairlineGrid at={-1} ground={Folio.palette.ground} color="#DEDEDA" cell={0.031} marks="none" />, picture: 'tide' }) },
+  { name: 'Folio', from: 525, dur: 75, render: demo(Folio, 'Made for the shoot', { ground: <HairlineGrid at={-1} ground={Folio.palette.ground} color="#E3DDD3" cell={0.031} marks="none" />, picture: 'tide' }) },
   { name: 'Pixel', from: 600, dur: 75, render: demo(Pixel, 'Thousands of products ship', { ground: <DotLattice shape="round" pools={2} />, picture: 'farms' }) },
   { name: 'Sketchbook', from: 675, dur: 75, render: demo(Sketchbook, 'Scaling by hand', { ground: <CuttingMat blinds={0.22} />, picture: 'delta', plate: '#FFFFFF', dark: true }) },
   { name: 'Cobalt', from: 750, dur: 75, render: demo(Cobalt, 'Paid In Minutes', { ground: <CobaltArcs at={-1} />, picture: 'waves' }) },
-  { name: 'Frost', from: 825, dur: 75, render: demo(Frost, 'Ask anything about the trip', { ground: <PhotoPlate src={img('tide')} grade="saturate(0.9) brightness(0.8)" />, picture: 'shore', plate: 'rgba(12,14,18,0.72)' }) },
+  { name: 'Frost', from: 825, dur: 75, render: demo(Frost, 'Ask anything about the trip', { ground: <PhotoPlate src={img('tide')} grade="saturate(0.9) brightness(0.8)" />, picture: 'shore', plate: 'rgba(23,33,69,0.72)' }) },
   { name: 'Tray', from: 900, dur: 75, render: demo(Tray, 'behind the product', { picture: 'farms' }) },
-  { name: 'Shout', from: 975, dur: 75, render: demo(Shout, 'Launch it loud', { ground: <HairlineGrid at={-1} color="#E8E8EC" cell={0.028} marks="none" />, picture: 'tide' }) },
+  { name: 'Shout', from: 975, dur: 75, render: demo(Shout, 'Launch it loud', { ground: <HairlineGrid at={-1} color="#EEE8DE" cell={0.028} marks="none" />, picture: 'tide' }) },
 ];
 
 export const reelDesignsDuration = reelDuration(SEGMENTS);
-export const ReelDesigns: React.FC = () => <Reel film="library-designs" segments={SEGMENTS} background="#E9EBEF" />;
+export const ReelDesigns: React.FC = () => <Reel film="library-designs" segments={SEGMENTS} background="#F0EAE0" />;

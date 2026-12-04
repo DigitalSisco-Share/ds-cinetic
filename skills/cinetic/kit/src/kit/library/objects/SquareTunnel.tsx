@@ -24,7 +24,7 @@ export const SquareTunnel: React.FC<{
   radius?: number;
   x?: number;
   y?: number;
-}> = ({ at = 0, color = '#F0541E', size = 0.13, speed = 1, dur = 43, radius = 0, x, y }) => {
+}> = ({ at = 0, color = '#E46F6F', size = 0.13, speed = 1, dur = 43, radius = 0, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

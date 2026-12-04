@@ -21,7 +21,7 @@ export const CuttingMat: React.FC<{
   angle?: number;
   track?: [number, number];
   seed?: number;
-}> = ({ mat = '#3F5668', desk = '#EAE3D6', line = '#FFFFFF', blinds = 0.32, angle = 28, track = [-0.006, -0.003] }) => {
+}> = ({ mat = '#6F7BD9', desk = '#E9E3D9', line = '#FFFFFF', blinds = 0.32, angle = 28, track = [-0.006, -0.003] }) => {
   const f = useCurrentFrame();
   const { width: W, height: H, fps } = useVideoConfig();
   const id = useUid('mat');

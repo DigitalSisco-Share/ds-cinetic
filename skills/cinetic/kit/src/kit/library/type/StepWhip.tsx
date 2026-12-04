@@ -49,7 +49,7 @@ export const StepWhip: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, gap = 2, times, breathe = true, still, size = 80, color = '#1A1A1A', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 4 }) => {
+}> = ({ text, at = 0, gap = 2, times, breathe = true, still, size = 80, color = '#1B264D', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 4 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const id = useUid('whip');

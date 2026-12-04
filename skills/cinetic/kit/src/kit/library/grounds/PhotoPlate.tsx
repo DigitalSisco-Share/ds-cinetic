@@ -45,7 +45,7 @@ export const PhotoPlate: React.FC<{
   const tintK = tint ? smooth((f - tint.at) / fade) * (tint.until === undefined ? 1 : 1 - smooth((f - tint.until) / fade)) : 0;
   const tinted = tintK > 0;
   return (
-    <AbsoluteFill style={{ overflow: 'hidden', background: '#111' }}>
+    <AbsoluteFill style={{ overflow: 'hidden', background: '#182347' }}>
       <Img src={url} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: position, transform: `scale(${s})`, filter: grade }} />
       {tint && tinted && <AbsoluteFill style={{ background: tint.color, mixBlendMode: 'multiply', opacity: (tint.amount ?? 0.45) * tintK }} />}
       {shapes.length > 0 && (

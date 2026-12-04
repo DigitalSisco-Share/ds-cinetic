@@ -61,7 +61,7 @@ const ChatBubble: React.FC<{
   const wash = at(frame, f0 + 2, 10, ease.out);
   const ink = at(frame, f0 + 6, 10, ease.out);
   const avatar = springAt(frame, 30, dotsAt + 2, springs.pop);
-  const fill = L.dark ? L.fill : '#EEEFF2';
+  const fill = L.dark ? L.fill : '#F5EEE4';
   return (
     <>
       {showFace && (
@@ -125,7 +125,7 @@ const ChatThreadInner: React.FC<{
    */
   fit?: boolean;
   speed?: number;
-}> = ({ L, msgs, at: start, person = 'Rosa Diaz', personColor = '#C8692E', status = 'Active now', day = 'Today 9:41', read = 'Read 9:42', x: xIn, y: yIn, w = 1180, h: hIn = 940, size = 36, macro = 1, push, cps = 15, mark, fit = true, speed = 1 }) => {
+}> = ({ L, msgs, at: start, person = 'Rosa Diaz', personColor = '#E46F6F', status = 'Active now', day = 'Today 9:41', read = 'Read 9:42', x: xIn, y: yIn, w = 1180, h: hIn = 940, size = 36, macro = 1, push, cps = 15, mark, fit = true, speed = 1 }) => {
   // the frame's centre by default, in a composition of any size
   const { width: frameW, height: frameH } = useVideoConfig();
   const x = xIn ?? frameW / 2;
@@ -203,7 +203,7 @@ const ChatThreadInner: React.FC<{
               <Icon name="ChevronLeft" size={s * 1.1} color={L.accent} stroke={2.4} />
               <div style={{ position: 'relative' }}>
                 <Face name={person} color={personColor} size={s * 1.9} />
-                <Presence L={L} color="#2FA86B" size={s * 1.9} />
+                <Presence L={L} color="#8FD3A0" size={s * 1.9} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: s * 0.95, fontWeight: 620, color: L.ink, whiteSpace: 'nowrap' }}>{person}</div>

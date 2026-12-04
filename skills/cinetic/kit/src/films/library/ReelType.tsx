@@ -55,13 +55,13 @@ import { Reel, reelDuration, type DemoProps, type Segment } from './reel';
 
 type Seg = { ground: string; node: React.ReactNode };
 
-const DARK = '#0B0B0C';
-const NIGHT = '#101012';
-const PAPER = '#F3F2EE';
+const DARK = '#172043';
+const NIGHT = '#182246';
+const PAPER = '#F7F1E7';
 const WHITE = '#FFFFFF';
-const INK = '#141414';
-const EMBER = '#FF5A1F';
-const COBALT = '#2F6BE0';
+const INK = '#192449';
+const EMBER = '#E46F6F';
+const COBALT = '#6F7BD9';
 
 // tonight's additions: each demo in its own Sequence parts where a piece has several modes
 const inkLineDemo = (
@@ -70,7 +70,7 @@ const inkLineDemo = (
       <InkLine text="Your plans live in one place" at={2} gap={8} size={104} color={INK} />
     </Sequence>
     <Sequence from={46} durationInFrames={46} layout="none">
-      <AbsoluteFill style={{ background: '#F7F5F1' }} />
+      <AbsoluteFill style={{ background: '#FBF4EB' }} />
       <InkLine text="What if your week planned itself" at={1} gap={7} size={100} color={INK} tint={HUE_PATH} />
     </Sequence>
     <Sequence from={92} durationInFrames={48} layout="none">
@@ -97,7 +97,7 @@ const tagDemo = (
 
 const hingeDemo = (
   <>
-    <div style={{ position: 'absolute', left: 560, top: 380, width: 320, height: 320, borderRadius: 28, overflow: 'hidden', boxShadow: '0 1px 2px rgba(0,0,0,.08), 0 18px 50px rgba(0,0,0,.12)' }}>
+    <div style={{ position: 'absolute', left: 560, top: 380, width: 320, height: 320, borderRadius: 28, overflow: 'hidden', boxShadow: '0 1px 2px rgba(20,26,51,.08), 0 18px 50px rgba(20,26,51,.12)' }}>
       <Img src={staticFile('img/hokianga-tide-out.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
     </div>
     <HingeWord words={['Coastlines', 'Harbours', 'Islands']} times={[4, 30, 54]} x={940} y={540} size={84} />
@@ -105,8 +105,8 @@ const hingeDemo = (
 );
 
 const CODE = [
-  [{ text: 'const', color: '#E07A8B' }, { text: ' ' }, { text: 'route', color: '#7FB2F0' }, { text: ' = ' }, { text: 'plan', color: '#7FB2F0' }, { text: '(' }, { text: 'trip', color: '#E8E6E1' }, { text: ', { ' }, { text: 'days', color: '#E8E6E1' }, { text: ': ' }, { text: '3', color: '#E8C27A' }, { text: ' });' }],
-  [{ text: 'await', color: '#E07A8B' }, { text: ' ' }, { text: 'route', color: '#7FB2F0' }, { text: '.' }, { text: 'share', color: '#7FB2F0' }, { text: '(' }, { text: "'team'", color: '#E8C27A' }, { text: ');' }],
+  [{ text: 'const', color: '#E46F6F' }, { text: ' ' }, { text: 'route', color: '#6F7BD9' }, { text: ' = ' }, { text: 'plan', color: '#6F7BD9' }, { text: '(' }, { text: 'trip', color: '#ECE5DC' }, { text: ', { ' }, { text: 'days', color: '#ECE5DC' }, { text: ': ' }, { text: '3', color: '#F99797' }, { text: ' });' }],
+  [{ text: 'await', color: '#E46F6F' }, { text: ' ' }, { text: 'route', color: '#6F7BD9' }, { text: '.' }, { text: 'share', color: '#6F7BD9' }, { text: '(' }, { text: "'team'", color: '#F99797' }, { text: ');' }],
 ];
 
 const SEGS: Record<string, Seg> = {
@@ -114,7 +114,7 @@ const SEGS: Record<string, Seg> = {
   WordTicker: { ground: NIGHT, node: <WordTicker text="Sorting every note by hand" times={[4, 12, 20, 28, 38]} keep={3} flashes={[{ at: 32, index: 3 }]} /> },
   RandomFill: { ground: NIGHT, node: <RandomFill text="Syncing your calendars" at={4} size={70} /> },
   LetterRewrite: { ground: PAPER, node: <LetterRewrite from="Draft" to="Final" at={12} size={150} color={INK} /> },
-  TokenBlocks: { ground: '#15161A', node: <TokenBlocks lines={CODE} at={4} size={48} /> },
+  TokenBlocks: { ground: '#1A254A', node: <TokenBlocks lines={CODE} at={4} size={48} /> },
   GiantTruck: { ground: WHITE, node: <GiantTruck text="Plan any trip" at={0} color={INK} /> },
   EatSquares: { ground: WHITE, node: <EatSquares text="Gridwork Studio" at={16} size={96} /> },
   SlideOff: { ground: PAPER, node: <SlideOff lines={['Plan less', 'ship more']} at={16} dur={14} dir="shear" size={150} color={INK} /> },
@@ -127,7 +127,7 @@ const SEGS: Record<string, Seg> = {
   LightStreak: { ground: DARK, node: <LightStreak text="Everyone has a story" at={4} leaveAt={46} size={76} /> },
   ClipExit: {
     ground: PAPER,
-    node: <ClipExit text="Your team in one view" at={22} objectAt={0} size={92} color={INK} w={150} h={150} node={<AppIcon size={150} colors={['#FF8A5C', '#F2552C']} glyph={<Icon name="LayoutGrid" size={70} color="#FFFFFF" />} />} />,
+    node: <ClipExit text="Your team in one view" at={22} objectAt={0} size={92} color={INK} w={150} h={150} node={<AppIcon size={150} colors={['#F99797', '#E46F6F']} glyph={<Icon name="LayoutGrid" size={70} color="#FFFFFF" />} />} />,
   },
   SplitWord: { ground: WHITE, node: <SplitWord text="Mapping" split={3} at={4} pictures={['img/hokianga-tide-out.jpg', 'img/seaweed-farms-in-south-korea.jpg']} swaps={[34]} size={210} color={INK} /> },
   EchoStack: { ground: DARK, node: <EchoStack text="Growing" at={3} size={180} labels={['team of four', 'first hundred users', 'twelve cities', 'week nine', 'two offices', 'six new hires']} zoomAt={36} ground={DARK} /> },
@@ -137,7 +137,7 @@ const SEGS: Record<string, Seg> = {
   CutAway: { ground: PAPER, node: <CutAway text="Your files sit in six different apps" at={16} size={88} color={INK} /> },
   GradientPass: { ground: PAPER, node: <GradientPass text="Keep every idea without losing the thread" at={3} size={78} color={INK} /> },
   TypeHead: { ground: WHITE, node: <TypeHead text="Find the slides from Tuesday" at={4} size={84} color={INK} accent={EMBER} caret /> },
-  CaretFollow: { ground: '#17171A', node: <CaretFollow text="Plan a dinner for twelve on Friday" at={2} accentFrom={5} accent="#7C9BFF" /> },
+  CaretFollow: { ground: '#1A254B', node: <CaretFollow text="Plan a dinner for twelve on Friday" at={2} accentFrom={5} accent="#6F7BD9" /> },
   InlineChip: { ground: PAPER, node: <InlineChip text="We map the coast from above every morning" after={3} at={8} w={2.1} h={1.0} pictures={PICS} every={12} grow={{ at: 58, w: 3.4, h: 1.7 }} size={72} color={INK} /> },
   InkLine: { ground: PAPER, node: inkLineDemo },
   ScrambleType: {
@@ -154,7 +154,7 @@ const SEGS: Record<string, Seg> = {
   BlockOut: { ground: PAPER, node: <BlockOut text="Done in seconds" from={0} at={24} cover={NIGHT} block={INK} size={130} color={INK} /> },
   RiseLine: {
     ground: NIGHT,
-    node: <RiseLine text="Made for designers" at={4} swap={{ at: 40, index: 2, word: 'founders' }} swapColor="#FF8A5C" leaveAt={74} size={130} color="#F2F2F0" />,
+    node: <RiseLine text="Made for designers" at={4} swap={{ at: 40, index: 2, word: 'founders' }} swapColor="#F99797" leaveAt={74} size={130} color="#F7F1E7" />,
   },
   MarkPhrase: {
     ground: PAPER,
@@ -183,13 +183,13 @@ const SEGS: Record<string, Seg> = {
   LightWord: { ground: DARK, node: <LightWord text="2030" at={0} resolveAt={40} size={260} /> },
   TileWord: { ground: DARK, node: <TileWord text="Next" at={2} size={720} cell={28} /> },
   DotWord: { ground: DARK, node: <DotWord text="slow" at={3} size={460} cell={22} glitch={[42, 45]} /> },
-  DotDive: { ground: '#161617', node: <DotDive char="o" at={4} size={460} /> },
+  DotDive: { ground: '#1A254A', node: <DotDive char="o" at={4} size={460} /> },
   HostType: { ground: DARK, node: <HostType text="Anyone can build a shop tonight" at={2} /> },
   DropWord: { ground: WHITE, node: <DropWord text="blip" at={2} size={600} leaveAt={72} /> },
   ArcToss: { ground: DARK, node: <ArcToss text="Schedule" at={4} size={230} /> },
   PushApart: {
     ground: PAPER,
-    node: <PushApart left="Meet" right="Pico" from={2} at={30} objSize={420} size={130} color={INK} node={<AppIcon size={420} colors={['#FF8A5C', '#F2552C']} glyph={<Icon name="Package" size={200} color="#FFFFFF" />} />} />,
+    node: <PushApart left="Meet" right="Pico" from={2} at={30} objSize={420} size={130} color={INK} node={<AppIcon size={420} colors={['#F99797', '#E46F6F']} glyph={<Icon name="Package" size={200} color="#FFFFFF" />} />} />,
   },
 };
 
@@ -205,7 +205,7 @@ const shot =
   ({ n, name }) => (
     <AbsoluteFill style={{ background: s.ground, overflow: 'hidden' }}>
       {s.node}
-      <div style={{ position: 'absolute', left: 40, bottom: 34, fontFamily: fonts.inter, fontWeight: 500, fontSize: 24, color: isDark(s.ground) ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }}>
+      <div style={{ position: 'absolute', left: 40, bottom: 34, fontFamily: fonts.inter, fontWeight: 500, fontSize: 24, color: isDark(s.ground) ? 'rgba(255,255,255,0.6)' : 'rgba(20,26,51,0.55)' }}>
         {n}. {name}
       </div>
     </AbsoluteFill>

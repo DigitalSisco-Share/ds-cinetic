@@ -33,7 +33,7 @@ export const PixelatePortrait: React.FC<{
   size?: number;
   x?: number;
   y?: number;
-}> = ({ src, at = 0, shape = DART, color = '#FFFFFF', ground = '#15110D', size = 0.5, x, y }) => {
+}> = ({ src, at = 0, shape = DART, color = '#FFFFFF', ground = '#192347', size = 0.5, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const id = useUid('pxportrait');

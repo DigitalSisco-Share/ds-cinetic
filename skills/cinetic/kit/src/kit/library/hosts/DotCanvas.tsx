@@ -9,7 +9,7 @@ import React from 'react';
 // =====================================================================================================================
 
 /** The canvas itself: a ground with a dot grid at `pitch`. */
-export const DotCanvas: React.FC<{ w: number | string; h: number | string; pitch?: number; ground?: string; dot?: string; style?: React.CSSProperties; children?: React.ReactNode }> = ({ w, h, pitch = 32, ground = '#F4F5F7', dot = 'rgba(21,23,28,0.13)', style, children }) => (
+export const DotCanvas: React.FC<{ w: number | string; h: number | string; pitch?: number; ground?: string; dot?: string; style?: React.CSSProperties; children?: React.ReactNode }> = ({ w, h, pitch = 32, ground = '#FAF4EA', dot = 'rgba(26,37,75,0.13)', style, children }) => (
   <div style={{ position: 'absolute', width: w, height: h, background: ground, backgroundImage: `radial-gradient(circle, ${dot} 1.3px, transparent 1.6px)`, backgroundSize: `${pitch}px ${pitch}px`, backgroundPosition: `${pitch / 2}px ${pitch / 2}px`, ...style }}>
     {children}
   </div>

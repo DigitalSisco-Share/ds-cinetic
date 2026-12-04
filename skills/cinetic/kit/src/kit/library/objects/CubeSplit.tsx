@@ -50,7 +50,7 @@ export const CubeSplit: React.FC<{
   speed?: number;
   x?: number;
   y?: number;
-}> = ({ at = 0, color = '#1B2A4A', cells = PINWHEEL, guides = 'rgba(20,24,34,0.16)', side = 0.052, speed = 1, x, y }) => {
+}> = ({ at = 0, color = '#23305E', cells = PINWHEEL, guides = 'rgba(27,37,76,0.16)', side = 0.052, speed = 1, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

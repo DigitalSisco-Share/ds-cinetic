@@ -6,15 +6,15 @@ import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
 import { Ground, fonts, softShadow, ease, mix, clamp, Icon } from '../../kit';
 
 // palette: paper, ink, cobalt, sky, orange, coral, sun, navy
-export const PAPER = '#F4F2EE';
-export const WHITE = '#FAFAF8';
-export const INK = '#141519';
-export const NIGHT = '#0C0D10';
-export const COBALT = '#2F5BFF';
-export const SKY = '#9CC8FF';
-export const ORANGE = '#FF6A2B';
-export const CORAL = '#FF8A6B';
-export const SUN = '#FFC93C';
+export const PAPER = '#F8F1E8';
+export const WHITE = '#FFF9EF';
+export const INK = '#1A244A';
+export const NIGHT = '#172144';
+export const COBALT = '#6F7BD9';
+export const SKY = '#9AA6F3';
+export const ORANGE = '#E46F6F';
+export const CORAL = '#F99797';
+export const SUN = '#F99797';
 
 export const IMG = {
   cloud: 'cloud-streets-over-the-bering-sea.jpg',
@@ -45,7 +45,7 @@ export const Pic: React.FC<{ src: string; style?: React.CSSProperties }> = ({ sr
   <Img src={staticFile(`img/${src}`)} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', ...style }} />
 );
 export const Label: React.FC<{ name: string }> = ({ name }) => (
-  <div style={{ position: 'absolute', left: 40, bottom: 36, padding: '10px 18px', borderRadius: 999, background: 'rgba(16,17,20,0.62)', color: '#fff', fontFamily: fonts.inter, fontSize: 28, fontWeight: 500, letterSpacing: '-0.01em', backdropFilter: 'blur(8px)' }}>
+  <div style={{ position: 'absolute', left: 40, bottom: 36, padding: '10px 18px', borderRadius: 999, background: 'rgba(24,35,71,0.62)', color: '#fff', fontFamily: fonts.inter, fontSize: 28, fontWeight: 500, letterSpacing: '-0.01em', backdropFilter: 'blur(8px)' }}>
     {name}
   </div>
 );
@@ -60,11 +60,11 @@ export const Rise: React.FC<{ at: number; children: React.ReactNode; style?: Rea
     </div>
   );
 };
-export const shadowText = '0 2px 30px rgba(0,0,0,.28)';
+export const shadowText = '0 2px 30px rgba(20,26,51,.28)';
 
 // panels for the scenes
 export const Notice: React.FC<{ w: number; app: string; title: string; body: string; color?: string; icon?: Parameters<typeof Icon>[0]['name']; dark?: boolean; time?: string }> = ({ w, app, title, body, color = COBALT, icon = 'CalendarDays', dark, time = 'now' }) => (
-  <div style={{ width: w, padding: '22px 24px', borderRadius: 30, background: dark ? 'rgba(34,36,42,0.94)' : 'rgba(255,255,255,0.95)', boxShadow: softShadow(3, dark ? NIGHT : PAPER), fontFamily: fonts.inter, color: dark ? '#fff' : INK, display: 'flex', gap: 18, alignItems: 'flex-start', boxSizing: 'border-box', textAlign: 'left' }}>
+  <div style={{ width: w, padding: '22px 24px', borderRadius: 30, background: dark ? 'rgba(30,42,83,0.94)' : 'rgba(255,255,255,0.95)', boxShadow: softShadow(3, dark ? NIGHT : PAPER), fontFamily: fonts.inter, color: dark ? '#fff' : INK, display: 'flex', gap: 18, alignItems: 'flex-start', boxSizing: 'border-box', textAlign: 'left' }}>
     <div style={{ width: 60, height: 60, borderRadius: 16, background: color, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
       <Icon name={icon} size={32} color="#fff" />
     </div>
@@ -79,12 +79,12 @@ export const Notice: React.FC<{ w: number; app: string; title: string; body: str
   </div>
 );
 export const Prompt: React.FC<{ w: number; text: string; dark?: boolean }> = ({ w, text, dark }) => (
-  <div style={{ width: w, height: 150, borderRadius: 36, background: dark ? 'rgba(27,29,34,0.96)' : '#fff', boxShadow: dark ? `inset 0 1px 0 rgba(255,255,255,.08), ${softShadow(4, NIGHT)}` : softShadow(4, PAPER), fontFamily: fonts.inter, fontSize: 36, color: dark ? '#F2F3F5' : INK, padding: '28px 36px', boxSizing: 'border-box', position: 'relative', textAlign: 'left' }}>
+  <div style={{ width: w, height: 150, borderRadius: 36, background: dark ? 'rgba(28,39,79,0.96)' : '#fff', boxShadow: dark ? `inset 0 1px 0 rgba(255,255,255,.08), ${softShadow(4, NIGHT)}` : softShadow(4, PAPER), fontFamily: fonts.inter, fontSize: 36, color: dark ? '#F8F2E8' : INK, padding: '28px 36px', boxSizing: 'border-box', position: 'relative', textAlign: 'left' }}>
     {text}
     <div style={{ position: 'absolute', left: 30, bottom: 22, display: 'flex', gap: 12 }}>
       {['Plus', 'Paperclip'].map((n) => (
-        <div key={n} style={{ width: 50, height: 50, borderRadius: 25, border: `2px solid ${dark ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.1)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name={n as 'Plus'} size={26} color={dark ? '#C9CCD3' : '#5B6170'} />
+        <div key={n} style={{ width: 50, height: 50, borderRadius: 25, border: `2px solid ${dark ? 'rgba(255,255,255,.14)' : 'rgba(20,26,51,.1)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name={n as 'Plus'} size={26} color={dark ? '#D1CBC2' : '#5B6171'} />
         </div>
       ))}
     </div>
@@ -94,7 +94,7 @@ export const Prompt: React.FC<{ w: number; text: string; dark?: boolean }> = ({ 
   </div>
 );
 export const Avatars: React.FC<{ n: number; size?: number; ring?: string }> = ({ n, size = 48, ring = '#fff' }) => {
-  const tones = [CORAL, SKY, SUN, ORANGE, COBALT, '#C9B8A6'];
+  const tones = [CORAL, SKY, SUN, ORANGE, COBALT, '#C0BAB1'];
   const ini = ['MA', 'JK', 'SO', 'RL', 'TE', 'AV'];
   return (
     <div style={{ display: 'flex' }}>
@@ -114,19 +114,19 @@ export const Planner: React.FC<{ dark?: boolean; w?: number }> = ({ dark, w = 82
     ['Ship the beta', '15:00', SUN, 4],
   ];
   return (
-    <div style={{ width: w, padding: '32px 36px', borderRadius: 36, background: dark ? 'rgba(22,24,28,0.94)' : 'rgba(255,255,255,0.96)', boxShadow: softShadow(5, dark ? NIGHT : '#9FB6C8'), fontFamily: fonts.inter, color: dark ? '#fff' : INK, boxSizing: 'border-box', textAlign: 'left' }}>
+    <div style={{ width: w, padding: '32px 36px', borderRadius: 36, background: dark ? 'rgba(27,37,75,0.94)' : 'rgba(255,255,255,0.96)', boxShadow: softShadow(5, dark ? NIGHT : '#6F7BD9'), fontFamily: fonts.inter, color: dark ? '#fff' : INK, boxSizing: 'border-box', textAlign: 'left' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 14 }}>
         <div style={{ fontSize: 46, fontWeight: 600, letterSpacing: '-0.02em' }}>Thursday</div>
         <div style={{ fontSize: 28, opacity: 0.55 }}>4 events</div>
       </div>
       {rows.map(([t, h, c, n]) => (
-        <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 18, padding: '16px 0', borderTop: `1px solid ${dark ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.07)'}` }}>
+        <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 18, padding: '16px 0', borderTop: `1px solid ${dark ? 'rgba(255,255,255,.08)' : 'rgba(20,26,51,.07)'}` }}>
           <div style={{ width: 10, height: 48, borderRadius: 5, background: c }} />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 33, fontWeight: 550 }}>{t}</div>
             <div style={{ fontSize: 26, opacity: 0.55, marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>{h}</div>
           </div>
-          <Avatars n={n} size={46} ring={dark ? '#16181C' : '#fff'} />
+          <Avatars n={n} size={46} ring={dark ? '#1B254B' : '#fff'} />
         </div>
       ))}
     </div>

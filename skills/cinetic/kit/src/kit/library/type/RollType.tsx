@@ -45,7 +45,7 @@ export const RollType: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, from = '0', per = 1.6, rollDur = 5, whole = true, size = 160, color = '#141414', ghosts = 0.42, caret = true, x, y, font = fonts.inter, weight = 500, seed = 3 }) => {
+}> = ({ text, at = 0, from = '0', per = 1.6, rollDur = 5, whole = true, size = 160, color = '#192449', ghosts = 0.42, caret = true, x, y, font = fonts.inter, weight = 500, seed = 3 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const chars = Array.from(text);

@@ -29,7 +29,7 @@ export const SlideOff: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ lines, at = 0, dur = 14, dir = 'left', leaveAt, size = 110, color = '#141414', x, y, font = fonts.inter, weight = 600 }) => {
+}> = ({ lines, at = 0, dur = 14, dir = 'left', leaveAt, size = 110, color = '#192449', x, y, font = fonts.inter, weight = 600 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const id = useUid('slideoff');

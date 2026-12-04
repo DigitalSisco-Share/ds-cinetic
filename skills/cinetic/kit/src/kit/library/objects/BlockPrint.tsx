@@ -46,7 +46,7 @@ export const BlockPrint: React.FC<{
   /** Frames over which the group creeps larger. */
   dur?: number;
   seed?: number;
-}> = ({ pics, at = 0, pieces, layout = 'cluster', colors = ['#F4E98C', '#F7A1A8', '#A9C4F5', '#F2C7A0'], dur = 60, seed = 4 }) => {
+}> = ({ pics, at = 0, pieces, layout = 'cluster', colors = ['#F99797', '#F99797', '#9AA6F3', '#F99797'], dur = 60, seed = 4 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

@@ -27,7 +27,7 @@ export const DriftField: React.FC<{
   vy?: number;
   life?: number;
   seed?: number;
-}> = ({ at, count = 24, rate = 2.5, area = [0.2, 0.25, 0.65, 0.6], avoid, shape = 'dot', color = '#3D5CFF', glow = 1, vx = 0.3, vy = -0.2, life, seed = 11 }) => {
+}> = ({ at, count = 24, rate = 2.5, area = [0.2, 0.25, 0.65, 0.6], avoid, shape = 'dot', color = '#6F7BD9', glow = 1, vx = 0.3, vy = -0.2, life, seed = 11 }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const pts = React.useMemo(() => {

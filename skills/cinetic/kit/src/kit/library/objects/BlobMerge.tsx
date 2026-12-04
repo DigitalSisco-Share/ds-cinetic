@@ -55,7 +55,7 @@ export const BlobMerge: React.FC<{
   scale?: number;
   x?: number;
   y?: number;
-}> = ({ at = 0, color = '#16233A', mark, speed = 1, scale = 1, x, y }) => {
+}> = ({ at = 0, color = '#23305E', mark, speed = 1, scale = 1, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const id = useUid('blobmerge');

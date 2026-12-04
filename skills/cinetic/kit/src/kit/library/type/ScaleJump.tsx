@@ -41,7 +41,7 @@ export const ScaleJump: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, big = 3.9, mid = 1.7, hold = 9, midFor = 2, times, recentre = 9, idle = true, size = 150, color = '#141414', x, y, font = fonts.inter, weight = 600 }) => {
+}> = ({ text, at = 0, big = 3.9, mid = 1.7, hold = 9, midFor = 2, times, recentre = 9, idle = true, size = 150, color = '#192449', x, y, font = fonts.inter, weight = 600 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.03em', lineHeight: 1.2 } as const;

@@ -37,7 +37,7 @@ export const TileWord: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, size = 600, cell = 24, color = '#EFEFEC', ink = '#0B0B0C', dur = 14, hold = 6, leaveAt, x, y, font = fonts.inter, weight = 700, seed = 11 }) => {
+}> = ({ text, at = 0, size = 600, cell = 24, color = '#F4EEE4', ink = '#172043', dur = 14, hold = 6, leaveAt, x, y, font = fonts.inter, weight = 700, seed = 11 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const R = useRaster(text, { font, size, weight, cell, threshold: 0.5 });

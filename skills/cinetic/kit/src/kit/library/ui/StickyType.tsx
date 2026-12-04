@@ -54,7 +54,7 @@ export const StickyType: React.FC<{
           <path d={d} fill="none" stroke={line ?? L.ink} strokeWidth={Math.max(1.5, size * 0.07)} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} />
         </svg>
       )}
-      <div style={{ position: 'absolute', left: x, top: y - h / 2, width: w, height: h, borderRadius: h * 0.18, background: color, transform: `scale(${mix(pop, 0.6, 1)})`, transformOrigin: 'left center', opacity: clamp(pop * 2), boxShadow: '0 1px 1px rgba(0,0,0,0.06), 0 4px 10px rgba(0,0,0,0.08)', overflow: 'hidden', display: 'flex', alignItems: 'center', paddingLeft: pad, boxSizing: 'border-box', whiteSpace: 'pre', color: ink ?? L.ink, ...style }}>
+      <div style={{ position: 'absolute', left: x, top: y - h / 2, width: w, height: h, borderRadius: h * 0.18, background: color, transform: `scale(${mix(pop, 0.6, 1)})`, transformOrigin: 'left center', opacity: clamp(pop * 2), boxShadow: '0 1px 1px rgba(20,26,51,0.06), 0 4px 10px rgba(20,26,51,0.08)', overflow: 'hidden', display: 'flex', alignItems: 'center', paddingLeft: pad, boxSizing: 'border-box', whiteSpace: 'pre', color: ink ?? L.ink, ...style }}>
         {text.slice(0, n)}
       </div>
     </>

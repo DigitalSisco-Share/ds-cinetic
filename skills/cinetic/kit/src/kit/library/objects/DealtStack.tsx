@@ -46,7 +46,7 @@ export const DealtStack: React.FC<{
   seed?: number;
   x?: number;
   y?: number;
-}> = ({ pics, at = 0, deals = [8, 12, 16, 19, 23], before = '', after = '', ink = '#141519', size, card = { w: 0.23, h: 0.45 }, ground = '#FFFFFF', seed = 5, x, y }) => {
+}> = ({ pics, at = 0, deals = [8, 12, 16, 19, 23], before = '', after = '', ink = '#1A244A', size, card = { w: 0.23, h: 0.45 }, ground = '#FFFFFF', seed = 5, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

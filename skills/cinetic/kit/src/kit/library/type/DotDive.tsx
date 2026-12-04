@@ -29,7 +29,7 @@ export const DotDive: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ char, at = 0, dur = 34, size = 420, cell = 18, color = '#F2F2EE', dim = '#8D8D89', x, y, font = fonts.geist, weight = 500, seed = 13 }) => {
+}> = ({ char, at = 0, dur = 34, size = 420, cell = 18, color = '#F7F1E7', dim = '#8C8C91', x, y, font = fonts.geist, weight = 500, seed = 13 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const R = useRaster(char, { font, size, weight, cell, threshold: 0.4 });

@@ -220,7 +220,7 @@ export const Field: React.FC<{
  * 3 a raised card (UI themes), 4-5 a hero object or a floating device, 6-8 a large device or a modal. Pass the ground
  * the object sits on; a dark ground gets denser layers (its shadow has less room to darken).
  */
-export const softShadow = (level = 3, ground = '#F2F2F0') => {
+export const softShadow = (level = 3, ground = '#F7F1E7') => {
   const [L, A, B] = labOf(ground);
   const dark = L < 0.6;
   // the shadow colour: the ground's hue, much darker, a little less chroma
@@ -521,7 +521,7 @@ export const CornerMarks: React.FC<{
   x?: number;
   y?: number;
   style?: React.CSSProperties;
-}> = ({ w, h, inset = 0, size, color = '#0E1116', shape = 'dot', appear, x = 0, y = 0, style }) => {
+}> = ({ w, h, inset = 0, size, color = '#182347', shape = 'dot', appear, x = 0, y = 0, style }) => {
   const frame = useCurrentFrame();
   const s = size ?? (shape === 'dot' ? 9 : 22);
   const t = shape === 'dot' ? s : Math.max(1.5, s * 0.09);
@@ -789,7 +789,7 @@ export const GlassPanel: React.FC<{ w?: number; h?: number; radius?: number; tin
       borderRadius: radius,
       overflow: 'hidden',
       background: `linear-gradient(160deg, ${tint}${Math.round(0x29 * lit).toString(16).padStart(2, '0')}, ${tint}0A)`,
-      boxShadow: `inset 0 1px 0 rgba(255,255,255,${0.45 * lit}), inset 0 0 0 1px rgba(255,255,255,${0.14 * lit}), ${softShadow(4, '#0B0C0F')}`,
+      boxShadow: `inset 0 1px 0 rgba(255,255,255,${0.45 * lit}), inset 0 0 0 1px rgba(255,255,255,${0.14 * lit}), ${softShadow(4, '#172143')}`,
       ...style,
     }}
   >
@@ -824,7 +824,7 @@ export const Stroke: React.FC<{ d: string; start: number; dur?: number; color?: 
   d,
   start,
   dur = 18,
-  color = '#2447F0',
+  color = '#6F7BD9',
   width = 4,
   w = 1920,
   h = 1080,

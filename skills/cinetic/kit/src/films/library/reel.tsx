@@ -28,9 +28,9 @@ export const Reel: React.FC<{ film: string; segments: Segment[]; background: str
       ))
     ) : (
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ padding: '36px 56px', borderRadius: 28, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.08)', fontFamily: fonts.inter, color: '#141519', textAlign: 'center' }}>
+        <div style={{ padding: '36px 56px', borderRadius: 28, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(20,26,51,0.06), 0 12px 40px rgba(20,26,51,0.08)', fontFamily: fonts.inter, color: '#1A244A', textAlign: 'center' }}>
           <div style={{ fontSize: 44, fontWeight: 600, letterSpacing: '-0.02em' }}>{film}</div>
-          <div style={{ fontSize: 30, marginTop: 10, color: '#5D6470' }}>empty: no pieces yet</div>
+          <div style={{ fontSize: 30, marginTop: 10, color: '#5E6373' }}>empty: no pieces yet</div>
         </div>
       </AbsoluteFill>
     )}

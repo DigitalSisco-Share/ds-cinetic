@@ -51,7 +51,7 @@ export const LockupType: React.FC<{
   recentre?: 'once' | 'letter';
   /** Frames of the one glide (default 12; 10 with `per={0}`). */
   glide?: number;
-}> = ({ name, mark, markW, at = 0, hold = 18, build = 12, per = 1.4, times, size, color = '#16233A', style, gap = 0.32, x, y, recentre = 'once', glide: glideIn }) => {
+}> = ({ name, mark, markW, at = 0, hold = 18, build = 12, per = 1.4, times, size, color = '#23305E', style, gap = 0.32, x, y, recentre = 'once', glide: glideIn }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const ts = size ?? Math.min(W, H) * 0.07;

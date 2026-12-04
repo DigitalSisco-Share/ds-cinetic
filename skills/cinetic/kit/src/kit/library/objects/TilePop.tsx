@@ -32,7 +32,7 @@ export const TilePop: React.FC<{
   seed?: number;
   /** Rise of the ribbon in degrees. */
   rise?: number;
-}> = ({ pics, at = 0, count = 24, every = 1, dark = '#1D5FA0', light = '#F2E6BE', dur = 48, radius = 0, dots = ['#4D8DF0', '#F2A55A', '#9DB4C8'], seed = 3, rise = 15 }) => {
+}> = ({ pics, at = 0, count = 24, every = 1, dark = '#6F7BD9', light = '#F99797', dur = 48, radius = 0, dots = ['#6F7BD9', '#F99797', '#6F7BD9'], seed = 3, rise = 15 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const id = useUid('tilepop');

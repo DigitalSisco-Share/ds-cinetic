@@ -116,15 +116,15 @@ const FileDropInner: React.FC<{
         <span style={{ padding: `${s * 0.12}px ${s * 0.5}px`, borderRadius: s * 0.3, background: mixColor(L.ground, '#000000', 0.05) }}>Output</span>
       </div>
       {/* the file */}
-      <div style={{ position: 'absolute', left: fx, top: fy, width: fw, height: fh, transformOrigin: `${fw * 0.2}px 0px`, transform: `rotate(${tilt}deg) scale(${fsc})`, filter: 'drop-shadow(0 3px 5px rgba(0,0,0,0.14))', zIndex: 150 }}>
+      <div style={{ position: 'absolute', left: fx, top: fy, width: fw, height: fh, transformOrigin: `${fw * 0.2}px 0px`, transform: `rotate(${tilt}deg) scale(${fsc})`, filter: 'drop-shadow(0 3px 5px rgba(20,26,51,0.14))', zIndex: 150 }}>
         <svg width={fw} height={fh} viewBox="0 0 39 50">
-          <path d="M3 1 H27 L38 12 V47 a2 2 0 0 1 -2 2 H3 a2 2 0 0 1 -2 -2 V3 a2 2 0 0 1 2 -2 Z" fill="#FFFFFF" stroke="#C9C6C0" strokeWidth={1.2} />
-          <path d="M27 1 V12 H38" fill="#EEEBE6" stroke="#C9C6C0" strokeWidth={1.2} />
-          <rect x={1} y={30} width={37} height={12} fill="#D2463C" />
+          <path d="M3 1 H27 L38 12 V47 a2 2 0 0 1 -2 2 H3 a2 2 0 0 1 -2 -2 V3 a2 2 0 0 1 2 -2 Z" fill="#FFFFFF" stroke="#CCC6BC" strokeWidth={1.2} />
+          <path d="M27 1 V12 H38" fill="#F1EBE1" stroke="#CCC6BC" strokeWidth={1.2} />
+          <rect x={1} y={30} width={37} height={12} fill="#E46F6F" />
           <text x={19.5} y={39.4} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={700} fontSize={8.5} fill="#FFFFFF">
             PDF
           </text>
-          <path d="M8 12 H22 M8 17 H30 M8 22 H26" stroke="#D9D6D0" strokeWidth={2} strokeLinecap="round" />
+          <path d="M8 12 H22 M8 17 H30 M8 22 H26" stroke="#DCD6CC" strokeWidth={2} strokeLinecap="round" />
         </svg>
       </div>
       <Pointer keys={keys} size={s * 3} ring={false} at={start} exitAt={start + dropAt + 30} />

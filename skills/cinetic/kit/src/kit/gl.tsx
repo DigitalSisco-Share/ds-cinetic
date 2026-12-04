@@ -80,9 +80,9 @@ export function GLView<W, S>({
  * A dark studio of hard strip lights for metal and glass (one strip in the accent's colour). Kept for existing films:
  * it gives hard stripes on black. New 3D starts from `softStudio`.
  */
-export const studioEnvironment = (r: THREE.WebGLRenderer, accent = '#FF5B2E') => {
+export const studioEnvironment = (r: THREE.WebGLRenderer, accent = '#E46F6F') => {
   const s = new THREE.Scene();
-  s.background = new THREE.Color('#050506');
+  s.background = new THREE.Color('#141D3E');
   const strip = (w: number, h: number, color: THREE.Color, pos: [number, number, number]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
     m.position.set(...pos);

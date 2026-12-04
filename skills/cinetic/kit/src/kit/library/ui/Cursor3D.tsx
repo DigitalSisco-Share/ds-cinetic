@@ -30,7 +30,7 @@ export const Cursor3D: React.FC<{
   at?: number;
   exitAt?: number;
   ground?: string;
-}> = ({ keys, clicks = [], size: sizeIn, color = '#9AA2F5', side, at: atIn, exitAt, ground = '#3A3F8F' }) => {
+}> = ({ keys, clicks = [], size: sizeIn, color = '#6F7BD9', side, at: atIn, exitAt, ground = '#23305E' }) => {
   const { width: W, height: H } = useVideoConfig();
   const frame = useUiFrame();
   const id = useUid('c3d');
@@ -38,7 +38,7 @@ export const Cursor3D: React.FC<{
   if (frame < start) return null;
   if (exitAt !== undefined && frame > exitAt + 12) return null;
   const size = sizeIn ?? Math.min(W, H) * 0.055;
-  const wall = side ?? mixColor(color, '#1E2280', 0.45);
+  const wall = side ?? mixColor(color, '#23305E', 0.45);
   const k = pointerAt(frame, keys);
   const v = Math.hypot(k.vx, k.vy);
   const rest = clamp(1 - v / 4);

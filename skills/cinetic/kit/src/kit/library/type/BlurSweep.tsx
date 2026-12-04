@@ -28,7 +28,7 @@ export const BlurSweep: React.FC<{
   font?: string;
   weight?: number;
   style?: React.CSSProperties;
-}> = ({ text, at = 0, speed = 0.8, soft = 7, blur = 14, size = 96, color = '#141414', x, y, font = fonts.inter, weight = 500, style }) => {
+}> = ({ text, at = 0, speed = 0.8, soft = 7, blur = 14, size = 96, color = '#192449', x, y, font = fonts.inter, weight = 500, style }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const front = (frame - at) * speed;

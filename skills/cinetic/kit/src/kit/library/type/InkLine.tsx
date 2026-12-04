@@ -15,10 +15,10 @@ import { clamp } from '../../motion';
 import { mixColor, useTextLayout, type TextLayout } from '../../type';
 
 /** Warm light as printed: cream, gold, orange, rose, plum, then the ink (the dark end sweeps in from the right). */
-export const HEAT_PATH = ['#FCF0CF', '#F3C474', '#E08A52', '#B9605B', '#7C3B4E', '#3A1B27'];
+export const HEAT_PATH = ['#F99797', '#F99797', '#E46F6F', '#E46F6F', '#B42318', '#B42318'];
 /** A pastel hue path walked one step a frame: sand, cyan, sky, blue, deep blue (ink on the next frame). Any path may be
  * passed as `tint`; keep invented paths clear of violet and green. */
-export const HUE_PATH = ['#EDD8B3', '#E2CA9C', '#B3DCD6', '#9FD6E6', '#9CC4EE', '#7FA6E6', '#5D84D8', '#3E60B2', '#22366A'];
+export const HUE_PATH = ['#F99797', '#F99797', '#A8D0E6', '#A8D0E6', '#9AA6F3', '#6F7BD9', '#6F7BD9', '#6F7BD9', '#23305E'];
 
 export type InkLineMotion = { lead: number; tau: number; anticipate: number; space: 'open' | 'close' | 'still'; maxWidth: number };
 
@@ -136,9 +136,9 @@ export const InkLine: React.FC<{
   gap = 9,
   times,
   size = 110,
-  color = '#141414',
+  color = '#192449',
   accents = {},
-  tint = '#C4C4C4',
+  tint = '#C9C3BA',
   settle = 4,
   inkOn = 'age',
   enter = 'cut',

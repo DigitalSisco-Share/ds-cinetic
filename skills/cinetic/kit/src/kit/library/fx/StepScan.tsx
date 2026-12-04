@@ -29,7 +29,7 @@ export const StepScan: React.FC<{
   axis?: 'row' | 'col';
   radius?: number;
   style?: React.CSSProperties;
-}> = ({ at, until, cols = 4, rows = 4, cell, gap = 0.75, color = '#E8492B', holds = [6, 4, 1, 4, 1], axis = 'row', radius = 0.08, style }) => {
+}> = ({ at, until, cols = 4, rows = 4, cell, gap = 0.75, color = '#E46F6F', holds = [6, 4, 1, 4, 1], axis = 'row', radius = 0.08, style }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const c = cell ?? Math.round(Math.min(W, H) * 0.045);

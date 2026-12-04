@@ -373,7 +373,7 @@ export const Typing: React.FC<{
   placeholderColor?: string;
   /** @deprecated The rest landing at once reads as a jump: type at a believable speed, or show a prefix as typed. */
   burst?: number | string;
-}> = ({ text, start = 0, cps = 17, caret = true, caretColor = 'currentColor', style, placeholder, placeholderColor = 'rgba(128,128,128,.6)', burst }) => {
+}> = ({ text, start = 0, cps = 17, caret = true, caretColor = 'currentColor', style, placeholder, placeholderColor = 'rgba(125,128,136,.6)', burst }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { shown, done, doneAt } = useTyped(text, start, cps, 3, burst);
@@ -513,7 +513,7 @@ export const Marker: React.FC<{
   inset?: string;
   radius?: number;
   textColor?: string;
-}> = ({ children, start = 0, dur = 14, color = '#FFE45C', inset = '0.06em -0.12em', radius = 6, textColor }) => {
+}> = ({ children, start = 0, dur = 14, color = '#F99797', inset = '0.06em -0.12em', radius = 6, textColor }) => {
   const frame = useCurrentFrame();
   const p = at(frame, start, dur, ease.inOut);
   return (

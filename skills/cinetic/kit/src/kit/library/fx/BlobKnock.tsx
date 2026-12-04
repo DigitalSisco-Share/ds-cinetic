@@ -31,7 +31,7 @@ export const BlobKnock: React.FC<{
   x?: number;
   y?: number;
   style?: React.CSSProperties;
-}> = ({ text, at, dur = 10, from = 0.82, to = 0.52, color = '#2F4FE0', ink, knock = '#FFFFFF', size, x, y, style }) => {
+}> = ({ text, at, dur = 10, from = 0.82, to = 0.52, color = '#6F7BD9', ink, knock = '#FFFFFF', size, x, y, style }) => {
   const frame = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const cx = x ?? W / 2;

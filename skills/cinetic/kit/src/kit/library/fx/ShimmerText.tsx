@@ -30,7 +30,7 @@ export const ShimmerText: React.FC<{
   until?: number;
   swaps?: Array<{ at: number; text: string }>;
   style?: React.CSSProperties;
-}> = ({ text, at, period = 30, pass = 18, band = 0.35, color = '#8C86E8', light = '#FFFFFF', size = 40, weight = 500, until, swaps = [], style }) => {
+}> = ({ text, at, period = 30, pass = 18, band = 0.35, color = '#6F7BD9', light = '#FFFFFF', size = 40, weight = 500, until, swaps = [], style }) => {
   const frame = useCurrentFrame();
   const words = [...swaps].sort((a, b) => a.at - b.at).reduce((t, s) => (frame >= s.at ? s.text : t), text);
   const since = frame - at;

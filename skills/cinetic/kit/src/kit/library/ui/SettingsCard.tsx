@@ -92,7 +92,7 @@ const SettingsCardInner: React.FC<{
       <div style={{ position: 'absolute', inset: 0, opacity: clamp(enter * 2), transform: `translateY(${mix(enter, 36, 0)}px)` }}>
         <div style={{ ...surfaceStyle(L, 5, s * 1.1), position: 'absolute', left, top, width: w, height: H, fontFamily: L.font }}>
           <div style={{ position: 'absolute', left: padX, right: padX, top: 0, height: headH, display: 'flex', alignItems: 'center', gap: s * 0.7, borderBottom: `1px solid ${L.line}` }}>
-            <MarkSlot mark={mark} icon="HardDrive" colors={['#5B86FF', '#2350E6']} size={s * 2} />
+            <MarkSlot mark={mark} icon="HardDrive" colors={['#6F7BD9', '#6F7BD9']} size={s * 2} />
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: s * 1.1, fontWeight: 650, color: L.ink, letterSpacing: '-0.015em', whiteSpace: 'nowrap' }}>{title}</div>
               <div style={{ fontSize: s * 0.8, color: L.muted, marginTop: s * 0.1, whiteSpace: 'nowrap' }}>{sub}</div>
@@ -120,7 +120,7 @@ const SettingsCardInner: React.FC<{
               const pos = mix(p, c.active, c.to ?? c.active);
               ctrl = (
                 <div style={{ position: 'relative', width: segW * c.options.length, height: s * 1.9, borderRadius: s * 0.55, background: L.fill, padding: s * 0.18, boxSizing: 'border-box' }}>
-                  <div style={{ position: 'absolute', left: s * 0.18 + pos * segW, top: s * 0.18, width: segW - s * 0.36, height: s * 1.9 - s * 0.36, borderRadius: s * 0.42, background: L.dark ? '#3A3C43' : '#FFFFFF', boxShadow: '0 1px 2px rgba(0,0,0,0.1), 0 3px 8px rgba(0,0,0,0.06)' }} />
+                  <div style={{ position: 'absolute', left: s * 0.18 + pos * segW, top: s * 0.18, width: segW - s * 0.36, height: s * 1.9 - s * 0.36, borderRadius: s * 0.42, background: L.dark ? '#333B55' : '#FFFFFF', boxShadow: '0 1px 2px rgba(20,26,51,0.1), 0 3px 8px rgba(20,26,51,0.06)' }} />
                   {c.options.map((o, k) => (
                     <div key={o} style={{ position: 'absolute', left: k * segW, width: segW, top: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: s * 0.8, fontWeight: 600, color: mixColor(L.muted, L.ink, clamp(1 - Math.abs(pos - k))), whiteSpace: 'nowrap' }}>
                       {o}

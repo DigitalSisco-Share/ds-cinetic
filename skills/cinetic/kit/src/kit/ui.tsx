@@ -28,32 +28,32 @@ export type Theme = {
 
 export const lightUI: Theme = {
   surface: '#FFFFFF',
-  ink: '#0E1116',
-  muted: '#6B7280',
-  line: 'rgba(15,23,42,0.08)',
-  fill: '#F3F4F6',
+  ink: '#182347',
+  muted: '#6E717E',
+  line: 'rgba(35,48,94,0.08)',
+  fill: '#F9F3E9',
   // the ink until the film sets its brand's accent: a generic blue is the default of every template
-  accent: '#0E1116',
+  accent: '#182347',
   accentInk: '#FFFFFF',
   radius: 22,
   font: 'Inter Variable, Inter, system-ui, sans-serif',
   mono: 'Geist Mono Variable, ui-monospace, monospace',
   // layered, tinted, one light from above (softShadow); for another ground: `shadow: softShadow(3, GROUND)`
-  shadow: `inset 0 1px 0 rgba(255,255,255,.9), ${softShadow(3, '#F2F3F5')}`,
+  shadow: `inset 0 1px 0 rgba(255,255,255,.9), ${softShadow(3, '#F8F2E8')}`,
 };
 
 export const darkUI: Theme = {
-  surface: '#15171C',
-  ink: '#F4F5F7',
-  muted: '#9097A3',
+  surface: '#1A254B',
+  ink: '#FAF4EA',
+  muted: '#979698',
   line: 'rgba(255,255,255,0.08)',
-  fill: '#20232A',
-  accent: '#F4F5F7',
-  accentInk: '#0E1116',
+  fill: '#1E2953',
+  accent: '#FAF4EA',
+  accentInk: '#182347',
   radius: 22,
   font: 'Inter Variable, Inter, system-ui, sans-serif',
   mono: 'Geist Mono Variable, ui-monospace, monospace',
-  shadow: `inset 0 1px 0 rgba(255,255,255,.10), 0 0 0 1px rgba(255,255,255,.06), ${softShadow(3, '#0B0C0F')}`,
+  shadow: `inset 0 1px 0 rgba(255,255,255,.10), 0 0 0 1px rgba(255,255,255,.06), ${softShadow(3, '#172143')}`,
 };
 
 /**
@@ -121,7 +121,7 @@ export const Window: React.FC<{ t: Theme; w: number; h: number; title?: string; 
 }) => (
   <div style={{ width: w, height: h, borderRadius: t.radius, background: t.surface, boxShadow: t.shadow, overflow: 'hidden', border: `1px solid ${t.line}`, fontFamily: t.font, color: t.ink, ...style }}>
     <div style={{ height: bar, display: 'flex', alignItems: 'center', gap: 9, padding: '0 20px', borderBottom: `1px solid ${t.line}` }}>
-      {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
+      {['#E46F6F', '#F99797', '#8FD3A0'].map((c) => (
         <div key={c} style={{ width: 13, height: 13, borderRadius: 7, background: c }} />
       ))}
       {title && (
@@ -175,7 +175,7 @@ export const Bubble: React.FC<{ t: Theme; from?: 'me' | 'them'; start: number; c
 };
 
 /** Three dots that bounce while the other side is "thinking". */
-export const Thinking: React.FC<{ color?: string; size?: number }> = ({ color = '#9CA3AF', size = 12 }) => {
+export const Thinking: React.FC<{ color?: string; size?: number }> = ({ color = '#A4A2A0', size = 12 }) => {
   const frame = useCurrentFrame();
   return (
     <div style={{ display: 'flex', gap: size * 0.6, alignItems: 'center', height: size * 2 }}>
@@ -297,7 +297,7 @@ export const Cursor: React.FC<{
   size = 46,
   start = 0,
   exitAt,
-  color = '#0B0B0C',
+  color = '#172043',
   outline = '#FFFFFF',
 }) => {
   const frame = useCurrentFrame();
@@ -316,7 +316,7 @@ export const Cursor: React.FC<{
   const appear = at(frame, start, 8, ease.out);
   const gone = exitAt !== undefined ? at(frame, exitAt, 12, ease.in) : 0;
   return (
-    <div style={{ position: 'absolute', left: x + gone * 700, top: y + gone * 500, transform: `rotate(${-tilt}deg) scale(${mix(appear, 0.6, 1) * (1 - press * 0.16)})`, transformOrigin: '4px 4px', opacity: appear, filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.28))', zIndex: 100 }}>
+    <div style={{ position: 'absolute', left: x + gone * 700, top: y + gone * 500, transform: `rotate(${-tilt}deg) scale(${mix(appear, 0.6, 1) * (1 - press * 0.16)})`, transformOrigin: '4px 4px', opacity: appear, filter: 'drop-shadow(0 6px 10px rgba(20,26,51,.28))', zIndex: 100 }}>
       <svg width={size} height={size * 1.2} viewBox="0 0 20 24">
         <path d="M2 1.5 L2 19.5 L6.6 15.4 L9.6 22.3 L12.9 20.9 L9.9 14.1 L16.3 14.1 Z" fill={color} stroke={outline} strokeWidth={1.6} strokeLinejoin="round" />
       </svg>
@@ -447,19 +447,19 @@ export const Terminal: React.FC<{
   const frame = useCurrentFrame();
   const body = (children: React.ReactNode) =>
     chrome ? (
-      <Window t={{ ...t, surface: '#0C0D10', ink: '#E8EAEE', line: 'rgba(255,255,255,.08)' }} w={w} h={h} title={title}>
+      <Window t={{ ...t, surface: '#172144', ink: '#EFE9DF', line: 'rgba(255,255,255,.08)' }} w={w} h={h} title={title}>
         {children}
       </Window>
     ) : (
-      <div style={{ width: w, height: h, background: '#0C0D10', borderRadius: t.radius, overflow: 'hidden' }}>{children}</div>
+      <div style={{ width: w, height: h, background: '#172144', borderRadius: t.radius, overflow: 'hidden' }}>{children}</div>
     );
   return body(
     <>
-      <div style={{ padding: 28, fontFamily: t.mono, fontSize: size, lineHeight: 1.6, color: '#E8EAEE' }}>
+      <div style={{ padding: 28, fontFamily: t.mono, fontSize: size, lineHeight: 1.6, color: '#EFE9DF' }}>
         {lines.map((l, i) => {
           if (frame < l.f) return null;
           if (l.kind === 'cmd') return <TermCmd key={i} text={l.text} start={l.f} cps={l.cps ?? 22} accent={t.accent} />;
-          const color = l.kind === 'ok' ? t.accent : l.kind === 'dim' ? '#7C8391' : '#C9CDD5';
+          const color = l.kind === 'ok' ? t.accent : l.kind === 'dim' ? '#80828A' : '#D2CCC3';
           const p = at(frame, l.f, 6, ease.out);
           return (
             <div key={i} style={{ color, opacity: p, transform: `translateY(${mix(p, 6, 0)}px)`, whiteSpace: 'pre' }}>
@@ -478,7 +478,7 @@ const TermCmd: React.FC<{ text: string; start: number; cps: number; accent: stri
     <div style={{ whiteSpace: 'pre' }}>
       <span style={{ color: accent }}>❯ </span>
       {shown}
-      {!done && <span style={{ background: '#E8EAEE', color: '#0C0D10' }}> </span>}
+      {!done && <span style={{ background: '#EFE9DF', color: '#172144' }}> </span>}
     </div>
   );
 };
@@ -578,7 +578,7 @@ export const ChatStack: React.FC<{
  * Focus: isolate one element. Returns a style for the chosen element (lifts, rings, stays sharp) and one for the rest
  * (blur, dim, shrink a little). `p` from at(frame, T.focus, 10).
  */
-export const focusStyles = (p: number, accent = '#2F6BFF') => ({
+export const focusStyles = (p: number, accent = '#6F7BD9') => ({
   chosen: {
     transform: `scale(${mix(p, 1, 1.03)})`,
     boxShadow: `0 0 0 ${mix(p, 0, 3)}px ${accent}, 0 0 ${mix(p, 0, 40)}px ${mix(p, 0, 6)}px ${accent}33`,
@@ -652,8 +652,8 @@ export const Spinner: React.FC<{ start: number; /** Omit to keep it working. */ 
   start,
   doneAt = Number.POSITIVE_INFINITY,
   size = 34,
-  color = '#9CA3AF',
-  done = '#111111',
+  color = '#A4A2A0',
+  done = '#182347',
   stroke = 3,
 }) => {
   const frame = useCurrentFrame();
@@ -779,7 +779,7 @@ export const PartnerSurface: React.FC<{
                 opacity: clamp(p * 2.5),
               }}
             >
-              {kind === 'chat' && <Avatar name={it.who ?? '?'} color={it.color ?? '#8A8F98'} size={size * 1.55} />}
+              {kind === 'chat' && <Avatar name={it.who ?? '?'} color={it.color ?? '#8E8E92'} size={size * 1.55} />}
               {kind === 'tracker' &&
                 (it.done !== undefined && frame >= it.done ? (
                   <Spinner start={it.done - 1} doneAt={it.done} size={size * 0.85} done={it.color ?? t.accent} />
@@ -900,7 +900,7 @@ export const Relay: React.FC<{
  */
 export const Phone: React.FC<{ w?: number; frame?: string; screen?: string; children?: React.ReactNode; style?: React.CSSProperties; ground?: string }> = ({
   w = 520,
-  frame = '#111214',
+  frame = '#192347',
   screen = '#000',
   children,
   style,
@@ -932,8 +932,8 @@ export const Phone: React.FC<{ w?: number; frame?: string; screen?: string; chil
 /** A laptop: the screen (w x w * 0.625, `children` at that size) in a thin dark bezel over a flat base. */
 export const Laptop: React.FC<{ w?: number; frame?: string; base?: string; screen?: string; children?: React.ReactNode; style?: React.CSSProperties; ground?: string }> = ({
   w = 1280,
-  frame = '#141518',
-  base = '#C9CBD0',
+  frame = '#1A2449',
+  base = '#D0CAC1',
   screen = '#fff',
   children,
   style,
@@ -946,8 +946,8 @@ export const Laptop: React.FC<{ w?: number; frame?: string; base?: string; scree
       <div style={{ position: 'relative', width: w + b * 2, height: sh + b * 2, borderRadius: `${w * 0.022}px ${w * 0.022}px 0 0`, background: frame, boxShadow: `inset 0 0 0 ${Math.max(1, w * 0.0015)}px rgba(255,255,255,0.12), ${softShadow(Math.min(8, Math.max(2, w / 180)), ground)}` }}>
         <div style={{ position: 'absolute', left: b, top: b, width: w, height: sh, overflow: 'hidden', background: screen, borderRadius: w * 0.004 }}>{children}</div>
       </div>
-      <div style={{ position: 'relative', left: -w * 0.06, width: (w + b * 2) * 1.12, height: w * 0.022, borderRadius: `0 0 ${w * 0.02}px ${w * 0.02}px`, background: `linear-gradient(${base}, ${base} 55%, rgba(0,0,0,0.25))`, boxShadow: softShadow(Math.min(6, Math.max(2, w / 260)), ground) }}>
-        <div style={{ position: 'absolute', left: '50%', top: 0, width: w * 0.12, height: w * 0.008, transform: 'translateX(-50%)', borderRadius: `0 0 ${w * 0.008}px ${w * 0.008}px`, background: 'rgba(0,0,0,0.18)' }} />
+      <div style={{ position: 'relative', left: -w * 0.06, width: (w + b * 2) * 1.12, height: w * 0.022, borderRadius: `0 0 ${w * 0.02}px ${w * 0.02}px`, background: `linear-gradient(${base}, ${base} 55%, rgba(20,26,51,0.25))`, boxShadow: softShadow(Math.min(6, Math.max(2, w / 260)), ground) }}>
+        <div style={{ position: 'absolute', left: '50%', top: 0, width: w * 0.12, height: w * 0.008, transform: 'translateX(-50%)', borderRadius: `0 0 ${w * 0.008}px ${w * 0.008}px`, background: 'rgba(20,26,51,0.18)' }} />
       </div>
     </div>
   );

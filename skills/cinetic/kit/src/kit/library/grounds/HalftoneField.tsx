@@ -1,7 +1,7 @@
 // HalftoneField (ground, idle / emphasis): a light field of round halftone dots whose colours run across the frame
 // from one ink to the next, broken by clusters of black dots; on each swap (a cut) the dots take the next palette and
 // the clusters change shape.
-// Numbers: ground #E6E6E6, pitch 2.5 % of the short side (27 px at 1080), dots 0.55-0.92 of the pitch by tone, black
+// Numbers: ground #EBE5DC, pitch 2.5 % of the short side (27 px at 1080), dots 0.55-0.92 of the pitch by tone, black
 // clusters on 15-40 % of the field; each palette holds 12 f or more; on a swap the clusters change on the frame and the ink
 // eases to the next one over `blend` frames (6), so the field never strobes and never jumps in brightness.
 // Caution: one flat ink a palette by default, the inks of one lightness; the type sits on a plain backing box, never on
@@ -29,7 +29,7 @@ export const HalftoneField: React.FC<{
   /** Frames the ink eases over on a swap (0: a cut). */
   blend?: number;
   seed?: number;
-}> = ({ ground = '#E6E6E6', palettes = [['#E8684A'], ['#E9823A'], ['#DC5A6E'], ['#D2553A']], swaps = [], cluster = '#141414', coverage = 0.25, pitch = 0.025, blend = 6, seed = 4 }) => {
+}> = ({ ground = '#EBE5DC', palettes = [['#E46F6F'], ['#E46F6F'], ['#E46F6F'], ['#E46F6F']], swaps = [], cluster = '#192449', coverage = 0.25, pitch = 0.025, blend = 6, seed = 4 }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   const k = swaps.filter((s) => f >= s).length;

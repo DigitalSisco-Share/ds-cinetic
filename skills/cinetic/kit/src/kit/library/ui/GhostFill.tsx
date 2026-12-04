@@ -99,7 +99,7 @@ const GhostFillInner: React.FC<{
             {ghostTile}
             <div style={{ position: 'absolute', inset: 0, transform: `scale(${mix(q, 0.94, 1)})`, opacity: clamp(q * 2.5) }}>
               {it.mark ? (
-                <div style={{ width: s, height: s, borderRadius: s * 0.28, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{it.mark}</div>
+                <div style={{ width: s, height: s, borderRadius: s * 0.28, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(20,26,51,0.08), 0 4px 10px rgba(20,26,51,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{it.mark}</div>
               ) : (
                 <Glyph icon={it.icon} letter={it.letter} colors={it.colors} size={s} />
               )}
@@ -120,7 +120,7 @@ const GhostFillInner: React.FC<{
         const right = it.c >= 0;
         return (
           <div key={n} style={{ position: 'absolute', top: cy - s * 0.32, left: right ? cx + s * 0.62 : undefined, right: right ? undefined : W - (cx - s * 0.62), transform: `scale(${mix(q, 0.8, 1)})`, transformOrigin: right ? 'left center' : 'right center', opacity: clamp(q * 2), zIndex: 5 }}>
-            <Pill L={L} label={lb.text} size={s * 0.36} style={{ background: L.surface, color: L.ink, boxShadow: '0 1px 2px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.07)', fontWeight: 560 }} />
+            <Pill L={L} label={lb.text} size={s * 0.36} style={{ background: L.surface, color: L.ink, boxShadow: '0 1px 2px rgba(20,26,51,0.06), 0 6px 16px rgba(20,26,51,0.07)', fontWeight: 560 }} />
           </div>
         );
       })}

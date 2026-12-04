@@ -44,7 +44,7 @@ export const GlyphSheen: React.FC<{
    * a light ground), where a band brightening to white would cut the letter in two and read as a broken glyph.
    */
   strength?: number;
-}> = ({ text, at, dur = 26, fill = '#2E3550', light = '#FFFFFF', band = 0.22, echo = 0.4, size = 300, style, strength }) => {
+}> = ({ text, at, dur = 26, fill = '#23305E', light = '#FFFFFF', band = 0.22, echo = 0.4, size = 300, style, strength }) => {
   const frame = useCurrentFrame();
   const t = t01(frame, at, dur);
   const on = frame >= at && frame < at + dur;

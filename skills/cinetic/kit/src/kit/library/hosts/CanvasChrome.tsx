@@ -33,7 +33,7 @@ export const CanvasChrome: React.FC<{
   w?: number;
   h?: number;
 }> = ({ mark, product, path = [], file, people = [], action, tools = ['MousePointer2', 'Frame', 'Square', 'PenTool', 'Type', 'MessageCircle'], activeTool = 0, toolbar = 'left', zoom = 1, colours, size = 25, w = 1920, h = 1080 }) => {
-  const C: CanvasColours = { ground: '#F4F5F7', surface: '#FFFFFF', ink: '#15171C', muted: '#5D6470', line: 'rgba(21,23,28,0.10)', accent: '#0D99FF', accentPale: '#E5F4FF', font: HOST_FONT, ...colours };
+  const C: CanvasColours = { ground: '#FAF4EA', surface: '#FFFFFF', ink: '#1A254B', muted: '#5E6373', line: 'rgba(26,37,75,0.10)', accent: '#6F7BD9', accentPale: '#F7F1E7', font: HOST_FONT, ...colours };
   const k = size / 25;
   const pill: React.CSSProperties = { position: 'absolute', display: 'flex', alignItems: 'center', gap: 14 * k, height: 64 * k, padding: `0 ${22 * k}px`, borderRadius: 20 * k, background: C.surface, border: `1.5px solid ${C.line}`, boxShadow: softShadow(2, C.ground), fontFamily: C.font, fontSize: size, color: C.ink, boxSizing: 'border-box', whiteSpace: 'nowrap' };
   const toolBtn = (n: string, i: number) => (

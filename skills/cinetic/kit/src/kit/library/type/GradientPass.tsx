@@ -12,7 +12,7 @@ import { clamp } from '../../motion';
 import { useTextLayout } from '../../type';
 
 /** The default passing colours, first to last: a saturated heat from amber to brick (never pastel, never a pink-blue wash). */
-export const PASS_STOPS = ['#FFB45C', '#FF8A3D', '#F2552C', '#B8341C'];
+export const PASS_STOPS = ['#F99797', '#F99797', '#E46F6F', '#E46F6F'];
 
 /**
  * GradientPass: from `at` a soft front reveals the line left to right (`speed` letters a frame), the letters behind it
@@ -43,7 +43,7 @@ export const GradientPass: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, speed = 1.4, inkAfter = 18, inkSpeed = 0.8, stops = PASS_STOPS, soft = 3, slide = 0.4, size = 96, color = '#141414', from, leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
+}> = ({ text, at = 0, speed = 1.4, inkAfter = 18, inkSpeed = 0.8, stops = PASS_STOPS, soft = 3, slide = 0.4, size = 96, color = '#192449', from, leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1.2 } as const;

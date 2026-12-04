@@ -11,9 +11,9 @@ import type { Design } from './_shared';
 export const Frost: Design = {
   name: 'Frost',
   look: 'glass panels over photographs',
-  palette: { ground: '#1B2530', surface: 'rgba(255,255,255,0.16)', ink: '#FFFFFF', muted: 'rgba(255,255,255,0.74)', accent: '#0E0E10', accentInk: '#FFFFFF', line: 'rgba(255,255,255,0.3)' },
+  palette: { ground: '#1E2A53', surface: 'rgba(255,255,255,0.16)', ink: '#FFFFFF', muted: 'rgba(255,255,255,0.74)', accent: '#182245', accentInk: '#FFFFFF', line: 'rgba(255,255,255,0.3)' },
   accents: ['#FFFFFF'],
-  grounds: ['a photograph or aerial footage (PhotoPlate)', 'deep slate #1B2530 between pictures'],
+  grounds: ['a photograph or aerial footage (PhotoPlate)', 'deep slate #1E2A53 between pictures'],
   groundPiece: 'PhotoPlate',
   type: { sizes: { long: 0.05, mid: 0.06, short: 0.12 }, font: fonts.inter, scale: { statement: 64, heading: 30, body: 22, label: 18 }, weights: { statement: 500, heading: 500, body: 400 }, tracking: '-0.015em', display: 150, case: 'sentence' },
   radii: { small: 999, card: 30, window: 32 },

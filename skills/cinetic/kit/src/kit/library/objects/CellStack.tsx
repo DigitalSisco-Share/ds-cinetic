@@ -25,7 +25,7 @@ export const CellStack: React.FC<{
   radius?: number;
   x?: number;
   y?: number;
-}> = ({ at = 0, cols = 4, rows = 4, color = '#E4572E', plate = '#FFFFFF', ground = '#F2F2F0', cell = 0.036, radius = 0, x, y }) => {
+}> = ({ at = 0, cols = 4, rows = 4, color = '#E46F6F', plate = '#FFFFFF', ground = '#F7F1E7', cell = 0.036, radius = 0, x, y }) => {
   const f = useCurrentFrame();
   const { width: W, height: H } = useVideoConfig();
   if (f < at) return null;

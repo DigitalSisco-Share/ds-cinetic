@@ -13,8 +13,8 @@ import { clamp } from '../../motion';
 import { mixColor, useTextLayout } from '../../type';
 
 /** Warm heat (ink to amber) and a rose heat, five steps each, walked one every two frames before a swap. */
-export const HEAT_GOLD = ['#1A1305', '#4A3A0E', '#7F611C', '#BC8545', '#E3A07A'];
-export const HEAT_ROSE = ['#170A10', '#45202F', '#773452', '#B2587C', '#DA7FA6'];
+export const HEAT_GOLD = ['#192449', '#B42318', '#B42318', '#E46F6F', '#F99797'];
+export const HEAT_ROSE = ['#182245', '#B42318', '#B42318', '#E46F6F', '#E46F6F'];
 
 /**
  * HingeWord: one slot whose words flip up on their `times`; each word before the next steps back toward `grey` over its
@@ -36,7 +36,7 @@ export const HingeWord: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ words, times, heat, size = 72, color = '#0A0A0A', grey = '#8A8A8A', align = 'left', leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
+}> = ({ words, times, heat, size = 72, color = '#162042', grey = '#898A8F', align = 'left', leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.015em', lineHeight: 1.2 } as const;

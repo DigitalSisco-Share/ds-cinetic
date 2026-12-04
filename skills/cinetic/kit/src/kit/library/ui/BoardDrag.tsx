@@ -173,17 +173,17 @@ const BoardDragInner: React.FC<{
             title={title}
             mark={mark}
             icon="KanbanSquare"
-            colors={['#FF9A5C', '#EC5A2A']}
+            colors={['#F99797', '#E46F6F']}
             right={
               <div style={{ display: 'flex', alignItems: 'center', gap: s * 0.6 }}>
                 <div style={{ display: 'flex' }}>
                   {['Ada Moreno', 'Ben Ito', 'Cleo Grant'].map((n, k) => (
-                    <div key={n} style={{ marginLeft: k ? -s * 0.35 : 0, borderRadius: s, boxShadow: `0 0 0 2px ${L.dark ? '#1B1C21' : '#FBFBFC'}` }}>
-                      <Face name={n} color={['#C8692E', '#3D6BFF', '#4D5666'][k]} size={s * 1.3} />
+                    <div key={n} style={{ marginLeft: k ? -s * 0.35 : 0, borderRadius: s, boxShadow: `0 0 0 2px ${L.dark ? '#1C274E' : '#FFF8ED'}` }}>
+                      <Face name={n} color={['#E46F6F', '#6F7BD9', '#4E5569'][k]} size={s * 1.3} />
                     </div>
                   ))}
                 </div>
-                <div style={{ height: s * 1.6, padding: `0 ${s * 0.7}px`, borderRadius: s * 0.4, background: L.ink, color: L.dark ? '#111318' : '#FFFFFF', display: 'flex', alignItems: 'center', fontFamily: L.font, fontSize: s * 0.82, fontWeight: 600 }}>Share</div>
+                <div style={{ height: s * 1.6, padding: `0 ${s * 0.7}px`, borderRadius: s * 0.4, background: L.ink, color: L.dark ? '#192348' : '#FFFFFF', display: 'flex', alignItems: 'center', fontFamily: L.font, fontSize: s * 0.82, fontWeight: 600 }}>Share</div>
               </div>
             }
           >
@@ -193,7 +193,7 @@ const BoardDragInner: React.FC<{
               <div style={{ flex: 1 }} />
               <div style={{ display: 'flex', height: s * 1.7, borderRadius: s * 0.45, background: L.fill, padding: s * 0.16, boxSizing: 'border-box' }}>
                 {['Board', 'List', 'Timeline'].map((v, k) => (
-                  <div key={v} style={{ padding: `0 ${s * 0.7}px`, display: 'flex', alignItems: 'center', borderRadius: s * 0.32, fontSize: s * 0.8, fontWeight: 600, color: k === 0 ? L.ink : L.muted, background: k === 0 ? (L.dark ? '#3A3C43' : '#FFFFFF') : 'transparent', boxShadow: k === 0 ? '0 1px 2px rgba(0,0,0,0.08)' : undefined }}>
+                  <div key={v} style={{ padding: `0 ${s * 0.7}px`, display: 'flex', alignItems: 'center', borderRadius: s * 0.32, fontSize: s * 0.8, fontWeight: 600, color: k === 0 ? L.ink : L.muted, background: k === 0 ? (L.dark ? '#333B55' : '#FFFFFF') : 'transparent', boxShadow: k === 0 ? '0 1px 2px rgba(20,26,51,0.08)' : undefined }}>
                     {v}
                   </div>
                 ))}

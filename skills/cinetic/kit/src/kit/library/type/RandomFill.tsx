@@ -27,7 +27,7 @@ export const RandomFill: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, rate = 2.5, hold = 2, tint = '#7FA3F0', size = 64, color = '#F4F3F0', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 13 }) => {
+}> = ({ text, at = 0, rate = 2.5, hold = 2, tint = '#6F7BD9', size = 64, color = '#F9F2E8', leaveAt, x, y, font = fonts.inter, weight = 500, seed = 13 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.01em', lineHeight: 1.2 } as const;

@@ -40,7 +40,7 @@ const BannerPopInner: React.FC<{
   speed?: number;
   /** A colour fresh words are born in (they de-blur and settle to the ink); none: clean words that rise into place. */
   born?: string;
-}> = ({ L, n, at: start, x: xIn, y: yIn, w = 1100, size = 34, badge = '#FF453A', sheenAt = 44, leaveAt, leaveTo = 'right', speed = 1, born }) => {
+}> = ({ L, n, at: start, x: xIn, y: yIn, w = 1100, size = 34, badge = '#E46F6F', sheenAt = 44, leaveAt, leaveTo = 'right', speed = 1, born }) => {
   // the frame's centre by default, in a composition of any size
   const { width: frameW, height: frameH } = useVideoConfig();
   const x = xIn ?? frameW / 2;

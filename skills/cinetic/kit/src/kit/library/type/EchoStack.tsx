@@ -36,7 +36,7 @@ export const EchoStack: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, labels = [], labelsAt, zoomAt, size = 150, color = '#F4F4F2', ground = '#0B0B0C', leaveAt, x, y, font = fonts.inter, weight = 600 }) => {
+}> = ({ text, at = 0, labels = [], labelsAt, zoomAt, size = 150, color = '#F9F3E9', ground = '#172043', leaveAt, x, y, font = fonts.inter, weight = 600 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.035em', lineHeight: 1 } as const;

@@ -20,7 +20,7 @@ const DefaultActor: React.FC<{ color: string; shape: 'round' | 'square' | 'pill'
   const eyeW = size * 0.11;
   const eyeH = blink ? eyeW * 0.25 : eyeW * 1.55;
   return (
-    <div style={{ width: w, height: size, borderRadius: r, background: color, position: 'relative', boxShadow: `inset ${-size * 0.06}px ${-size * 0.1}px 0 rgba(0,0,0,0.13), inset ${size * 0.05}px ${size * 0.06}px 0 rgba(255,255,255,0.18)` }}>
+    <div style={{ width: w, height: size, borderRadius: r, background: color, position: 'relative', boxShadow: `inset ${-size * 0.06}px ${-size * 0.1}px 0 rgba(20,26,51,0.13), inset ${size * 0.05}px ${size * 0.06}px 0 rgba(255,255,255,0.18)` }}>
       {[-1, 1].map((s) => (
         <div key={s} style={{ position: 'absolute', left: w / 2 + s * size * 0.14 - eyeW / 2 + look * size * 0.05, top: size * 0.4 - eyeH / 2 + eyeW * 0.75, width: eyeW, height: eyeH, borderRadius: eyeW, background: '#FFFFFF' }} />
       ))}
@@ -51,7 +51,7 @@ export const DropWord: React.FC<{
   font?: string;
   weight?: number;
   seed?: number;
-}> = ({ text, at = 0, gap = 6, size = 440, color = '#0E0E0E', actors, leaveAt, leave = 'scatter', x, y, font = fonts.inter, weight = 800, seed = 4 }) => {
+}> = ({ text, at = 0, gap = 6, size = 440, color = '#172145', actors, leaveAt, leave = 'scatter', x, y, font = fonts.inter, weight = 800, seed = 4 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.045em', lineHeight: 1.04 } as const;
@@ -59,9 +59,9 @@ export const DropWord: React.FC<{
   const cx = x ?? width / 2;
   const cy = y ?? height / 2;
   const cast: Actor[] = actors ?? [
-    { color: '#2F7CF6', shape: 'round', size: size * 0.36 },
-    { color: '#F2459A', shape: 'pill', size: size * 0.3 },
-    { color: '#FF8A3D', shape: 'square', size: size * 0.27 },
+    { color: '#6F7BD9', shape: 'round', size: size * 0.36 },
+    { color: '#E46F6F', shape: 'pill', size: size * 0.3 },
+    { color: '#F99797', shape: 'square', size: size * 0.27 },
   ];
   if (!L.ready || frame < at) return null;
   const chars = Array.from(text);
@@ -188,7 +188,7 @@ export const DropWord: React.FC<{
         }
         return (
           <div key={j} style={{ position: 'absolute', left: 0, top: 0, transform: `translate(${X}px, ${Y}px) translate(-50%, -50%) scale(${pop}) rotate(${rot}deg)`, zIndex: onTop ? 3 : 1 }}>
-            {c.node ?? <DefaultActor color={c.color ?? '#2F7CF6'} shape={c.shape ?? 'round'} size={sz} blink={(t + j * 11) % 53 < 3} look={frame > landed ? Math.sign(cx - X) : 0} />}
+            {c.node ?? <DefaultActor color={c.color ?? '#6F7BD9'} shape={c.shape ?? 'round'} size={sz} blink={(t + j * 11) % 53 < 3} look={frame > landed ? Math.sign(cx - X) : 0} />}
           </div>
         );
       })}

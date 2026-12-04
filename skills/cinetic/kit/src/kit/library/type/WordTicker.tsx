@@ -32,7 +32,7 @@ export const WordTicker: React.FC<{
   y?: number;
   font?: string;
   weight?: number;
-}> = ({ text, at = 0, gap = 8, times, keep = 3, flashes = [], flash = '#FFFFFF', size = 120, color = '#F4F3F0', leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
+}> = ({ text, at = 0, gap = 8, times, keep = 3, flashes = [], flash = '#FFFFFF', size = 120, color = '#F9F2E8', leaveAt, x, y, font = fonts.inter, weight = 500 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const style = { fontFamily: font, fontWeight: weight, fontSize: size, letterSpacing: '-0.02em', lineHeight: 1.2 } as const;
