@@ -64,6 +64,11 @@ every piece with its name: render it to see them move.
 | [StickyType](#stickytype) | emphasis | 16 f | a sticky label appears as a square, stretches while its words type into it and draws a connector to what it annotates | a comment or a note pinned on a design, a page, a plan |
 | [RowCool](#rowcool) | build | 60 f | a progress log under a shimmering header: each row lands with its verb in its icon's colour, cools to the ink as the next arrives, the block nudging up | an agent working through its steps, with each step's kind visible |
 | [SkeletonSweep](#skeletonsweep) | build | 34 f | tinted skeleton bars cascade in a row a frame, then a warm band sweeps across and turns them into the real text behind it | an answer or a document being written in one go |
+| [LineDraw](#linedraw) | build, emphasis | 110 f | a chart card lands, the trend line draws itself with a dot riding its head and the area filling behind; a ring and a pill mark the point the film is about | the "it went up" beat: traffic, clicks or visibility over months |
+| [BarRace](#barrace) | build | 190 f | ranked bars change period by period, rows trading places as the values move; the subject in salmon, the rest periwinkle | share of voice or rankings changing over months, one name climbing |
+| [SerpClimb](#serpclimb) | build, emphasis | 200 f | a results page with its query typed; one result, edged in salmon and lifted, climbs past the others one rank at a time and a pill lands | a page moving up the search results for a query |
+| [AnswerCite](#answercite) | build, emphasis | 150 f | an AI answer arrives word by word with citation chips in line; each chip lights its source card and the subject's source lifts and counts its citations | the "AI cites us" beat: a brand named as a source in an AI answer |
+| [WordCaptions](#wordcaptions) | build | 180 f | spoken captions in short pages, each word landing as it is said, the word being said on a salmon plate | captions over a voiceover or a talking head |
 
 <!-- /library:pieces -->
 
@@ -535,6 +540,67 @@ outward at once, the outer ones first, turning edge-on as they go. It clears the
 - Caution: the cards must already be there; the line stays sharp; each node fills its w x h box and `radius` matches
   its corner, or the flood will not cover the card exactly.
 
+## Data, search and AI answers (DS)
+
+Added in ds-cinetic for Digital Sisco work. Demos use sample data and generic `.example` domains only.
+
+### LineDraw
+A chart card lands, its grid draws in, and the trend line draws itself left to right with a dot riding its head and the
+area filling behind it; the header figure counts with the head. At the end a ring marks the callout point and a pill
+lands beside it.
+```tsx
+<LineDraw L={lookLight(ds.periDeep, ds.cream)} at={T.chart} title="Organic clicks" sub="Monthly, last 12 months" values={[4210, 4380, 4120]} labels={['Jan', 'Feb', 'Mar']} callout={{ label: '+182% since January' }} />
+```
+- Numbers: card on springs.card; grid lines 10 f each, 3 f apart, from +6 f; the line from +16 f for `draw` f (56) on
+  ease.inOut; the ring 14 f and the pill (springs.pop) 4 f after the head lands. The pill sits above its point, or
+  beside it on the inner side when the point is close under the header.
+- Caution: 6-24 points; one callout, on the point the film is about; real figures with their period.
+
+### BarRace
+Ranked bars grow in, then period by period the values change, the bars stretch and the rows trade places while the
+period label rolls in the corner. One row (`highlight`) is salmon, the rest periwinkle; the longest bar always fills the
+track.
+```tsx
+<BarRace L={lookLight(ds.periDeep, ds.cream)} at={T.race} title="Share of AI answers" periods={['July', 'August']} suffix="%" rows={[{ label: 'Your brand', values: [8, 14], highlight: true }, ...]} />
+```
+- Numbers: bars grow 22 f from +8 f; period k starts at +30 + (k - 1) * `hold` (42) f; values move over `move` (24) f
+  on ease.soft and rows reorder 4 f behind; `barRaceFrames(periods, hold)` gives the length.
+- Caution: 4-7 rows and 3-6 periods; keep the unit in `prefix` or `suffix`.
+
+### SerpClimb
+A results page lands with its query typed in the search bar; one result, edged in salmon and lifted, climbs past the
+others one rank at a time until it reaches `to`, and a pill (`done`) says so.
+```tsx
+<SerpClimb L={lookLight(ds.periDeep, ds.cream)} at={T.serp} query="short term rental pricing tool" from={4} results={[{ title: '...', url: 'rentalguide.example', snippet: '...' }, ...]} target={{ title: '...', url: 'yourbrand.example/pricing', snippet: '...' }} />
+```
+- Numbers: query at 22 characters a second from +8 f; rows rise 10 f, 3 f apart; the climb 14 f after the last row, a
+  step every `step` (24) f, each swap 16 f on ease.inOut with the subject lifting to scale 1.025; the pill 6 f after the
+  last step. `serpClimbFrames(query, rows, steps, step)` gives the length.
+- Caution: 4-6 rows; generic or the client's own pages, never a real competitor's page; one line of snippet.
+
+### AnswerCite
+An AI answer card lands with its question and source cards; the answer arrives word by word with numbered citation
+chips in line, each chip flashing its source card; the `highlight` source stays lit, lifts, and counts its citations.
+```tsx
+<AnswerCite L={lookLight(ds.periDeep, ds.cream)} at={T.answer} question="How should I price a short term rental?" parts={['Start from local demand', { cite: 2 }, '.']} sources={[{ domain: 'yourbrand.example', title: '...' }, ...]} highlight={2} />
+```
+- Numbers: sources rise 12 f, 3 f apart, from +10 f; the answer from +24 f, a token every `every` (2) f, each word in
+  fresh ink 6 f; a chip pops on springs.pop and flashes its card 12 f; the subject lifts on its first citation and its
+  count lands 4 f later. Every token is laid out from the start, so the card never reflows. `answerCiteFrames(parts)`.
+- Caution: two or three lines of answer and 3-4 sources; never invented quotes from a real outlet.
+
+### WordCaptions
+Spoken captions in pages of a few words (from `@remotion/captions`' `createTikTokStyleCaptions`); each word lands as
+it is said and the word being said sits on a salmon plate.
+```tsx
+<WordCaptions captions={captionsFrom('Organic clicks are up', [200, 560, 860, 1050, 1300])} at={T.vo} combine={1000} />
+```
+- Numbers: a page rises 18 px over 6 f; a word lands over 4 f (ease.snap, scale 0.92 to 1); the plate fades in 3 f and
+  out 4 f. `captions` is a `Caption[]` (parse an SRT with `parseSrt`, or Whisper word timestamps); `captionsFrom` builds
+  one from a line and its word start times.
+- Caution: timings come from a transcript, never invented for a real voice; two lines a page at most; `shade` over busy
+  pictures.
+
 ## In the reel
 
 Every piece's frames in the reel (`--film library-ui`), and the one command that shows just that piece: its frames in
@@ -579,5 +645,10 @@ one still (run it in a film project; `render --film library-ui --range a-b` for 
 | StickyType | `library-ui` | 3006-3050 | `node scripts/frames.mjs library --strip StickyType` |
 | RowCool | `library-ui` | 3051-3135 | `node scripts/frames.mjs library --strip RowCool` |
 | SkeletonSweep | `library-ui` | 3136-3185 | `node scripts/frames.mjs library --strip SkeletonSweep` |
+| LineDraw | `library-ui` | 3186-3315 | `node scripts/frames.mjs library --strip LineDraw` |
+| BarRace | `library-ui` | 3316-3515 | `node scripts/frames.mjs library --strip BarRace` |
+| SerpClimb | `library-ui` | 3516-3720 | `node scripts/frames.mjs library --strip SerpClimb` |
+| AnswerCite | `library-ui` | 3721-3880 | `node scripts/frames.mjs library --strip AnswerCite` |
+| WordCaptions | `library-ui` | 3881-4070 | `node scripts/frames.mjs library --strip WordCaptions` |
 
 <!-- /library:reel -->

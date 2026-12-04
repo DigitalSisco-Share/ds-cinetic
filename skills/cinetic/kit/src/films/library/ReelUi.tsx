@@ -2,7 +2,7 @@
 // catalogue frames, with its name in the corner. A new UI piece: one segment appended to SEGMENTS.
 import React from 'react';
 import { AbsoluteFill, staticFile } from 'remotion';
-import { Brand, Ground, fonts } from '../../kit';
+import { Brand, Ground, ds, fonts } from '../../kit';
 import { Icon } from '../../kit/icons';
 import { mixColor } from '../../kit/type';
 import {
@@ -46,6 +46,12 @@ import {
   StickyType,
   RowCool,
   SkeletonSweep,
+  LineDraw,
+  BarRace,
+  SerpClimb,
+  AnswerCite,
+  WordCaptions,
+  captionsFrom,
   AppPane,
   pressOf,
   useUiFrame,
@@ -895,6 +901,118 @@ const S32: React.FC<DemoProps> = ({ n, name }) => {
   );
 };
 
+// DS additions: a chart, a ranking, a results page, an AI answer and captions (sample data, no real brands)
+
+// a monthly trend draws itself and lands on the month the film is about
+const S33: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <LineDraw
+        L={L}
+        at={6}
+        title="Organic clicks"
+        sub="Monthly, last 12 months"
+        values={[4210, 4380, 4120, 4650, 5240, 6180, 7350, 8120, 9480, 10260, 11040, 11870]}
+        labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
+        callout={{ label: '+182% since January' }}
+        y={520}
+      />
+    </Shot>
+  );
+};
+
+// share of AI answers by month: the subject climbs from last to first
+const S34: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <BarRace
+        L={L}
+        at={6}
+        title="Share of AI answers"
+        sub="Prompts tracked weekly, all models"
+        periods={['July', 'August', 'September', 'October']}
+        suffix="%"
+        rows={[
+          { label: 'Northwind', values: [24, 22, 20, 18] },
+          { label: 'Brightline', values: [19, 20, 18, 16] },
+          { label: 'Harbor & Co', values: [16, 15, 15, 13] },
+          { label: 'Juniper', values: [12, 13, 12, 12] },
+          { label: 'Your brand', values: [8, 14, 19, 26], highlight: true },
+        ]}
+        y={520}
+      />
+    </Shot>
+  );
+};
+
+// a results page: the subject climbs from fourth to first
+const S35: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <SerpClimb
+        L={L}
+        at={6}
+        query="short term rental pricing tool"
+        from={4}
+        step={22}
+        results={[
+          { title: 'The 9 best rental pricing tools, compared', url: 'rentalguide.example', snippet: 'We tested nine dynamic pricing tools on real listings for a full season.' },
+          { title: 'How to price a short term rental in 2026', url: 'hostjournal.example', snippet: 'Seasonality, events and minimum stays: a practical pricing checklist.' },
+          { title: 'Dynamic pricing for vacation rentals', url: 'staydata.example', snippet: 'Set nightly rates from local demand, updated every day.' },
+          { title: 'Rental pricing calculator (free)', url: 'calcs.example', snippet: 'Estimate a nightly rate from bedrooms, location and season.' },
+        ]}
+        target={{ title: 'Pricing that follows demand, night by night', url: 'yourbrand.example/pricing', snippet: 'Rates that move with local events and bookings, synced to every channel.' }}
+        y={530}
+      />
+    </Shot>
+  );
+};
+
+// an AI answer cites its sources; the subject's page is cited twice
+const S36: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <AnswerCite
+        L={L}
+        at={6}
+        question="How should I price a short term rental?"
+        parts={[
+          'Start from local demand rather than a flat rate: nightly prices that follow events and seasons earn more over a year',
+          { cite: 2 },
+          { cite: 1 },
+          '. Set a minimum stay for peak weeks and let a pricing tool adjust rates daily across every channel',
+          { cite: 2 },
+          '.',
+        ]}
+        sources={[
+          { domain: 'hostjournal.example', title: 'How to price a short term rental in 2026' },
+          { domain: 'yourbrand.example', title: 'Pricing that follows demand, night by night' },
+          { domain: 'rentalguide.example', title: 'The 9 best rental pricing tools, compared' },
+        ]}
+        highlight={2}
+        y={520}
+      />
+    </Shot>
+  );
+};
+
+// spoken captions over a picture, the word being said on a salmon plate
+const S37_CAPTIONS = captionsFrom(
+  'Organic clicks are up one hundred and eighty two percent since we rebuilt the pricing pages in January.',
+  [200, 560, 860, 1050, 1250, 1500, 1880, 2040, 2400, 2640, 3200, 3480, 3700, 3880, 4200, 4500, 4720, 5150, 5900],
+);
+const S37: React.FC<DemoProps> = ({ n, name }) => (
+  <AbsoluteFill>
+    <AbsoluteFill style={{ background: `radial-gradient(120% 90% at 30% 20%, ${ds.navy}, ${ds.night})` }} />
+    <WordCaptions captions={S37_CAPTIONS} at={6} combine={1200} y={560} size={92} shade={false} />
+    <Label n={n} name={name} dark />
+  </AbsoluteFill>
+);
+
 // the pieces in the order the reel plays them; a new piece appends its segment (from = the last from + dur) and
 // gives its catalogue entry the same frames
 export const SEGMENTS: Segment[] = [
@@ -930,6 +1048,11 @@ export const SEGMENTS: Segment[] = [
   { name: 'StickyType', from: 3006, dur: 45, render: S30 },
   { name: 'RowCool', from: 3051, dur: 85, render: S31 },
   { name: 'SkeletonSweep', from: 3136, dur: 50, render: S32 },
+  { name: 'LineDraw', from: 3186, dur: 130, render: S33 },
+  { name: 'BarRace', from: 3316, dur: 200, render: S34 },
+  { name: 'SerpClimb', from: 3516, dur: 205, render: S35 },
+  { name: 'AnswerCite', from: 3721, dur: 160, render: S36 },
+  { name: 'WordCaptions', from: 3881, dur: 190, render: S37 },
 ];
 
 export const reelUiDuration = reelDuration(SEGMENTS);

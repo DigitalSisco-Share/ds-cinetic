@@ -57,3 +57,11 @@ export type { SkeletonLine } from './SkeletonSweep';
 // shared parts and helpers
 export { lookLight, lookDark, useUiFrame, Paced, withPace, surfaceStyle, Glyph, Face, MarkSlot, KeyHint, Pill, Presence, AppPane, paneBar, PaneSidebar, SearchField, Notice, Caret, InkTyped, InkWords, inkWordsEnd, CheckDisc } from './_shared';
 export type { Look, NoticeData } from './_shared';
+export { LineDraw } from './LineDraw';
+export { BarRace, barRaceFrames } from './BarRace';
+export type { RaceRow } from './BarRace';
+export { SerpClimb, serpClimbFrames } from './SerpClimb';
+export type { SerpResult } from './SerpClimb';
+export { AnswerCite, answerCiteFrames } from './AnswerCite';
+export type { AnswerPart, CiteSource } from './AnswerCite';
+export { WordCaptions, captionsFrom } from './WordCaptions';
