@@ -97,7 +97,7 @@ footer { padding: 24px 0 48px; color: var(--muted); font-size: 13px; border-top:
 <header class="top"><div class="wrap">
   <div class="eyebrow">ds-cinetic · component storyboard</div>
   <h1>Every cinetic motion piece, before and after the DS rebrand</h1>
-  <p class="lede">${pieces.filter((p) => !p.fresh).length} library pieces from the cinetic Remotion kit, each rendered from the original code (left) and the Digital Sisco version (right), plus ${pieces.filter((p) => p.fresh).length} new pieces built for DS work (charts, search results, AI answers, captions; sample data only). Both play in sync and loop. Switch to Frames for a six-frame storyboard of each piece, or slow the clips down to judge the motion.</p>
+  <p class="lede">${pieces.filter((p) => !p.fresh).length} library pieces from the cinetic Remotion kit, each rendered from the original code (left) and the Digital Sisco version (right), plus ${pieces.filter((p) => p.fresh).length} new pieces built for DS work (charts, scores, traffic, search results, AI answers, copy changes, keyword topics, captions; sample data only). Both play in sync and loop. Switch to Frames for a six-frame storyboard of each piece, or slow the clips down to judge the motion.</p>
   <div class="changes">
     <div class="panel"><h2>Colour</h2><p>All 1,249 colour values in the kit and reels mapped onto the brand palette. Neutrals keep their lightness and take navy or cream; accents go periwinkle, salmon or sky; shadows carry navy.</p>
       <div class="sw">${swatches.map(([n, c]) => `<div><i style="background:${c}"></i>${n} ${c}</div>`).join('')}</div></div>
