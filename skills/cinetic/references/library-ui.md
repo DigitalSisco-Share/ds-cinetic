@@ -69,6 +69,13 @@ every piece with its name: render it to see them move.
 | [SerpClimb](#serpclimb) | build, emphasis | 200 f | a results page with its query typed; one result, edged in salmon and lifted, climbs past the others one rank at a time and a pill lands | a page moving up the search results for a query |
 | [AnswerCite](#answercite) | build, emphasis | 150 f | an AI answer arrives word by word with citation chips in line; each chip lights its source card and the subject's source lifts and counts its citations | the "AI cites us" beat: a brand named as a source in an AI answer |
 | [WordCaptions](#wordcaptions) | build | 180 f | spoken captions in short pages, each word landing as it is said, the word being said on a salmon plate | captions over a voiceover or a talking head |
+| [DeltaTicker](#deltaticker) | emphasis | 90 f | a metric card counts from the old value to the new one; an arrow turns to the change and a percent pill pops, two bars comparing the periods | one number that moved, month over month: clicks, impressions, conversions |
+| [GaugeSweep](#gaugesweep) | emphasis | 100 f | a half dial fills and its needle sweeps to a score with a small settle; a faint marker shows the previous score and a pill the change | a score on a fixed scale: AI visibility, DR, a site health score |
+| [TrafficSplit](#trafficsplit) | build | 120 f | monthly columns of visits grow, then each top slice (visits from AI assistants) splits off in salmon with its share; the header share counts up | the "AI assistants send a growing share of traffic" beat |
+| [MentionHighlight](#mentionhighlight) | emphasis, build | 150 f | an AI answer arrives word by word, then each brand name is swept with a highlighter in reading order while a tally counts every brand's mentions | how often an AI answer names the brand against its competitors |
+| [ModelGrid](#modelgrid) | build | 170 f | one question, several AI answers side by side, each filling at its own pace; the brand is marked where it appears and each panel ends with a verdict pill | comparing how different AI models answer a tracked prompt |
+| [CopyDiff](#copydiff) | emphasis | 120 f | a page in a browser card: deleted words are struck, new words open in a salmon highlight, then the line closes up and the stamp flips to the update | showing what changed in a page's copy before measuring its effect |
+| [KeywordCluster](#keywordcluster) | build | 120 f | keyword chips pop in scattered and drift, then travel into topic groups as panels open behind them and labels land | keyword research turning into topics |
 
 <!-- /library:pieces -->
 
@@ -601,6 +608,79 @@ it is said and the word being said sits on a salmon plate.
 - Caution: timings come from a transcript, never invented for a real voice; two lines a page at most; `shade` over busy
   pictures.
 
+### DeltaTicker
+A metric card lands and its figure counts from the old value to the new one; an arrow turns to the direction of the
+change and a percent pill pops beside it. With `periods`, two thin bars under the figure compare the two periods.
+```tsx
+<DeltaTicker L={lookLight(ds.periDeep, ds.cream)} at={T.metric} label="Non-brand organic clicks" from={18656} to={26420} periods={['September', 'October']} />
+```
+- Numbers: the count from +12 f for `count` (40) f on ease.inOut; bars grow 18 f from +8 f, the new one following the
+  count; the arrow and pill land on springs.pop 2 f after the count.
+- Caution: one metric a card, with its period; `tone` ('good' or 'bad') says whether the change is good news, which is
+  not always the sign of the change.
+
+### GaugeSweep
+A half dial lands, its ticks draw in, then the arc fills and the needle sweeps to the score with a small settle while
+the figure counts. `previous` puts a faint marker on the dial and a pill with the change under the figure.
+```tsx
+<GaugeSweep L={lookLight(ds.periDeep, ds.cream)} at={T.score} label="AI visibility" sub="Share of tracked prompts that mention you" value={64} previous={41} note="vs last month" />
+```
+- Numbers: ticks 8 f each, 2 f apart, from +6 f; the sweep from +16 f for `sweep` (46) f on ease.inOut with springs.card
+  on the needle; the pill on springs.pop 4 f after the sweep.
+- Caution: a score with a fixed scale (`max`, default 100), named in `sub`.
+
+### TrafficSplit
+A column chart of visits, one column a month; each column grows, then its top slice (visits from AI assistants) splits
+off with a gap and turns salmon, its share above it. The header share counts to the latest month's.
+```tsx
+<TrafficSplit L={lookLight(ds.periDeep, ds.cream)} at={T.split} title="Visits to the site" months={[{ label: 'May', total: 48200, ai: 820 }, ...]} />
+```
+- Numbers: columns grow 16 f each, `every` (10) f apart, from +10 f; a slice splits 6 f after its column lands, over
+  12 f on ease.snap; its share pops 4 f later. `trafficSplitFrames(months, every)` gives the length.
+- Caution: 4-12 months of real analytics with the source in `sub`; the slice is part of each column's total.
+
+### MentionHighlight
+An AI answer card lands and its text arrives word by word; then each brand name is swept with a highlighter in reading
+order while a tally beside the answer counts every brand's mentions, the `highlight` brand in salmon.
+```tsx
+<MentionHighlight L={lookLight(ds.periDeep, ds.cream)} at={T.mentions} question="What are the best pricing tools?" text="Your brand and Northwind are the most common picks." brands={[{ name: 'Your brand', highlight: true }, { name: 'Northwind' }]} />
+```
+- Numbers: the answer from +14 f, a word every `every` (1) f; sweeps 10 f after the last word, `step` (9) f apart, 8 f
+  each on ease.out; a tally figure ticks on springs.pop as its sweep lands. `mentionHighlightFrames(text, brands)`.
+- Caution: a real model answer or a clearly marked sample; 2-4 brands, matched exactly, case and all.
+
+### ModelGrid
+The same question asked of several AI models, the answers side by side. Each panel fills word by word at its own pace
+behind a caret, the `brand` is marked in salmon where it appears, and each panel ends with a verdict pill.
+```tsx
+<ModelGrid L={lookLight(ds.periDeep, ds.cream)} at={T.models} question="best pricing tool for a short term rental" brand="Your brand" models={[{ name: 'ChatGPT', text: '...', verdict: 'Mentioned · 1st' }, ...]} />
+```
+- Numbers: panels rise 14 f, 4 f apart, from +8 f; each answer from +22 f plus its `delay`, a word every `every` (2) f;
+  a mention is marked over 6 f; the verdict pops 8 f after the panel's last word. `modelGridFrames(models, every)`.
+- Caution: 2-4 models; real answers to a tracked prompt, shortened, never written for a model; names only, no logos.
+
+### CopyDiff
+A page in a browser card shows its old copy. Change by change, deleted words are struck through and new words open into
+the line in a salmon highlight; then the struck words close up, the highlights fade and the stamp flips to the update.
+```tsx
+<CopyDiff L={lookLight(ds.periDeep, ds.cream)} at={T.diff} url="yourbrand.example/pricing" title={['Pricing ', { del: 'software for every host' }, { add: 'that follows demand' }]} body={['Set ', { del: 'your rates once' }, { add: 'nightly rates' }, '.']} />
+```
+- Numbers: changes from +20 f, `step` (10) f apart: a strike draws 8 f, an insert opens 12 f on ease.soft; the tidy pass
+  16 f after the last change: struck words close over 14 f, highlights fade over 18 f, the stamp flips on springs.pop.
+  `copyDiffFrames(title, body, step)`.
+- Caution: the page's real before and after copy (its stored versions); a headline and one paragraph; put a change's
+  own spaces inside it (`{ del: ' automatically' }`) so the line closes up cleanly.
+
+### KeywordCluster
+Keyword chips pop in scattered across the frame and drift; then they travel into topic groups, a panel opens behind each
+group and its label and count land. The `highlight` group is edged in salmon. Full frame, no card.
+```tsx
+<KeywordCluster L={lookLight(ds.periDeep, ds.cream)} at={T.topics} title="Keywords grouped into topics" groups={[{ label: 'Pricing tools', highlight: true, keywords: ['dynamic pricing software', 'airbnb pricing tool'] }, ...]} />
+```
+- Numbers: chips pop 2 f apart from `at`; the gather 24 f after the last chip, each chip travelling 26 f on ease.inOut,
+  1 f apart; panels open 12 f into the gather (springs.card), labels 8 f later. `keywordClusterFrames(groups)`.
+- Caution: 2-4 groups of 3-6 real keywords; keep keywords under about 32 characters.
+
 ## In the reel
 
 Every piece's frames in the reel (`--film library-ui`), and the one command that shows just that piece: its frames in
@@ -650,5 +730,12 @@ one still (run it in a film project; `render --film library-ui --range a-b` for 
 | SerpClimb | `library-ui` | 3516-3720 | `node scripts/frames.mjs library --strip SerpClimb` |
 | AnswerCite | `library-ui` | 3721-3880 | `node scripts/frames.mjs library --strip AnswerCite` |
 | WordCaptions | `library-ui` | 3881-4070 | `node scripts/frames.mjs library --strip WordCaptions` |
+| DeltaTicker | `library-ui` | 4071-4170 | `node scripts/frames.mjs library --strip DeltaTicker` |
+| GaugeSweep | `library-ui` | 4171-4280 | `node scripts/frames.mjs library --strip GaugeSweep` |
+| TrafficSplit | `library-ui` | 4281-4410 | `node scripts/frames.mjs library --strip TrafficSplit` |
+| MentionHighlight | `library-ui` | 4411-4570 | `node scripts/frames.mjs library --strip MentionHighlight` |
+| ModelGrid | `library-ui` | 4571-4750 | `node scripts/frames.mjs library --strip ModelGrid` |
+| CopyDiff | `library-ui` | 4751-4880 | `node scripts/frames.mjs library --strip CopyDiff` |
+| KeywordCluster | `library-ui` | 4881-5010 | `node scripts/frames.mjs library --strip KeywordCluster` |
 
 <!-- /library:reel -->

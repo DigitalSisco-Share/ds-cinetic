@@ -52,6 +52,13 @@ import {
   AnswerCite,
   WordCaptions,
   captionsFrom,
+  DeltaTicker,
+  GaugeSweep,
+  TrafficSplit,
+  MentionHighlight,
+  ModelGrid,
+  CopyDiff,
+  KeywordCluster,
   AppPane,
   pressOf,
   useUiFrame,
@@ -1013,6 +1020,128 @@ const S37: React.FC<DemoProps> = ({ n, name }) => (
   </AbsoluteFill>
 );
 
+// DS additions, second set: a change in one number, a score, a traffic split, mentions in an answer, several models,
+// a copy change and keyword groups (sample data, no real brands)
+
+// one metric, month over month
+const S38: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <DeltaTicker L={L} at={6} label="Non-brand organic clicks" from={18656} to={26420} periods={['September', 'October']} y={520} />
+    </Shot>
+  );
+};
+
+// a score on a fixed scale, with last month's marker
+const S39: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <GaugeSweep L={L} at={6} label="AI visibility" sub="Share of tracked prompts that mention you" value={64} previous={41} note="vs last month" y={520} />
+    </Shot>
+  );
+};
+
+// monthly visits, the AI assistants' slice splitting off and growing
+const S40: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <TrafficSplit
+        L={L}
+        at={6}
+        title="Visits to the site"
+        sub="Sessions by month, sample data"
+        months={[
+          { label: 'May', total: 48200, ai: 820 },
+          { label: 'Jun', total: 50100, ai: 1300 },
+          { label: 'Jul', total: 49400, ai: 1900 },
+          { label: 'Aug', total: 52800, ai: 2700 },
+          { label: 'Sep', total: 55300, ai: 3900 },
+          { label: 'Oct', total: 58900, ai: 5540 },
+        ]}
+        y={520}
+      />
+    </Shot>
+  );
+};
+
+// brand names highlighted in an answer, with a tally
+const S41: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <MentionHighlight
+        L={L}
+        at={6}
+        question="What are the best pricing tools for vacation rentals?"
+        text="Your brand and Northwind are the most common picks. Your brand sets nightly rates from local events and syncs them to every channel, while Northwind suits larger portfolios. Brightline is cheaper but updates weekly. For a single listing, Your brand is the simplest to set up."
+        brands={[{ name: 'Your brand', highlight: true }, { name: 'Northwind' }, { name: 'Brightline' }]}
+        y={520}
+      />
+    </Shot>
+  );
+};
+
+// the same prompt across three assistants, each at its own pace
+const S42: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <ModelGrid
+        L={L}
+        at={6}
+        question="best pricing tool for a short term rental"
+        brand="Your brand"
+        models={[
+          { name: 'Assistant A', every: 3, text: 'Most hosts use a dynamic pricing tool. Your brand and Northwind are the usual picks; Your brand updates rates daily from local demand.', verdict: 'Mentioned · 1st' },
+          { name: 'Assistant B', every: 4, delay: 8, text: 'Northwind is popular with larger portfolios. Brightline is a cheaper option, and Your brand suits single listings.', verdict: 'Mentioned · 3rd' },
+          { name: 'Assistant C', every: 3, delay: 4, text: 'Look for a tool that adjusts nightly rates for events and seasons. Northwind and Brightline both do this well.' },
+        ]}
+        y={540}
+      />
+    </Shot>
+  );
+};
+
+// a page's copy change, struck and inserted, then tidied
+const S43: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <CopyDiff
+        L={L}
+        at={6}
+        url="yourbrand.example/pricing"
+        title={['Pricing ', { del: 'software for every host' }, { add: 'that follows demand' }]}
+        body={['Set ', { del: 'your rates once and' }, { add: 'nightly rates from local events,' }, ' sync them to every channel', { del: ' automatically' }, '. ', { add: 'Rates update every morning. ' }, 'Free for 14 days.']}
+        stamps={['Live copy', 'Updated Oct 14']}
+        y={520}
+      />
+    </Shot>
+  );
+};
+
+// scattered keywords gather into topic groups
+const S44: React.FC<DemoProps> = ({ n, name }) => {
+  const L = lookLight(ds.periDeep, ds.cream);
+  return (
+    <Shot L={L} n={n} name={name}>
+      <KeywordCluster
+        L={L}
+        at={6}
+        title="Keywords grouped into topics"
+        groups={[
+          { label: 'Pricing tools', highlight: true, keywords: ['dynamic pricing software', 'airbnb pricing tool', 'vacation rental rate tool', 'best pricing app for hosts'] },
+          { label: 'Seasonal pricing', keywords: ['peak season rates', 'minimum stay rules', 'holiday pricing airbnb'] },
+          { label: 'Rental revenue', keywords: ['rental income calculator', 'occupancy rate formula', 'revpar for vacation rentals', 'how much to charge per night'] },
+        ]}
+      />
+    </Shot>
+  );
+};
+
 // the pieces in the order the reel plays them; a new piece appends its segment (from = the last from + dur) and
 // gives its catalogue entry the same frames
 export const SEGMENTS: Segment[] = [
@@ -1053,6 +1182,13 @@ export const SEGMENTS: Segment[] = [
   { name: 'SerpClimb', from: 3516, dur: 205, render: S35 },
   { name: 'AnswerCite', from: 3721, dur: 160, render: S36 },
   { name: 'WordCaptions', from: 3881, dur: 190, render: S37 },
+  { name: 'DeltaTicker', from: 4071, dur: 100, render: S38 },
+  { name: 'GaugeSweep', from: 4171, dur: 110, render: S39 },
+  { name: 'TrafficSplit', from: 4281, dur: 130, render: S40 },
+  { name: 'MentionHighlight', from: 4411, dur: 160, render: S41 },
+  { name: 'ModelGrid', from: 4571, dur: 180, render: S42 },
+  { name: 'CopyDiff', from: 4751, dur: 130, render: S43 },
+  { name: 'KeywordCluster', from: 4881, dur: 130, render: S44 },
 ];
 
 export const reelUiDuration = reelDuration(SEGMENTS);
